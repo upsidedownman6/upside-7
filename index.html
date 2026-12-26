@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<title>Upside 7.0 — NFL W16 Sunday + Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100dvh;overflow:hidden}
+body{margin:0;background:#04070d;color:#f4f7fb;font-family:Archivo,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid #6db3ff;outline-offset:-2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.app{height:100dvh;max-width:860px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
+background:radial-gradient(760px 360px at 88% -90px,rgba(38,84,160,.34),transparent 60%),
+radial-gradient(620px 320px at -12% 260px,rgba(20,50,96,.26),transparent 60%),
+linear-gradient(180deg,#070c16,#05080f 340px)}
+@media(min-width:900px){.app{border-left:1px solid #16233a;border-right:1px solid #16233a}}
+.pages{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;display:none;flex-direction:column;gap:7px;padding:10px 12px 8px;overflow:hidden}
+.page.on{display:flex}
+@media(min-width:700px){.page{padding:16px 22px 12px;gap:9px}}
+nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(8,1fr);background:#070d18;border-top:1px solid #1c2c47;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav button{min-height:52px;font-size:9.5px;font-weight:900;letter-spacing:1.1px;color:#7d90ab}
+nav button.on{color:#fff;background:#0d1a2e;box-shadow:inset 0 3px 0 #5b9bff}
+.ph{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.logo{font-size:13px;font-weight:900;letter-spacing:2.6px;white-space:nowrap}.logo b{color:#5b9bff}.logo span{color:#7d90ab}
+.pill{border:1px solid #1e4d36;background:#0d2018;color:#a9e8c6;border-radius:999px;padding:5px 9px;
+font-size:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ecf7a;margin-right:5px}
+.back{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#9cc4ff;border:1px solid #22334f;
+background:#0a1220;border-radius:999px;padding:8px 12px;white-space:nowrap}
+.verdictline{flex:0 0 auto;margin:0;font-size:20px;font-weight:900;letter-spacing:-.3px;line-height:1.15;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.verdictline .acc{color:#fb6a2a}.verdictline .blu{color:#5b9bff}
+.sub{flex:0 0 auto;font-size:11px;font-weight:700;color:#93a6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab{font-size:10px;font-weight:800;letter-spacing:2px;color:#7d90ab;text-transform:uppercase}
+.lab b{color:#5b9bff}
+.mchip{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.6px;border-radius:7px;padding:4px 7px;
+background:#101c30;border:1px solid #22334f;color:#a9bcd4;white-space:nowrap}
+.mchip.green{background:#0d2018;border-color:#1e4d36;color:#a9e8c6}
+.mchip.red{background:#260f16;border-color:#5c2434;color:#ffb3c0}
+.mchip.amber{background:#26180a;border-color:#5c3d16;color:#ffcf9e}
+.mchip.wx{background:#0d1c2e;border-color:#23486e;color:#a9d3f2}
+.chiprow{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;overflow:hidden}
+.note{flex:0 0 auto;font-size:9.5px;font-weight:700;color:#5f728e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timeline{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.timeline div{background:#0a1220;border:1px solid #1e2f4c;border-radius:10px;padding:6px 8px;white-space:nowrap;overflow:hidden}
+.timeline b{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.timeline small{display:block;font-size:8.5px;font-weight:900;letter-spacing:1px;color:#7d90ab;margin-top:2px}
+.timeline .now{border-color:#1e4d36}.timeline .now small{color:#a9e8c6}
+.timeline .next{border-color:#2f5da8}.timeline .next small{color:#9cc4ff}
+.tiers{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+.tierhead{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+font-size:10px;font-weight:900;letter-spacing:2px;padding:2px 2px 0}
+.tierhead small{color:#5f728e;letter-spacing:1px}
+.th-target{color:#ff8a3d}.th-play{color:#5b9bff}.th-fade{color:#ff8fa3}
+.grow{flex:1 1 0;min-height:0;width:100%;display:grid;grid-template-columns:80px 102px 1fr 18px;align-items:center;gap:6px;
+text-align:left;background:linear-gradient(165deg,#0c1524,#080f1b);border:1px solid #1c2c47;border-radius:12px;padding:0 10px}
+.grow:active{border-color:#33507e}
+.mu{font-size:13px;font-weight:900;letter-spacing:.3px;white-space:nowrap}.mu .at{color:#5f728e;font-weight:700}
+.gtot{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:700;white-space:nowrap}
+.gtot small{font-size:10px;color:#93a6bf;font-weight:600}
+.gtop{font-size:12px;font-weight:800;color:#c6d4e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gtop b{font-family:"IBM Plex Mono",monospace;color:#fff;font-size:13px}
+.gtop small{color:#7d90ab;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;justify-self:center}
+.dot.green{background:#3ecf7a}.dot.amber{background:#ffb612}.dot.red{background:#ff5a6e}
+.pinned{flex:0 0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:6px}
+.pin{text-align:left;background:#0c1626;border:1px solid #2a4066;border-radius:12px;padding:7px 10px;min-width:0;overflow:hidden}
+.pin .pl{display:block;font-size:8.5px;font-weight:900;letter-spacing:1.6px;color:#7d90ab;white-space:nowrap}
+.pin .pv{display:block;font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pin .pv small{font-size:11px;color:#93a6bf}
+.pin .pn{display:block;font-size:10px;font-weight:700;color:#93a6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin.cheap{border-color:#7a3a16}.pin.cheap .pv{color:#ff8a3d}
+.ghead2{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gmu{font-size:17px;font-weight:900;letter-spacing:1.6px;white-space:nowrap}.gmu .at{color:#5f728e}
+.gtotal{text-align:right;line-height:1}
+.gtotal .n{font-family:"IBM Plex Mono",monospace;font-size:34px;font-weight:700}
+.gtotal .l{display:block;font-size:8.5px;font-weight:900;letter-spacing:1.8px;color:#7d90ab;margin-top:2px}
+.tierbadge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1.2px;border-radius:8px;padding:5px 8px;white-space:nowrap}
+.tierbadge.yes{background:#26180a;border:1px solid #7a3a16;color:#ffcf9e}
+.tierbadge.play{background:#0d1c2e;border:1px solid #23486e;color:#a9d3f2}
+.tierbadge.fade{background:#260f16;border:1px solid #5c2434;color:#ffb3c0}
+.gverdict{flex:0 0 auto;margin:0;font-size:23px;font-weight:900;line-height:1.12;letter-spacing:-.3px;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sliders{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+.srow{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;background:#0a1220;
+border:1px solid #1a2942;border-radius:12px;padding:7px 11px}
+.srow.spot{box-shadow:inset 0 0 0 1px currentColor}
+.srow .pos{font-size:19px;font-weight:900;color:#f4f7fb;line-height:1}
+.srow .tag{display:inline-block;margin-top:4px;font-size:7.5px;font-weight:900;letter-spacing:0;
+border-radius:5px;padding:2px 5px;background:#16233a;color:#93a6bf;white-space:nowrap}
+.srow.spot .tag{color:#08111f}
+.sline{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#c6d4e6;white-space:nowrap;overflow:hidden}
+.sline .big{font-family:"IBM Plex Mono",monospace;font-size:16px;color:#fff}
+.sline small{color:#7d90ab;font-weight:700}
+.slider{position:relative;height:4px;border-radius:99px;background:linear-gradient(90deg,#2c5f8f,#22334f 50%,#8a4a1c);margin:7px 2px 2px}
+.slider .zero{position:absolute;left:50%;top:-3px;width:1px;height:10px;background:#5f728e}
+.slider .dot2{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#0a1220;
+border:3px solid #f4f7fb;transform:translate(-50%,-50%)}
+.stackgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stacktile{background:#0a1322;border:1px solid #1b2a44;border-radius:14px;padding:9px 11px;min-width:0;overflow:hidden;
+display:flex;flex-direction:column}
+.stacktile.bring{border-color:#23486e}
+.stacktile .sl{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:1.8px;color:#5b9bff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ing{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:8px;
+border-top:1px solid #16233a;padding:4px 0}
+.ing:first-of-type{border-top:0}
+.ing .nm{font-size:12px;font-weight:800;line-height:1.2;min-width:0;overflow:hidden}
+.ing .nm small{display:block;color:#7d90ab;font-size:9.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ing .pj{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:700;text-align:right;line-height:1}
+.ing .pj small{display:block;font-family:Archivo,sans-serif;font-size:8px;font-weight:800;letter-spacing:1.4px;color:#7d90ab;margin-top:2px}
+.gtag{display:inline-block;font-size:8px;font-weight:900;letter-spacing:.5px;border-radius:5px;padding:2px 5px;margin-left:5px;vertical-align:2px;white-space:nowrap;
+background:#0d2018;border:1px solid #1e4d36;color:#a9e8c6}
+.gtag.red{background:#260f16;border-color:#5c2434;color:#ffb3c0}
+.gtag.amber{background:#26180a;border-color:#5c3d16;color:#ffcf9e}
+.else{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+.elsechip{font-size:11px;font-weight:700;line-height:1.3;border-radius:10px;padding:6px 9px;
+background:#101c30;border:1px solid #22334f;color:#c6d4e6;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.elsechip b{letter-spacing:.8px}
+.elsechip.green{background:#0d2018;border-color:#1e4d36;color:#c9f2da}
+.elsechip.amber{background:#26180a;border-color:#5c3d16;color:#ffe2bd}
+.elsechip.red{background:#260f16;border-color:#5c2434;color:#ffd3db}
+.bigbtn{flex:0 0 auto;width:100%;min-height:46px;border-radius:13px;background:#2f5da8;color:#fff;
+font-size:13px;font-weight:900;letter-spacing:1.4px}
+.bigbtn:active{background:#3a6cc0}
+.saltiles{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.saltile{background:#0a1322;border:1px solid #1b2a44;border-radius:13px;padding:9px 11px;min-width:0;overflow:hidden}
+.saltile.left{border-color:#2f5da8}
+.saltile .n{display:block;font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;line-height:1;white-space:nowrap}
+.saltile .n.over{color:#ff7a6b}
+.saltile .l{display:block;margin-top:5px;font-size:8.5px;font-weight:900;letter-spacing:1.3px;color:#7d90ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.priced{flex:0 0 auto;font-size:11px;font-weight:700;color:#93a6bf;line-height:1.35;min-height:30px;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.priced b{color:#c6d4e6}
+.nodes{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.bnode{flex:1 1 0;min-height:0;width:100%;display:grid;grid-template-columns:30px 1fr auto 16px;align-items:center;gap:10px;
+text-align:left;background:#0a1220;border:1px solid #1e2f4c;border-radius:14px;padding:0 12px}
+.bnode.has{border-color:#2f5da8;background:#0c1830}
+.bnode .bn{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:700;color:#5b9bff}
+.bnode .bt{min-width:0}
+.bnode .bt b{display:block;font-size:13px;font-weight:900;letter-spacing:1.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bnode .bt small{display:block;font-size:10px;font-weight:700;color:#7d90ab;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsel{font-size:11px;font-weight:900;letter-spacing:.6px;color:#9cc4ff;text-align:right;max-width:34vw;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:#5f728e;font-weight:900;text-align:center}
+.scrim{position:absolute;inset:0;background:rgba(2,5,10,.66);display:none;z-index:20}
+.scrim.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;display:none;flex-direction:column;gap:7px;
+max-height:72%;background:#0a1322;border-top:1px solid #2a4066;border-radius:18px 18px 0 0;padding:12px 12px 14px;overflow:hidden}
+.sheet.on{display:flex}
+.sheethead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheethead b{font-size:13px;font-weight:900;letter-spacing:1.6px}
+.sheethead small{display:block;font-size:10px;font-weight:700;color:#7d90ab;margin-top:2px;letter-spacing:.3px}
+.done{border:1px solid #2f5da8;background:#10203c;color:#9cc4ff;border-radius:999px;padding:8px 14px;
+font-size:11px;font-weight:900;letter-spacing:1.2px}
+.bopt{flex:0 0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;
+border:1px solid #1f3050;border-radius:13px;padding:10px 12px;background:#0c1626;min-height:56px}
+.bopt .nm{font-size:13.5px;font-weight:800;min-width:0}
+.bopt .nm small{display:block;color:#7d90ab;font-size:10px;font-weight:700;margin-top:3px;line-height:1.35}
+.bopt .pj{font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;text-align:right;line-height:1;white-space:nowrap}
+.bopt .pj small{display:block;font-family:Archivo,sans-serif;font-size:8px;letter-spacing:1.4px;color:#7d90ab;font-weight:800;margin-top:3px}
+.bopt.on{border-color:#5b9bff;background:#10203c;box-shadow:inset 0 0 0 1px #5b9bff}
+.bopt.on .pj{color:#9cc4ff}
+.corebadge{display:inline-block;font-size:8px;font-weight:900;letter-spacing:.8px;border-radius:5px;padding:2px 5px;margin-left:6px;
+background:#0d2018;border:1px solid #1e4d36;color:#a9e8c6;vertical-align:2px}
+.sheet .elsechips{display:flex;flex-wrap:wrap;gap:5px;overflow:hidden}
+.rows{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px}
+.lrow{flex:1 1 0;min-height:0;width:100%;display:grid;align-items:center;gap:8px;text-align:left;
+background:#0a1220;border:1px solid #1a2942;border-radius:12px;padding:0 11px;min-width:0}
+.lrow .nm{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lrow .nm small{color:#7d90ab;font-weight:700}
+.lrow .pj{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
+.lrow .meta{font-size:10.5px;font-weight:700;color:#93a6bf;white-space:nowrap;text-align:right}
+.toggle{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;background:#0a1220;border:1px solid #22334f;border-radius:999px;padding:4px;gap:4px}
+.toggle button{border-radius:999px;padding:9px;font-size:11px;font-weight:900;letter-spacing:1.6px;color:#93a6bf}
+.toggle button.on{background:#2f5da8;color:#fff}
+.tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.tabs button{border:1px solid #22334f;background:#0a1220;border-radius:10px;padding:9px 2px;
+font-size:11px;font-weight:900;letter-spacing:1px;color:#93a6bf}
+.tabs button.on{background:#2f5da8;border-color:#2f5da8;color:#fff}
+.rpsrow{grid-template-columns:32px 62px 1fr 98px}
+.rpsrow .pos{font-size:15px;font-weight:900}
+.rpsrow .vs{font-size:11px;font-weight:900;letter-spacing:.6px;white-space:nowrap}
+.rpsrow .vs small{display:block;color:#7d90ab;font-size:9px;letter-spacing:.4px;margin-top:2px}
+.rpsrow .slider{margin:0 2px}
+.rpsrow .who{font-size:10.5px;font-weight:800;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rpsrow .who b{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff}
+.rpsrow .who small{display:block;color:#7d90ab;font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heatrow{grid-template-columns:76px 106px 1fr auto}
+.boardrow{grid-template-columns:26px 1fr auto 64px}
+.boardrow .rk{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#5f728e;font-weight:700}
+.gaterow{grid-template-columns:1fr auto;cursor:default}
+.secname{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:2px;padding-top:2px}
+.slateswitch{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;background:#0a1220;border:1px solid #22334f;border-radius:999px;padding:4px;gap:4px}
+.slateswitch button{border-radius:999px;padding:8px;font-size:11px;font-weight:900;letter-spacing:1.4px;color:#93a6bf}
+.slateswitch button.on{background:#2f5da8;color:#fff}
+.slateswitch button.xon{background:#7a3a16;color:#fff}
+
+.labgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.labtile{text-align:left;background:linear-gradient(165deg,#0c1830,#080f1b);border:1px solid #2a4066;border-radius:16px;padding:12px;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.labtile:active{border-color:#5b9bff}
+.labtile .lt{font-size:11px;font-weight:900;letter-spacing:1.8px;color:#9cc4ff}
+.labtile .ln{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:700;line-height:1.05}
+.labtile .ln small{font-size:12px;color:#93a6bf}
+.labtile .ld{font-size:10.5px;font-weight:700;color:#93a6bf;line-height:1.35}
+.labtile.hot{border-color:#7a3a16}.labtile.hot .lt{color:#ff8a3d}
+.sheet.lab-sheet{height:94%;max-height:94%}
+.labrows{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px}
+.labrow{flex:1 1 0;min-height:0;display:grid;align-items:center;gap:8px;background:#0a1220;border:1px solid #1a2942;border-radius:12px;padding:0 11px;min-width:0}
+.labrow .nm{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.labrow .nm small{display:block;color:#7d90ab;font-size:9.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.labrow .pj{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
+.labrow .pj small{display:block;font-family:Archivo,sans-serif;font-size:8px;letter-spacing:1.2px;color:#7d90ab;font-weight:800}
+.poolrow{grid-template-columns:1fr auto auto}
+.stackrow{grid-template-columns:26px 1fr auto}.stackrow .nm{font-size:11.5px}
+.levrow{grid-template-columns:1fr 74px 58px}
+.lb{display:flex;gap:5px}
+.lb button{border:1px solid #22334f;background:#101c30;color:#93a6bf;border-radius:8px;padding:7px 9px;font-size:9px;font-weight:900;letter-spacing:.8px}
+.lb button.lockon{background:#0d2018;border-color:#1e4d36;color:#a9e8c6}
+.lb button.banon{background:#260f16;border-color:#5c2434;color:#ffb3c0}
+.seg{flex:0 0 auto;display:flex;gap:5px;flex-wrap:wrap}
+.seg button{border:1px solid #22334f;background:#0a1220;border-radius:999px;padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:1px;color:#93a6bf}
+.seg button.on{background:#2f5da8;border-color:#2f5da8;color:#fff}
+.ownbar{height:5px;border-radius:99px;background:#16233a;overflow:hidden;margin-top:5px}
+.ownbar i{display:block;height:100%;background:#fb6a2a;border-radius:99px}
+.buildactions{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.buildactions button{min-height:38px;border-radius:11px;border:1px solid #2a4066;background:#0c1830;font-size:10.5px;font-weight:900;letter-spacing:1.2px;color:#9cc4ff}
+.buildactions button:active{background:#10203c}
+.capalert{flex:0 0 auto;display:none;background:#260f16;border:1px solid #ff5a6e;color:#ffd3db;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:900;letter-spacing:.6px}
+.capalert.on{display:block}
+.savedrow{grid-template-columns:1fr auto;flex:0 0 64px}
+@media(max-height:740px){
+ .verdictline{font-size:18px}.gverdict{font-size:20px}.gtotal .n{font-size:28px}
+ .saltile .n{font-size:20px}.bigbtn{min-height:42px}.page{gap:6px}
+ .ing .pj{font-size:16px}.bopt{min-height:50px}
+}
+</style></head><body>
+<div class="app">
+<div class="pages" id="pages">
+<section class="page on" id="page-slate" aria-label="Slate command">
+ <div class="ph"><div class="logo">UPSIDE <b>7.0</b> <span>/ SLATE</span></div>
+  <span class="pill"><i></i>WED BAKE · SAT GATES</span></div>
+ <h1 class="verdictline">Ward's slate. <span class="acc">51.5 · 46.5</span></h1>
+ <div class="sub">8 games · 6 OUT Sat · leaks stale Nov 22</div>
+ <div class="slateswitch" role="tablist" aria-label="Slate"><button class="on" data-mode="sun">SUN · W16 · 8 GAMES</button><button data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
+ <div class="timeline">
+  <div class="now"><b>SAT</b><small>✓ GATES</small></div>
+  <div class="next"><b>9:00</b><small>ROLES</small></div>
+  <div><b>10:30</b><small>REFRESH</small></div>
+  <div><b>11:00</b><small>INACT.</small></div>
+  <div><b>12:00</b><small>LOCK</small></div>
+ </div>
+ <div class="tiers" id="tiers"></div>
+ <div class="pinned">
+  <button class="pin" id="pinCore"><span class="pl">CORE 5 · 89.34 PROJ → BUILD</span>
+   <span class="pv">$36.9k <small>· $13.1k left</small></span>
+   <span class="pn">Ward·Pollard·CMC·Hubbard·Olave</span></button>
+  <button class="pin cheap" id="pinCheap"><span class="pl" style="white-space:normal;line-height:1.35">CHEAP CEILING · BEST SUB-$5K VALUE</span>
+   <span class="pv">9.20 <small>· $2,800</small></span>
+   <span class="pn">Kolar · TE LAC · 3.29/1k</span></button>
+ </div>
+</section>
+<section class="page" id="page-game" aria-label="Game command"><div id="gamewrap" style="display:contents"></div></section>
+<section class="page" id="page-build" aria-label="Build command">
+ <div class="ph"><button class="back" data-nav="slate">← SLATE</button>
+  <span class="pill"><i></i>BUILD · WED BAKE · SAT GATES</span>
+  <button class="back" id="bReset">RESET</button></div>
+ <h2 class="verdictline">Core set, <span class="acc">four spots yours.</span></h2>
+ <div class="sub">Ward·Pollard·CMC·Hubbard·Olave · WR·WR·TE·DST left · tap a node</div>
+ <div class="saltiles" aria-live="polite">
+  <div class="saltile"><span class="n" id="bSpent">$36.9k</span><span class="l" id="bSpentL">CORE 5 · 89.34 PROJ</span></div>
+  <div class="saltile left"><span class="n" id="bLeft">$13,100</span><span class="l" id="bLeftL">LEFT · 4 SPOTS</span></div>
+  <div class="saltile"><span class="n" id="bAvg">$3,275</span><span class="l" id="bAvgL">AVG / SPOT</span></div>
+ </div>
+ <div class="capalert" id="bCapAlert" role="alert"></div><div class="priced" id="bPriced">No pieces priced — the $13,100 is all yours to place.</div>
+ <div class="buildactions"><button id="bSave">SAVE BUILD</button><button id="bCopy">COPY BUILD</button><button id="bSaved">SAVED · 0</button></div><div class="nodes" id="nodes"></div>
+ <div class="chiprow">
+  <span class="mchip">EXPOSURE · NOTHING 100% UNLESS LOCKED</span>
+  <span class="mchip">WR · WR · TE · DST LEFT</span>
+  <span class="mchip green">SAT GATES SET · SUN 11 INACTIVES</span>
+ </div>
+ <div class="note">Wed bake · Sat gates · leaks stale Nov 22 · ingredients + math only</div>
+</section>
+<section class="page" id="page-gates" aria-label="Gates">
+ <div class="ph"><div class="logo">GATES <span>/ SAT</span></div>
+  <span class="pill"><i></i>WED BAKE · SAT GATES</span></div>
+ <h2 class="verdictline">Six out. <span class="blu">Pitts + Bowers cleared.</span></h2>
+ <div class="secname" style="color:#a9e8c6">Q-FREE CORE · NO GATE IN BAKE</div>
+ <div class="chiprow" id="gateCleared"></div>
+ <div class="secname" style="color:#ff8fa3">OUT / GATE · EXCLUDED FROM LAB POOL</div>
+ <div class="rows" id="gateRows"></div>
+ <div class="note">Sun 9:00 roles · 10:30 refresh · 11:00 inactives · 12:00 lock CT</div>
+</section>
+<section class="page" id="page-heat" aria-label="Heat">
+ <div class="ph"><div class="logo">HEAT <span>/ 8 GAMES</span></div>
+  <span class="pill"><i></i>WED TOTALS</span></div>
+ <h2 class="verdictline">51.5 top. <span class="blu">40.5 floor. Tap it.</span></h2>
+ <div class="sub">Wed total + implied high · top each side · leak stale Nov 22</div>
+ <div class="rows" id="heatRows"></div>
+</section>
+<section class="page" id="page-rps" aria-label="RPS soft spots">
+ <div class="ph"><div class="logo">RPS <span>/ SOFT SPOTS</span></div>
+  <span class="pill" style="border-color:#5c3d16;background:#26180a;color:#ffcf9e">STALE NOV 22</span></div>
+ <h2 class="verdictline">WR vs TEN leaks. <span class="acc">Size it soft.</span></h2>
+ <div class="toggle"><button id="tgLeak" class="on">LEAKS →</button><button id="tgWall">← WALLS</button></div>
+ <div class="rows" id="rpsRows"></div>
+ <div class="note">Recent allowed vs season · wall ← → leak · stale Nov 22</div>
+</section>
+<section class="page" id="page-board" aria-label="Playbook board">
+ <div class="ph"><div class="logo">BOARD <span>/ PLAYBOOK</span></div>
+  <span class="pill"><i></i>WED BAKE · SAT GATES</span></div>
+ <h2 class="verdictline">Top by position. <span class="blu">Ward 20.69.</span></h2>
+ <div class="tabs" id="boardTabs"></div>
+ <div class="rows" id="boardRows"></div>
+ <div class="pinned" style="grid-template-columns:1fr">
+  <button class="pin" id="pinCore2"><span class="pl">CORE 5 · FLOOR → BUILD</span>
+   <span class="pv">$36.9k <small>· 89.34 · $13,100 left for 4</small></span>
+   <span class="pn">Ward · Pollard · CMC · Hubbard · Olave</span></button>
+ </div>
+</section>
+
+<section class="page" id="page-xslate" aria-label="Christmas slate command">
+ <div class="ph"><div class="logo">UPSIDE <b>7.0</b> <span>/ XMAS</span></div>
+  <span class="pill"><i></i>THU BAKE · FRI 25</span></div>
+ <h1 class="verdictline">Love's slate. <span class="acc">52.5 · 48.5</span></h1>
+ <div class="sub">3 games · BUF 27.75 implied high · LAR 17.5 low · leaks stale Nov 22</div>
+ <div class="slateswitch" role="tablist" aria-label="Slate"><button data-mode="sun">SUN · W16 · 8 GAMES</button><button class="xon" data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
+ <div class="timeline">
+  <div class="now"><b>THU</b><small>✓ BAKE</small></div>
+  <div class="next"><b>FRI AM</b><small>WIND</small></div>
+  <div><b>12:00</b><small>GB@CHI</small></div>
+  <div><b>3:30</b><small>BUF@DEN</small></div>
+  <div><b>7:15</b><small>LAR@SEA</small></div>
+ </div>
+ <div class="tiers" id="xtiers"></div>
+ <div class="pinned">
+  <button class="pin" id="xpinCore"><span class="pl">CORE 5 · 82.92 PROJ → BUILD</span>
+   <span class="pv">$33.1k <small>· $16.9k left</small></span>
+   <span class="pn">Love·Golden·Cook·Bryant·Corum</span></button>
+  <button class="pin cheap" id="xpinCheap"><span class="pl" style="white-space:normal;line-height:1.35">CHEAP CEILING · PROVEN + LEAK</span>
+   <span class="pv">7.30 <small>· $3,500</small></span>
+   <span class="pn">Parkinson · TE · 2.09/1k</span></button>
+ </div>
+</section>
+<section class="page" id="page-xgame" aria-label="Christmas game command"><div id="xgamewrap" style="display:contents"></div></section>
+<section class="page" id="page-xbuild" aria-label="Christmas build command">
+ <div class="ph"><button class="back" id="xbBack">← XMAS</button>
+  <span class="pill"><i></i>BUILD · XMAS</span>
+  <button class="back" id="xbReset">RESET</button></div>
+ <h2 class="verdictline">Core set, <span class="acc">four spots yours.</span></h2>
+ <div class="sub">Love·Golden·Cook·Bryant·Corum · WR·TE·FLEX·DST left · tap a node</div>
+ <div class="saltiles" aria-live="polite">
+  <div class="saltile"><span class="n" id="xbSpent">$33.1k</span><span class="l" id="xbSpentL">CORE 5 · 82.92 PROJ</span></div>
+  <div class="saltile left"><span class="n" id="xbLeft">$16,900</span><span class="l" id="xbLeftL">LEFT · 4 SPOTS</span></div>
+  <div class="saltile"><span class="n" id="xbAvg">$4,225</span><span class="l" id="xbAvgL">AVG / SPOT</span></div>
+ </div>
+ <div class="capalert" id="xbCapAlert" role="alert"></div><div class="priced" id="xbPriced">No pieces priced — the $16,900 is all yours to place.</div>
+ <div class="buildactions"><button id="xbSave">SAVE BUILD</button><button id="xbCopy">COPY BUILD</button><button id="xbSaved">SAVED · 0</button></div><div class="nodes" id="xnodes"></div>
+ <div class="chiprow">
+  <span class="mchip">EXPOSURE · NOTHING 100% UNLESS LOCKED</span>
+  <span class="mchip">WR · TE · FLEX · DST LEFT</span>
+  <span class="mchip amber">CHI WIND 20 MPH · RECHECK FRI AM</span>
+ </div>
+ <div class="note">Thu bake · Q halved · leaks stale Nov 22 · ingredients + math only</div>
+</section>
+<section class="page" id="page-xgates" aria-label="Christmas gates">
+ <div class="ph"><div class="logo">GATES <span>/ XMAS</span></div>
+  <span class="pill"><i></i>THU BAKE · Q HALVED</span></div>
+ <h2 class="verdictline">Wind + three Qs. <span class="blu">Core is clean.</span></h2>
+ <div class="secname" style="color:#a9e8c6">Q-FREE CORE · NO GATE IN BAKE</div>
+ <div class="chiprow" id="xgateCleared"></div>
+ <div class="secname" style="color:#ff8fa3">OUT / GATE · DO NOT BUILD BLIND</div>
+ <div class="rows" id="xgateRows"></div>
+ <div class="note">Fri AM wind recheck · 12:00 CT lock · inactives before each kickoff</div>
+</section>
+<section class="page" id="page-xheat" aria-label="Christmas heat">
+ <div class="ph"><div class="logo">HEAT <span>/ 3 GAMES</span></div>
+  <span class="pill"><i></i>THU TOTALS</span></div>
+ <h2 class="verdictline">52.5 top. <span class="blu">38.5 floor. Tap it.</span></h2>
+ <div class="sub">Thu total + implied high · top each side · leak stale Nov 22</div>
+ <div class="rows" id="xheatRows"></div>
+</section>
+<section class="page" id="page-xrps" aria-label="Christmas RPS soft spots">
+ <div class="ph"><div class="logo">RPS <span>/ XMAS SOFT SPOTS</span></div>
+  <span class="pill" style="border-color:#5c3d16;background:#26180a;color:#ffcf9e">STALE NOV 22</span></div>
+ <h2 class="verdictline">TE vs DEN leaks. <span class="acc">Size it soft.</span></h2>
+ <div class="toggle"><button id="xtgLeak" class="on">LEAKS →</button><button id="xtgWall">← WALLS</button></div>
+ <div class="rows" id="xrpsRows"></div>
+ <div class="note">Recent allowed vs season · wall ← → leak · stale Nov 22</div>
+</section>
+<section class="page" id="page-xboard" aria-label="Christmas playbook board">
+ <div class="ph"><div class="logo">BOARD <span>/ XMAS</span></div>
+  <span class="pill"><i></i>THU BAKE</span></div>
+ <h2 class="verdictline">Top by position. <span class="blu">Love 19.53.</span></h2>
+ <div class="tabs" id="xboardTabs"></div>
+ <div class="rows" id="xboardRows"></div>
+ <div class="pinned" style="grid-template-columns:1fr">
+  <button class="pin" id="xpinCore2"><span class="pl">CORE 5 · FLOOR → BUILD</span>
+   <span class="pv">$33.1k <small>· 82.92 · $16,900 left for 4</small></span>
+   <span class="pn">Love · Golden · Cook · Bryant · Corum</span></button>
+ </div>
+</section>
+
+<section class="page" id="page-lab" aria-label="LAB">
+ <div class="ph"><div class="logo">LAB <span>/ W16 SUN</span></div>
+  <span class="pill"><i></i>WED BAKE · SAT GATES</span></div>
+ <h2 class="verdictline">Your ingredients. <span class="acc">Your lineup.</span></h2>
+ <div class="sub">Single-entry GPP · nothing 100% unless locked · leaks stale Nov 22</div>
+ <div class="labgrid">
+  <button class="labtile hot" data-lab="playbook"><span class="lt">PLAYBOOK SHEET ▸</span><span class="ln">51.5<small> top</small></span><span class="ld">Game plan · environments · top by position · cheap ceiling · gates</span></button>
+  <button class="labtile" data-lab="stacks"><span class="lt">STACK SCORER ▸</span><span class="ln" id="labStackTop">—</span><span class="ld">QB + top catcher(s) + bring-back, ranked. Ingredients only.</span></button>
+  <button class="labtile" data-lab="pool"><span class="lt">POOL ▸</span><span class="ln" id="labPoolN">—</span><span class="ld">Sort proj / value / salary · lock &amp; ban · 6 OUT excluded</span></button>
+  <button class="labtile" data-lab="lev"><span class="lt">LEVERAGE ▸</span><span class="ln">EST<small> own%</small></span><span class="ld">Ownership <b>estimated</b> — no real source. Labeled, never real.</span></button>
+ </div>
+ <div class="chiprow">
+  <span class="mchip red">OUT · BIJAN LONDON BUCKY EVANS DEEBO TATE</span>
+  <span class="mchip green">CLEARED · BOWERS · PITTS</span>
+  <span class="mchip" id="labLockChip">LOCKS 0 · BANS 0</span>
+ </div>
+ <button class="bigbtn" id="labSavedBtn">SAVED BUILDS · 0 →</button>
+ <div class="note">Wed bake pool · Sat gates · ownership estimated · no auto lineups, ever</div>
+</section>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Flow node options"></div>
+</div>
+<nav id="mainnav" aria-label="Pages">
+ <button data-nav="slate" class="on">SLATE</button>
+ <button data-nav="game">GAME</button>
+ <button data-nav="build">BUILD</button>
+ <button data-nav="gates">GATES</button>
+ <button data-nav="heat">HEAT</button>
+ <button data-nav="rps">RPS</button>
+ <button data-nav="board">BOARD</button>
+ <button data-nav="lab">LAB</button>
+</nav>
+</div>
+<script>
+var DATA={"games":[{"game":"TB@ATL","total":42.5,"sides":{"TB":[{"Player":"Baker Mayfield","Position":"QB","Salary":5500,"ProjPoints":16.48,"value":3.0},{"Player":"Ted Hurst III","Position":"WR","Salary":4400,"ProjPoints":11.91,"value":2.71},{"Player":"Sean Tucker","Position":"RB","Salary":5900,"ProjPoints":11.59,"value":1.96},{"Player":"Jalon Daniels","Position":"QB","Salary":4000,"ProjPoints":9.56,"value":2.39},{"Player":"Emeka Egbuka","Position":"WR","Salary":4900,"ProjPoints":8.99,"value":1.83},{"Player":"Cade Otton","Position":"TE","Salary":3800,"ProjPoints":8.9,"value":2.34}],"ATL":[{"Player":"Andy Dalton","Position":"QB","Salary":4600,"ProjPoints":13.15,"value":2.86},{"Player":"Kyle Pitts Sr.","Position":"TE","Salary":4300,"ProjPoints":8.96,"value":2.08},{"Player":"Drake London","Position":"WR","Salary":6400,"ProjPoints":8.3,"value":1.3},{"Player":"Brian Robinson Jr.","Position":"RB","Salary":5500,"ProjPoints":7.68,"value":1.4},{"Player":"Jahan Dotson","Position":"WR","Salary":3900,"ProjPoints":7.52,"value":1.93},{"Player":"Falcons","Position":"DST","Salary":2500,"ProjPoints":7.44,"value":2.98}]},"leaks_against":{"TB":{"QB":{"season":14.0,"recent":9.4,"delta":-4.5,"trend":"SHRINKING"},"RB":{"season":15.8,"recent":7.8,"delta":-7.9,"trend":"SHRINKING"},"WR":{"season":30.0,"recent":30.9,"delta":0.9,"trend":"stable"},"TE":{"season":14.7,"recent":9.1,"delta":-5.6,"trend":"SHRINKING"},"TOT":{"season":74.4,"recent":57.3,"delta":-17.1,"trend":"SHRINKING"}},"ATL":{"QB":{"season":20.2,"recent":23.1,"delta":3.0,"trend":"stable"},"RB":{"season":28.4,"recent":31.8,"delta":3.4,"trend":"GROWING"},"WR":{"season":36.6,"recent":38.9,"delta":2.2,"trend":"stable"},"TE":{"season":12.7,"recent":4.7,"delta":-8.0,"trend":"SHRINKING"},"TOT":{"season":97.9,"recent":98.5,"delta":0.6,"trend":"stable"}}}},{"game":"CLE@BAL","total":40.5,"sides":{"CLE":[{"Player":"Shedeur Sanders","Position":"QB","Salary":5200,"ProjPoints":13.49,"value":2.59},{"Player":"Harold Fannin Jr.","Position":"TE","Salary":5600,"ProjPoints":11.87,"value":2.12},{"Player":"KC Concepcion Jr.","Position":"WR","Salary":5300,"ProjPoints":11.83,"value":2.23},{"Player":"Raheim Sanders","Position":"RB","Salary":5000,"ProjPoints":9.65,"value":1.93},{"Player":"Dillon Gabriel","Position":"QB","Salary":4000,"ProjPoints":9.31,"value":2.33},{"Player":"Dylan Sampson","Position":"RB","Salary":5400,"ProjPoints":8.91,"value":1.65}],"BAL":[{"Player":"Zay Flowers","Position":"WR","Salary":7200,"ProjPoints":14.89,"value":2.07},{"Player":"Jacoby Brissett","Position":"QB","Salary":4800,"ProjPoints":12.13,"value":2.53},{"Player":"Justice Hill","Position":"RB","Salary":5200,"ProjPoints":10.68,"value":2.05},{"Player":"Derrick Henry","Position":"RB","Salary":6200,"ProjPoints":10.59,"value":1.71},{"Player":"Ravens","Position":"DST","Salary":2900,"ProjPoints":9.21,"value":3.18},{"Player":"Joe Fagnano","Position":"QB","Salary":4000,"ProjPoints":8.41,"value":2.1}]},"leaks_against":{"CLE":{"QB":{"season":15.6,"recent":15.7,"delta":0.1,"trend":"stable"},"RB":{"season":21.4,"recent":23.8,"delta":2.4,"trend":"stable"},"WR":{"season":32.0,"recent":29.4,"delta":-2.6,"trend":"stable"},"TE":{"season":14.2,"recent":15.2,"delta":1.0,"trend":"stable"},"TOT":{"season":83.2,"recent":84.2,"delta":0.9,"trend":"stable"}},"BAL":{"QB":{"season":17.8,"recent":19.1,"delta":1.2,"trend":"stable"},"RB":{"season":20.4,"recent":24.6,"delta":4.2,"trend":"GROWING"},"WR":{"season":33.5,"recent":23.9,"delta":-9.6,"trend":"SHRINKING"},"TE":{"season":13.0,"recent":14.3,"delta":1.3,"trend":"stable"},"TOT":{"season":84.8,"recent":81.9,"delta":-2.9,"trend":"stable"}}}},{"game":"LAC@MIA","total":41.5,"sides":{"LAC":[{"Player":"Justin Herbert","Position":"QB","Salary":5600,"ProjPoints":16.38,"value":2.92},{"Player":"Omarion Hampton","Position":"RB","Salary":6100,"ProjPoints":11.47,"value":1.88},{"Player":"Ladd McConkey","Position":"WR","Salary":6100,"ProjPoints":10.91,"value":1.79},{"Player":"Quentin Johnston","Position":"WR","Salary":4600,"ProjPoints":10.8,"value":2.35},{"Player":"Charlie Kolar","Position":"TE","Salary":2800,"ProjPoints":9.2,"value":3.29},{"Player":"Chargers","Position":"DST","Salary":3000,"ProjPoints":8.82,"value":2.94}],"MIA":[{"Player":"Malik Willis","Position":"QB","Salary":5000,"ProjPoints":11.59,"value":2.32},{"Player":"Kyle McCord","Position":"QB","Salary":4000,"ProjPoints":11.13,"value":2.78},{"Player":"Caleb Douglas","Position":"WR","Salary":4400,"ProjPoints":8.17,"value":1.86},{"Player":"Dolphins","Position":"DST","Salary":2200,"ProjPoints":7.78,"value":3.54},{"Player":"Greg Dulcich","Position":"TE","Salary":3200,"ProjPoints":6.81,"value":2.13},{"Player":"Jalen Tolbert","Position":"WR","Salary":3000,"ProjPoints":6.01,"value":2.0}]},"leaks_against":{"LAC":{"QB":{"season":17.5,"recent":21.5,"delta":4.0,"trend":"GROWING"},"RB":{"season":23.9,"recent":22.4,"delta":-1.6,"trend":"stable"},"WR":{"season":36.8,"recent":49.1,"delta":12.3,"trend":"GROWING"},"TE":{"season":11.3,"recent":11.4,"delta":0.1,"trend":"stable"},"TOT":{"season":89.6,"recent":104.4,"delta":14.8,"trend":"GROWING"}},"MIA":{"QB":{"season":17.5,"recent":12.0,"delta":-5.5,"trend":"SHRINKING"},"RB":{"season":26.2,"recent":20.0,"delta":-6.3,"trend":"SHRINKING"},"WR":{"season":25.4,"recent":27.6,"delta":2.2,"trend":"stable"},"TE":{"season":16.5,"recent":6.2,"delta":-10.3,"trend":"SHRINKING"},"TOT":{"season":85.7,"recent":65.8,"delta":-19.9,"trend":"SHRINKING"}}}},{"game":"ARI@NO","total":44.5,"sides":{"ARI":[{"Player":"Trey McBride","Position":"TE","Salary":6500,"ProjPoints":12.49,"value":1.92},{"Player":"Carson Beck","Position":"QB","Salary":4700,"ProjPoints":11.87,"value":2.53},{"Player":"Harrison Wallace III","Position":"WR","Salary":4700,"ProjPoints":11.51,"value":2.45},{"Player":"Reggie Virgil","Position":"WR","Salary":4300,"ProjPoints":11.39,"value":2.65},{"Player":"Tyler Allgeier","Position":"RB","Salary":5100,"ProjPoints":11.36,"value":2.23},{"Player":"Cardinals","Position":"DST","Salary":2400,"ProjPoints":7.17,"value":2.99}],"NO":[{"Player":"Spencer Rattler","Position":"QB","Salary":5300,"ProjPoints":17.43,"value":3.29},{"Player":"Chris Olave","Position":"WR","Salary":6900,"ProjPoints":15.07,"value":2.18},{"Player":"Travis Etienne Jr.","Position":"RB","Salary":5800,"ProjPoints":13.72,"value":2.37},{"Player":"Zach Wilson","Position":"QB","Salary":4000,"ProjPoints":10.47,"value":2.62},{"Player":"Juwan Johnson","Position":"TE","Salary":3600,"ProjPoints":9.44,"value":2.62},{"Player":"Devaughn Vele","Position":"WR","Salary":4200,"ProjPoints":9.31,"value":2.22}]},"leaks_against":{"ARI":{"QB":{"season":21.2,"recent":17.7,"delta":-3.5,"trend":"SHRINKING"},"RB":{"season":23.1,"recent":23.5,"delta":0.4,"trend":"stable"},"WR":{"season":32.7,"recent":28.5,"delta":-4.1,"trend":"SHRINKING"},"TE":{"season":16.2,"recent":14.9,"delta":-1.2,"trend":"stable"},"TOT":{"season":93.1,"recent":84.7,"delta":-8.4,"trend":"SHRINKING"}},"NO":{"QB":{"season":17.2,"recent":15.4,"delta":-1.8,"trend":"stable"},"RB":{"season":30.6,"recent":25.2,"delta":-5.3,"trend":"SHRINKING"},"WR":{"season":29.2,"recent":25.1,"delta":-4.1,"trend":"SHRINKING"},"TE":{"season":16.4,"recent":12.7,"delta":-3.7,"trend":"SHRINKING"},"TOT":{"season":93.3,"recent":78.4,"delta":-15.0,"trend":"SHRINKING"}}}},{"game":"NE@NYJ","total":40.5,"sides":{"NE":[{"Player":"Rhamondre Stevenson","Position":"RB","Salary":6300,"ProjPoints":12.99,"value":2.06},{"Player":"Tommy DeVito","Position":"QB","Salary":5100,"ProjPoints":12.59,"value":2.47},{"Player":"Behren Morton","Position":"QB","Salary":4600,"ProjPoints":11.02,"value":2.4},{"Player":"Eli Raridon","Position":"TE","Salary":3000,"ProjPoints":8.91,"value":2.97},{"Player":"Hunter Henry","Position":"TE","Salary":4000,"ProjPoints":8.67,"value":2.17},{"Player":"DeMario Douglas","Position":"WR","Salary":4800,"ProjPoints":7.89,"value":1.64}],"NYJ":[{"Player":"Geno Smith","Position":"QB","Salary":5400,"ProjPoints":12.47,"value":2.31},{"Player":"Garrett Wilson","Position":"WR","Salary":6000,"ProjPoints":12.09,"value":2.02},{"Player":"Braelon Allen","Position":"RB","Salary":5600,"ProjPoints":10.62,"value":1.9},{"Player":"Cade Klubnik","Position":"QB","Salary":4400,"ProjPoints":9.86,"value":2.24},{"Player":"Jets","Position":"DST","Salary":2600,"ProjPoints":9.45,"value":3.63},{"Player":"Adonai Mitchell","Position":"WR","Salary":4500,"ProjPoints":9.1,"value":2.02}]},"leaks_against":{"NE":{"QB":{"season":19.4,"recent":26.8,"delta":7.3,"trend":"GROWING"},"RB":{"season":22.4,"recent":26.5,"delta":4.2,"trend":"GROWING"},"WR":{"season":41.0,"recent":57.2,"delta":16.2,"trend":"GROWING"},"TE":{"season":10.7,"recent":5.3,"delta":-5.4,"trend":"SHRINKING"},"TOT":{"season":93.4,"recent":115.8,"delta":22.4,"trend":"GROWING"}},"NYJ":{"QB":{"season":18.5,"recent":22.6,"delta":4.0,"trend":"GROWING"},"RB":{"season":25.5,"recent":32.0,"delta":6.6,"trend":"GROWING"},"WR":{"season":28.4,"recent":22.4,"delta":-5.9,"trend":"SHRINKING"},"TE":{"season":14.1,"recent":22.9,"delta":8.8,"trend":"GROWING"},"TOT":{"season":86.5,"recent":99.9,"delta":13.4,"trend":"GROWING"}}}},{"game":"CAR@PIT","total":42.5,"sides":{"CAR":[{"Player":"Chuba Hubbard","Position":"RB","Salary":8200,"ProjPoints":17.6,"value":2.15},{"Player":"Bryce Young","Position":"QB","Salary":6500,"ProjPoints":17.52,"value":2.7},{"Player":"Tetairoa McMillan","Position":"WR","Salary":7400,"ProjPoints":14.67,"value":1.98},{"Player":"Tommy Tremble","Position":"TE","Salary":4400,"ProjPoints":11.46,"value":2.6},{"Player":"Jalen Coker","Position":"WR","Salary":5400,"ProjPoints":9.32,"value":1.73},{"Player":"Kenny Pickett","Position":"QB","Salary":4000,"ProjPoints":8.55,"value":2.14}],"PIT":[{"Player":"DK Metcalf","Position":"WR","Salary":5700,"ProjPoints":11.57,"value":2.03},{"Player":"Will Howard","Position":"QB","Salary":4000,"ProjPoints":9.64,"value":2.41},{"Player":"Pat Freiermuth","Position":"TE","Salary":3500,"ProjPoints":8.3,"value":2.37},{"Player":"Jaylen Warren","Position":"RB","Salary":6000,"ProjPoints":7.94,"value":1.32},{"Player":"Germie Bernard","Position":"WR","Salary":4200,"ProjPoints":7.9,"value":1.88},{"Player":"Steelers","Position":"DST","Salary":2500,"ProjPoints":6.99,"value":2.8}]},"leaks_against":{"CAR":{"QB":{"season":17.3,"recent":17.1,"delta":-0.2,"trend":"stable"},"RB":{"season":28.3,"recent":24.3,"delta":-4.0,"trend":"SHRINKING"},"WR":{"season":32.0,"recent":39.1,"delta":7.2,"trend":"GROWING"},"TE":{"season":12.5,"recent":11.0,"delta":-1.6,"trend":"stable"},"TOT":{"season":90.0,"recent":91.5,"delta":1.4,"trend":"stable"}},"PIT":{"QB":{"season":16.2,"recent":25.7,"delta":9.5,"trend":"GROWING"},"RB":{"season":22.9,"recent":31.6,"delta":8.7,"trend":"GROWING"},"WR":{"season":32.1,"recent":38.2,"delta":6.1,"trend":"GROWING"},"TE":{"season":13.3,"recent":21.5,"delta":8.3,"trend":"GROWING"},"TOT":{"season":84.5,"recent":117.0,"delta":32.6,"trend":"GROWING"}}}},{"game":"TEN@LV","total":51.5,"sides":{"TEN":[{"Player":"Cam Ward","Position":"QB","Salary":6100,"ProjPoints":20.69,"value":3.39},{"Player":"Tony Pollard","Position":"RB","Salary":7200,"ProjPoints":17.9,"value":2.49},{"Player":"Elic Ayomanor","Position":"WR","Salary":5100,"ProjPoints":12.2,"value":2.39},{"Player":"Calvin Ridley","Position":"WR","Salary":3600,"ProjPoints":11.11,"value":3.09},{"Player":"Xavier Restrepo","Position":"WR","Salary":4100,"ProjPoints":10.48,"value":2.56},{"Player":"Mitchell Trubisky","Position":"QB","Salary":4000,"ProjPoints":10.14,"value":2.54}],"LV":[{"Player":"Fernando Mendoza","Position":"QB","Salary":5700,"ProjPoints":16.67,"value":2.92},{"Player":"Ashton Jeanty","Position":"RB","Salary":6400,"ProjPoints":14.15,"value":2.21},{"Player":"Brock Bowers","Position":"TE","Salary":6800,"ProjPoints":11.68,"value":1.72},{"Player":"Tre Tucker","Position":"WR","Salary":4500,"ProjPoints":11.66,"value":2.59},{"Player":"Aidan O'Connell","Position":"QB","Salary":4000,"ProjPoints":9.54,"value":2.38},{"Player":"Michael Mayer","Position":"TE","Salary":2800,"ProjPoints":6.77,"value":2.42}]},"leaks_against":{"TEN":{"QB":{"season":21.3,"recent":38.1,"delta":16.8,"trend":"GROWING"},"RB":{"season":22.1,"recent":20.4,"delta":-1.7,"trend":"stable"},"WR":{"season":44.8,"recent":72.0,"delta":27.2,"trend":"GROWING"},"TE":{"season":12.7,"recent":18.8,"delta":6.1,"trend":"GROWING"},"TOT":{"season":100.9,"recent":149.4,"delta":48.5,"trend":"GROWING"}},"LV":{"QB":{"season":21.3,"recent":20.9,"delta":-0.5,"trend":"stable"},"RB":{"season":26.3,"recent":26.6,"delta":0.3,"trend":"stable"},"WR":{"season":35.9,"recent":44.0,"delta":8.1,"trend":"GROWING"},"TE":{"season":16.1,"recent":7.6,"delta":-8.5,"trend":"SHRINKING"},"TOT":{"season":99.7,"recent":99.1,"delta":-0.6,"trend":"stable"}}}},{"game":"SF@KC","total":46.5,"sides":{"SF":[{"Player":"Brock Purdy","Position":"QB","Salary":7000,"ProjPoints":18.4,"value":2.63},{"Player":"Christian McCaffrey","Position":"RB","Salary":8500,"ProjPoints":18.08,"value":2.13},{"Player":"George Kittle","Position":"TE","Salary":6300,"ProjPoints":12.88,"value":2.04},{"Player":"Mac Jones","Position":"QB","Salary":4500,"ProjPoints":12.33,"value":2.74},{"Player":"Keenan Allen","Position":"WR","Salary":4800,"ProjPoints":7.71,"value":1.61},{"Player":"Kaelon Black","Position":"RB","Salary":4500,"ProjPoints":7.42,"value":1.65}],"KC":[{"Player":"Kenneth Walker III","Position":"RB","Salary":7700,"ProjPoints":14.92,"value":1.94},{"Player":"Patrick Mahomes","Position":"QB","Salary":6000,"ProjPoints":13.0,"value":2.17},{"Player":"Travis Kelce","Position":"TE","Salary":5400,"ProjPoints":12.75,"value":2.36},{"Player":"Justin Fields","Position":"QB","Salary":4500,"ProjPoints":10.83,"value":2.41},{"Player":"Emmett Johnson","Position":"RB","Salary":5700,"ProjPoints":8.82,"value":1.55},{"Player":"Josh Downs","Position":"WR","Salary":5200,"ProjPoints":8.4,"value":1.62}]},"leaks_against":{"SF":{"QB":{"season":18.5,"recent":27.0,"delta":8.5,"trend":"GROWING"},"RB":{"season":20.3,"recent":9.4,"delta":-10.8,"trend":"SHRINKING"},"WR":{"season":34.4,"recent":51.5,"delta":17.1,"trend":"GROWING"},"TE":{"season":13.5,"recent":18.9,"delta":5.4,"trend":"GROWING"},"TOT":{"season":86.7,"recent":106.9,"delta":20.2,"trend":"GROWING"}},"KC":{"QB":{"season":13.7,"recent":13.3,"delta":-0.3,"trend":"stable"},"RB":{"season":20.3,"recent":20.7,"delta":0.4,"trend":"stable"},"WR":{"season":25.5,"recent":27.7,"delta":2.2,"trend":"stable"},"TE":{"season":16.2,"recent":11.4,"delta":-4.8,"trend":"SHRINKING"},"TOT":{"season":75.7,"recent":73.2,"delta":-2.5,"trend":"stable"}}}}],"top_board":[{"Player":"Cam Ward","Position":"QB","Salary":6100,"ProjPoints":20.69,"value":3.39,"Team":"TEN","Opponent":"LV"},{"Player":"Brock Purdy","Position":"QB","Salary":7000,"ProjPoints":18.4,"value":2.63,"Team":"SF","Opponent":"KC"},{"Player":"Christian McCaffrey","Position":"RB","Salary":8500,"ProjPoints":18.08,"value":2.13,"Team":"SF","Opponent":"KC"},{"Player":"Tony Pollard","Position":"RB","Salary":7200,"ProjPoints":17.9,"value":2.49,"Team":"TEN","Opponent":"LV"},{"Player":"Chuba Hubbard","Position":"RB","Salary":8200,"ProjPoints":17.6,"value":2.15,"Team":"CAR","Opponent":"PIT"},{"Player":"Bryce Young","Position":"QB","Salary":6500,"ProjPoints":17.52,"value":2.7,"Team":"CAR","Opponent":"PIT"},{"Player":"Spencer Rattler","Position":"QB","Salary":5300,"ProjPoints":17.43,"value":3.29,"Team":"NO","Opponent":"ARI"},{"Player":"Fernando Mendoza","Position":"QB","Salary":5700,"ProjPoints":16.67,"value":2.92,"Team":"LV","Opponent":"TEN"},{"Player":"Baker Mayfield","Position":"QB","Salary":5500,"ProjPoints":16.48,"value":3.0,"Team":"TB","Opponent":"ATL"},{"Player":"Justin Herbert","Position":"QB","Salary":5600,"ProjPoints":16.38,"value":2.92,"Team":"LAC","Opponent":"MIA"},{"Player":"Chris Olave","Position":"WR","Salary":6900,"ProjPoints":15.07,"value":2.18,"Team":"NO","Opponent":"ARI"},{"Player":"Kenneth Walker III","Position":"RB","Salary":7700,"ProjPoints":14.92,"value":1.94,"Team":"KC","Opponent":"SF"},{"Player":"Zay Flowers","Position":"WR","Salary":7200,"ProjPoints":14.89,"value":2.07,"Team":"BAL","Opponent":"CLE"},{"Player":"Tetairoa McMillan","Position":"WR","Salary":7400,"ProjPoints":14.67,"value":1.98,"Team":"CAR","Opponent":"PIT"},{"Player":"Ashton Jeanty","Position":"RB","Salary":6400,"ProjPoints":14.15,"value":2.21,"Team":"LV","Opponent":"TEN"},{"Player":"Travis Etienne Jr.","Position":"RB","Salary":5800,"ProjPoints":13.72,"value":2.37,"Team":"NO","Opponent":"ARI"},{"Player":"Shedeur Sanders","Position":"QB","Salary":5200,"ProjPoints":13.49,"value":2.59,"Team":"CLE","Opponent":"BAL"},{"Player":"Andy Dalton","Position":"QB","Salary":4600,"ProjPoints":13.15,"value":2.86,"Team":"ATL","Opponent":"TB"},{"Player":"Patrick Mahomes","Position":"QB","Salary":6000,"ProjPoints":13.0,"value":2.17,"Team":"KC","Opponent":"SF"},{"Player":"Rhamondre Stevenson","Position":"RB","Salary":6300,"ProjPoints":12.99,"value":2.06,"Team":"NE","Opponent":"NYJ"}],"cheap_value":[{"Player":"Charlie Kolar","Position":"TE","Salary":2800,"ProjPoints":9.2,"value":3.29,"Team":"LAC","Opponent":"MIA"},{"Player":"Calvin Ridley","Position":"WR","Salary":3600,"ProjPoints":11.11,"value":3.09,"Team":"TEN","Opponent":"LV"},{"Player":"Eli Raridon","Position":"TE","Salary":3000,"ProjPoints":8.91,"value":2.97,"Team":"NE","Opponent":"NYJ"},{"Player":"Josh Cuevas","Position":"TE","Salary":2500,"ProjPoints":7.27,"value":2.91,"Team":"BAL","Opponent":"CLE"},{"Player":"Andy Dalton","Position":"QB","Salary":4600,"ProjPoints":13.15,"value":2.86,"Team":"ATL","Opponent":"TB"},{"Player":"Kyle McCord","Position":"QB","Salary":4000,"ProjPoints":11.13,"value":2.78,"Team":"MIA","Opponent":"LAC"},{"Player":"Mac Jones","Position":"QB","Salary":4500,"ProjPoints":12.33,"value":2.74,"Team":"SF","Opponent":"KC"},{"Player":"Gunnar Helm","Position":"TE","Salary":3700,"ProjPoints":10.05,"value":2.72,"Team":"TEN","Opponent":"LV"},{"Player":"Ted Hurst III","Position":"WR","Salary":4400,"ProjPoints":11.91,"value":2.71,"Team":"TB","Opponent":"ATL"},{"Player":"Reggie Virgil","Position":"WR","Salary":4300,"ProjPoints":11.39,"value":2.65,"Team":"ARI","Opponent":"NO"},{"Player":"Zach Wilson","Position":"QB","Salary":4000,"ProjPoints":10.47,"value":2.62,"Team":"NO","Opponent":"ARI"},{"Player":"Juwan Johnson","Position":"TE","Salary":3600,"ProjPoints":9.44,"value":2.62,"Team":"NO","Opponent":"ARI"},{"Player":"Tommy Tremble","Position":"TE","Salary":4400,"ProjPoints":11.46,"value":2.6,"Team":"CAR","Opponent":"PIT"},{"Player":"Tre Tucker","Position":"WR","Salary":4500,"ProjPoints":11.66,"value":2.59,"Team":"LV","Opponent":"TEN"},{"Player":"Noah Fant","Position":"TE","Salary":2600,"ProjPoints":6.73,"value":2.59,"Team":"NO","Opponent":"ARI"},{"Player":"Derius Davis","Position":"WR","Salary":3100,"ProjPoints":8.01,"value":2.58,"Team":"LAC","Opponent":"MIA"},{"Player":"Xavier Restrepo","Position":"WR","Salary":4100,"ProjPoints":10.48,"value":2.56,"Team":"TEN","Opponent":"LV"},{"Player":"Mitchell Trubisky","Position":"QB","Salary":4000,"ProjPoints":10.14,"value":2.54,"Team":"TEN","Opponent":"LV"},{"Player":"Jacoby Brissett","Position":"QB","Salary":4800,"ProjPoints":12.13,"value":2.53,"Team":"BAL","Opponent":"CLE"},{"Player":"Carson Beck","Position":"QB","Salary":4700,"ProjPoints":11.87,"value":2.53,"Team":"ARI","Opponent":"NO"}],"dst":[{"Player":"Jets","Salary":2600,"Team":"NYJ","Opponent":"NE","ProjPoints":9.45,"value":3.63},{"Player":"Ravens","Salary":2900,"Team":"BAL","Opponent":"CLE","ProjPoints":9.21,"value":3.18},{"Player":"Saints","Salary":3200,"Team":"NO","Opponent":"ARI","ProjPoints":8.98,"value":2.81},{"Player":"Chargers","Salary":3000,"Team":"LAC","Opponent":"MIA","ProjPoints":8.82,"value":2.94},{"Player":"Buccaneers","Salary":3100,"Team":"TB","Opponent":"ATL","ProjPoints":8.23,"value":2.65},{"Player":"Panthers","Salary":2600,"Team":"CAR","Opponent":"PIT","ProjPoints":8.0,"value":3.08},{"Player":"Dolphins","Salary":2200,"Team":"MIA","Opponent":"LAC","ProjPoints":7.78,"value":3.54},{"Player":"Falcons","Salary":2500,"Team":"ATL","Opponent":"TB","ProjPoints":7.44,"value":2.98},{"Player":"Browns","Salary":2700,"Team":"CLE","Opponent":"BAL","ProjPoints":7.31,"value":2.71},{"Player":"Patriots","Salary":3400,"Team":"NE","Opponent":"NYJ","ProjPoints":7.2,"value":2.12}]};
+var WX={"TB@ATL":["RETRACTABLE"],"CLE@BAL":["49\u00b0 \u00b7 6 mph"],"LAC@MIA":["78\u00b0 \u00b7 8 mph"],"ARI@NO":["DOME"],"NE@NYJ":["49\u00b0 \u00b7 4 mph"],"CAR@PIT":["43\u00b0 \u00b7 6 mph"],"TEN@LV":["DOME"],"SF@KC":["42\u00b0 \u00b7 5 mph"]};
+var MOVE={"TEN@LV":"LV 27.0","SF@KC":"SF 24.8","CAR@PIT":"CAR 22.8","ARI@NO":"NO 25.3","TB@ATL":"TB 22.8","LAC@MIA":"LAC 23.0","CLE@BAL":"BAL 21.8","NE@NYJ":"NYJ 21.0"};
+var TC={"TB":"#ff3355","ATL":"#ff7a59","CLE":"#fb6a2a","BAL":"#9a7bff","LAC":"#ffc72c","MIA":"#1fc8c0","ARI":"#ff5a6e","NO":"#d3bc8d","NE":"#6d8dff","NYJ":"#3ecf7a","CAR":"#2ea3e0","PIT":"#ffb612","TEN":"#7ec8e3","LV":"#c0c6ce","SF":"#ff8a3d","KC":"#ffd23d"};
+var GFLAGS={"TEN@LV":[["red","TATE OUT"],["green","BOWERS CLEARED"]],"SF@KC":[["red","DEEBO + EVANS OUT"],["green","SF FUNNELS CMC / KITTLE"]],"CAR@PIT":[["green","HUBBARD + YOUNG Q-FREE"]],"ARI@NO":[["red","SHOUGH OUT"],["amber","SLOVIS Q \u00b7 WON'T START"]],"TB@ATL":[["red","BIJAN / LONDON / BUCKY OUT"],["green","TUCKER TB LEAD"],["green","PITTS CLEARED"]],"LAC@MIA":[["amber","MIA QB ROLE CHECK SUN"]],"CLE@BAL":[["red","LAMAR IR"]],"NE@NYJ":[["red","MAYE OUT"],["amber","STEVENSON NEW Q \u00b7 UNDISCOUNTED"]]};
+var PTAG={"Brock Bowers":["green","CLEARED SAT"],"Rhamondre Stevenson":["amber","Q \u00b7 UNDISCOUNTED"],"Kyle Pitts Sr.":["green","CLEARED SAT"],"Drake London":["red","OUT"],"Sean Tucker":["green","TB LEAD \u00b7 BUCKY OUT"],"George Kittle":["green","FUNNEL \u00b7 DEEBO/EVANS OUT"],"Charlie Kolar":["green","BEST SUB-$5K VALUE \u00b7 PROVEN"],"Calvin Ridley":["amber","EMERGING \u00b7 SNAP-CONFIRMED"]};
+var OUT={"Bijan Robinson":1,"Drake London":1,"Mike Evans":1,"Deebo Samuel Sr.":1,"Carnell Tate":1};
+var UNHALVE={};
+function applyGates(list){(list||[]).forEach(function(p){
+ if(UNHALVE[p.Player]!=null){p.ProjPoints=UNHALVE[p.Player];p.value=+(p.ProjPoints/(p.Salary/1000)).toFixed(2)}
+ if(OUT[p.Player]){p.out=true}});return list}
+DATA.games.forEach(function(g){Object.keys(g.sides).forEach(function(t){
+ g.sides[t]=applyGates(g.sides[t]).sort(function(a,b){return (a.out?1:0)-(b.out?1:0)||b.ProjPoints-a.ProjPoints})})});
+applyGates(DATA.top_board);applyGates(DATA.cheap_value);
+DATA.top_board=DATA.top_board.filter(function(p){return !p.out}).sort(function(a,b){return b.ProjPoints-a.ProjPoints});
+DATA.cheap_value=DATA.cheap_value.filter(function(p){return !p.out});
+var GC={"TEN@LV":{"tier":"yes","tl":"YES \u00b7 TARGET \u00b7 51.5 WED \u00b7 LV IMPLIED 27.0","v":["Ward 20.69 tops the slate. ","Pollard with him, dome."],"stack":"TEN","trap":"Tate OUT Saturday; Bowers cleared at 11.68. WR leak vs TEN +27.2 is stale Nov 22.","cheap":"Ridley $3,600 / 11.11 \u00b7 3.09/1k \u2014 EMERGING, snap-confirmed."},"SF@KC":{"tier":"yes","tl":"YES \u00b7 TARGET \u00b7 46.5 WED \u00b7 SF IMPLIED 24.8","v":["Purdy + CMC. ","Kittle the catcher."],"stack":"SF","trap":"Deebo + Evans OUT Saturday \u2014 SF funnels to CMC + Kittle. Walker 14.92 bring-back, Mahomes only 13.00.","cheap":"No cheap ceiling here \u2014 Allen $4,800 / 7.71 is the thinnest door."},"CAR@PIT":{"tier":"yes","tl":"YES \u00b7 TARGET \u00b7 42.5 WED \u00b7 CAR IMPLIED 22.8","v":["Young + Hubbard + McMillan. ","PIT implied 19.8."],"stack":"CAR","trap":"Trap: Metcalf 11.57 is the only PIT door \u2014 Howard 9.64 at QB caps the bring-back. PIT leaks stale Nov 22.","cheap":"Tremble $4,400 / 11.46 \u00b7 2.60/1k."},"ARI@NO":{"tier":"play","tl":"PLAYABLE \u00b7 44.5 WED \u00b7 NO IMPLIED 25.3 \u00b7 DOME","v":["Rattler + Olave. ","Etienne with them."],"stack":"NO","trap":"Trap: Slovis Q won't start \u2014 Beck 11.87 is the ARI QB. Shough out for NO, Rattler's job is clean.","cheap":"Virgil $4,300 / 11.39 \u00b7 Juwan Johnson $3,600 / 9.44."},"TB@ATL":{"tier":"play","tl":"PLAYABLE \u00b7 GATE-HEAVY \u00b7 42.5 WED","v":["Mayfield + Tucker. ","ATL gutted."],"stack":"TB","trap":"Bijan/London/Bucky OUT Saturday. Tucker is TB's lead back; Pitts cleared is ATL's door.","cheap":"Hurst $4,400 / 11.91 \u00b7 2.71/1k."},"LAC@MIA":{"tier":"play","tl":"PLAYABLE \u00b7 ONE ANGLE \u00b7 41.5 WED \u00b7 MIA IMPLIED 18.5","v":["Herbert alone. ","MIA implied slate-low."],"stack":"LAC","trap":"Trap: Willis 11.59 with McCord 11.13 right behind him \u2014 MIA QB role check Sunday before any MIA piece.","cheap":"Kolar $2,800 / 9.20 \u00b7 3.29/1k \u2014 best sub-$5K value, PROVEN."},"CLE@BAL":{"tier":"fade","tl":"FADE / GATE \u00b7 40.5 WED \u00b7 LAMAR IR","v":["Flowers or pass. ","40.5 floor."],"stack":"BAL","trap":"Trap: Lamar IR, Brissett 12.13 caps BAL; Sanders 13.49 + Fannin 11.87 is the whole CLE door.","cheap":"Cuevas $2,500 / 7.27 dart only."},"NE@NYJ":{"tier":"fade","tl":"FADE / GATE \u00b7 40.5 WED \u00b7 MAYE OUT","v":["40.5 floor. ","Stevenson gate on top."],"stack":"NYJ","trap":"Trap: Maye out, DeVito 12.59; Stevenson 12.99 is a new Q the bake never discounted \u2014 do not build on it blind.","cheap":"Raridon $3,000 / 8.91 \u00b7 Jets DST $2,600 / 9.45."}};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function money(n){return "$"+(n/1000).toFixed(1)+"k"}
+function sgn(n){return (n>0?"+":"")+n.toFixed(1)}
+function moveTxt(k){return (MOVE[k]||"").replace("— Wed","—").replace(".0","")}
+function clean(list){var qb=0;return list.filter(function(p){if(p.out)return false;
+ if(p.Position==="QB"){qb++;return qb===1}return p.Position!=="DST"})}
+function bestLeak(g,def){var lk=g.leaks_against[def],best=null;
+ ["QB","RB","WR","TE"].forEach(function(pos){if(!best||lk[pos].delta>lk[best].delta)best=pos});
+ return{pos:best,d:lk[best].delta,recent:lk[best].recent,season:lk[best].season}}
+function tagFor(p){var t=PTAG[p.Player];return t?'<span class="gtag '+t[0]+'">'+t[1]+"</span>":""}
+function posPlayer(g,off,pos){var ps=clean(g.sides[off]).filter(function(p){return p.Position===pos});
+ return ps.length?ps[0]:null}
+function gameObj(key){return DATA.games.filter(function(g){return g.game===key})[0]}
+function topPlay(g){var t=g.game.split("@");
+ return clean(g.sides[t[0]]).concat(clean(g.sides[t[1]])).sort(function(a,b){return b.ProjPoints-a.ProjPoints})[0]}
+function gateDot(key){var f=GFLAGS[key]||[];
+ if(f.some(function(x){return x[0]==="red"}))return"red";
+ if(f.some(function(x){return x[0]==="amber"}))return"amber";return"green"}
+function lastName(n){var p=n.replace(/ Jr\.| Sr\.| III| II/g,"").split(" ");return p[p.length-1]}
+var curPage="slate",curGameKey="TEN@LV";
+function showPage(id){
+ curPage=id;closeSheet();
+ Array.prototype.forEach.call(document.querySelectorAll(".page"),function(p){
+  p.classList.toggle("on",p.id==="page-"+id)});
+ Array.prototype.forEach.call(document.querySelectorAll("#mainnav button"),function(b){
+  b.classList.toggle("on",b.dataset.nav===id)});
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){
+ b.onclick=function(){showPage(b.dataset.nav)}});
+(function(){
+ var tiers=[["yes","TARGET · BUILD HERE","th-target"],["play","PLAYABLE · ONE ANGLE","th-play"],
+            ["fade","FADE / GATE · WAIT OR SKIP","th-fade"]];
+ var html="";
+ tiers.forEach(function(t){
+  var gs=DATA.games.filter(function(g){return GC[g.game].tier===t[0]})
+   .sort(function(a,b){return b.total-a.total});
+  html+='<div class="tierhead '+t[2]+'"><span>'+t[1]+'</span><small>'+gs.length+' GAMES</small></div>';
+  gs.forEach(function(g){
+   var teams=g.game.split("@"),top=topPlay(g);
+   var flags=(GFLAGS[g.game]||[]).map(function(f){return f[1]}).join(" · ");
+   html+='<button class="grow" data-g="'+g.game+'" aria-label="'+g.game+" total "+g.total+". "+esc(flags)+'">'+
+    '<span class="mu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
+    '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+    '<span class="gtot">'+g.total.toFixed(1).replace(/\.0$/,"")+' <small>'+esc(moveTxt(g.game))+'</small></span>'+
+    '<span class="gtop">'+esc(lastName(top.Player))+' <b>'+top.ProjPoints.toFixed(2)+'</b> <small>'+
+     top.Position+'</small></span>'+
+    '<span class="dot '+gateDot(g.game)+'"></span></button>'});
+ });
+ document.getElementById("tiers").innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll(".grow"),function(b){
+  b.onclick=function(){openGame(b.dataset.g)}});
+})();
+function sliderCard(g,def,off){
+ var l=bestLeak(g,def),lk=g.leaks_against[def][l.pos],who=posPlayer(g,off,l.pos);
+ var color=TC[off]||"#5b9bff",spot=l.d>=2;
+ var pct=Math.max(2,Math.min(98,(l.d+12)/26*100));
+ var tag=l.d>=4?"SOFT SPOT":l.d>=2?"LEAN":l.d<=-4?"WALL":"MIDDLE";
+ return '<div class="srow'+(spot?" spot":"")+'" style="color:'+color+'">'+
+  '<div><div class="pos">'+l.pos+'</div><span class="tag"'+(spot?' style="background:'+color+'"':"")+">"+tag+"</span></div>"+
+  '<div><div class="sline"><span>'+off+" "+l.pos+" vs "+def+' <small>season '+lk.season.toFixed(1)+" · "+
+   lk.trend.toLowerCase()+'</small></span><span class="big">'+lk.recent.toFixed(1)+
+   ' <small>Δ '+sgn(l.d)+"</small></span></div>"+
+  '<div class="slider"><span class="zero"></span><span class="dot2" style="left:'+pct+"%;border-color:"+color+'"></span></div>'+
+  (who?'<div class="sline" style="margin-top:4px"><span>'+esc(who.Player)+' <small>'+who.Position+" · "+
+   money(who.Salary)+'</small></span><span class="big">'+who.ProjPoints.toFixed(2)+"</span></div>":"")+
+  "</div></div>";
+}
+function ingHTML(p,team,role){
+ if(!p)return"";
+ return '<div class="ing"><div class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+
+  esc(p.Player)+tagFor(p)+"<small>"+role+" · "+p.Position+" · "+money(p.Salary)+" · "+
+  p.value.toFixed(2)+'/1k</small></div><div class="pj">'+p.ProjPoints.toFixed(2)+"<small>PROJ</small></div></div>";
+}
+function openGame(key){
+ curGameKey=key;
+ var g=gameObj(key),m=GC[key],teams=key.split("@"),stack=m.stack;
+ var opp=teams[0]===stack?teams[1]:teams[0];
+ var side=clean(g.sides[stack]),qb=side.filter(function(p){return p.Position==="QB"})[0];
+ var catchers=side.filter(function(p){return p.Position==="WR"||p.Position==="TE"});
+ var opt=side.filter(function(p){return p!==qb&&p!==catchers[0]})[0];
+ var bring=clean(g.sides[opp]).filter(function(p){return p.Position!=="QB"}).slice(0,2);
+ var gates=(GFLAGS[key]||[]).map(function(f){
+  return '<span class="mchip '+f[0]+'">'+f[1]+"</span>"}).join("");
+ var dsts=DATA.dst.filter(function(d){return teams.indexOf(d.Team)>=0});
+ var dstTxt=dsts.length?dsts.map(function(d){return d.Player+" "+d.ProjPoints.toFixed(2)}).join(" · "):"none top-10";
+ document.getElementById("gamewrap").innerHTML=
+  '<div class="ghead2"><button class="back" id="gvBack">← SLATE</button>'+
+   '<span class="gmu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
+   '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+   '<span class="gtotal"><span class="n">'+g.total.toFixed(1).replace(/\.0$/,"")+
+   '</span><span class="l">WED · '+esc(moveTxt(key))+" · "+esc(WX[key][0])+"</span></span></div>"+
+  '<div class="chiprow"><span class="tierbadge '+m.tier+'">'+m.tl+"</span>"+gates+"</div>"+
+  '<h2 class="gverdict">'+esc(m.v[0])+'<span style="color:'+TC[stack]+'">'+esc(m.v[1])+"</span></h2>"+
+  '<div class="lab"><b>Who + why</b> · soft spots · leaks stale Nov 22</div>'+
+  '<div class="sliders">'+sliderCard(g,teams[1],teams[0])+sliderCard(g,teams[0],teams[1])+"</div>"+
+  '<div class="stackgrid">'+
+   '<div class="stacktile"><div class="sl" style="color:'+TC[stack]+'">MAIN STACK · '+stack+"</div>"+
+    ingHTML(qb,stack,"QB")+ingHTML(catchers[0],stack,"TOP CATCHER")+ingHTML(opt,stack,"OPTION")+"</div>"+
+   '<div class="stacktile bring"><div class="sl">BRING-BACK · '+opp+"</div>"+
+    bring.map(function(p,i){return ingHTML(p,opp,i?"OPTION":"BRING-BACK")}).join("")+
+    '<div class="ing"><div class="nm">DST veto<small>No DST vs your stack · '+esc(dstTxt)+
+    '</small></div><div class="pj">—<small>VETO</small></div></div></div></div>'+
+  '<div class="else">'+
+   '<div class="elsechip green"><b>CHEAP</b> · '+esc(m.cheap)+"</div>"+
+   '<div class="elsechip amber">'+esc(m.trap)+"</div></div>"+
+  '<button class="bigbtn" id="gvBuild">OPEN '+key+" IN BUILD →</button>"+
+  '<div class="note">Wed bake · Sat gates · Sun 11 inactives · ingredients only</div>';
+ showPage("game");
+ document.getElementById("gvBack").onclick=function(){showPage("slate")};
+ document.getElementById("gvBuild").onclick=function(){openBuildForGame(key)};
+}
+openGame("TEN@LV");showPage("slate");
+var BNODES=[{"t":"MAIN STACK \u00b7 WARD CORE","sub":"Complete Ward \u00b7 WR spot","opts":[{"id":"opt-ridley","label":"Ridley","name":"Calvin Ridley","color":"#7ec8e3","sal":3600,"proj":11.11,"spots":1,"show":"11.11","meta":"WR \u00b7 TEN \u00b7 $3,600 \u00b7 3.09/1k \u00b7 EMERGING, snap-confirmed \u00b7 Ward stack \u00b7 +$3,600 \u00b7 1 spot"},{"id":"opt-ayomanor","label":"Ayomanor","name":"Elic Ayomanor","color":"#7ec8e3","sal":5100,"proj":12.2,"spots":1,"show":"12.20","meta":"WR \u00b7 TEN \u00b7 $5,100 \u00b7 top TEN catcher in bake \u00b7 Tate OUT \u00b7 +$5,100 \u00b7 1 spot"},{"id":"opt-restrepo","label":"Restrepo","name":"Xavier Restrepo","color":"#7ec8e3","sal":4100,"proj":10.48,"spots":1,"show":"10.48","meta":"WR \u00b7 TEN \u00b7 $4,100 \u00b7 2.56/1k \u00b7 Ward stack, cheaper \u00b7 +$4,100 \u00b7 1 spot"}],"note":"Tate OUT Saturday \u2014 Ayomanor/Ridley/Restrepo absorb the TEN WR tree."},{"t":"BRING-BACK \u00b7 LV","sub":"Other side of TEN@LV 51.5","opts":[{"id":"opt-tucker","label":"Tucker","name":"Tre Tucker","color":"#c0c6ce","sal":4500,"proj":11.66,"spots":1,"show":"11.66","meta":"WR \u00b7 LV \u00b7 $4,500 \u00b7 2.59/1k \u00b7 LV implied 27.0 high \u00b7 +$4,500 \u00b7 1 spot"},{"id":"opt-bowers","label":"Bowers","name":"Brock Bowers \u2014 cleared","color":"#c0c6ce","sal":6800,"proj":11.68,"spots":1,"show":"11.68","meta":"TE \u00b7 LV \u00b7 $6,800 \u00b7 11.68 \u00b7 cleared Saturday, full-go \u00b7 +$6,800 \u00b7 1 spot"},{"id":"opt-mayer","label":"Mayer","name":"Michael Mayer","color":"#c0c6ce","sal":2800,"proj":6.77,"spots":1,"show":"6.77","meta":"TE \u00b7 LV \u00b7 $2,800 \u00b7 cheap LV TE door \u00b7 +$2,800 \u00b7 1 spot"}]},{"t":"MINI-STACK / ANCHOR","sub":"Second game anchor \u00b7 WR or TE","opts":[{"id":"opt-mcmillan","label":"McMillan","name":"Tetairoa McMillan","color":"#2ea3e0","sal":7400,"proj":14.67,"spots":1,"show":"14.67","meta":"WR \u00b7 CAR \u00b7 $7,400 \u00b7 Hubbard game anchor \u00b7 eats the remainder \u00b7 +$7,400 \u00b7 1 spot"},{"id":"opt-kittle","label":"Kittle","name":"George Kittle","color":"#ff8a3d","sal":6300,"proj":12.88,"spots":1,"show":"12.88","meta":"TE \u00b7 SF \u00b7 $6,300 \u00b7 CMC game anchor \u00b7 +$6,300 \u00b7 1 spot"},{"id":"opt-mcbride","label":"McBride","name":"Trey McBride","color":"#ff5a6e","sal":6500,"proj":12.49,"spots":1,"show":"12.49","meta":"TE \u00b7 ARI \u00b7 $6,500 \u00b7 Olave game bring-back \u00b7 +$6,500 \u00b7 1 spot"}],"note":"Anchors blow the $3,275 avg \u2014 pricing one means cheap ceiling + cheap DST around it."},{"t":"CHEAP CEILING \u00b7 PROVEN","sub":"Best sub-$5K value first","opts":[{"id":"opt-kolar","label":"Kolar","name":"Charlie Kolar","color":"#ffc72c","sal":2800,"proj":9.2,"spots":1,"show":"9.20","meta":"TE \u00b7 LAC \u00b7 $2,800 \u00b7 3.29/1k best sub-$5K value \u00b7 PROVEN role \u00b7 +$2,800 \u00b7 1 spot"},{"id":"opt-hurst","label":"Hurst","name":"Ted Hurst III","color":"#ff3355","sal":4400,"proj":11.91,"spots":1,"show":"11.91","meta":"WR \u00b7 TB \u00b7 $4,400 \u00b7 2.71/1k \u00b7 Bucky out, TB funnel \u00b7 +$4,400 \u00b7 1 spot"},{"id":"opt-tremble","label":"Tremble","name":"Tommy Tremble","color":"#2ea3e0","sal":4400,"proj":11.46,"spots":1,"show":"11.46","meta":"TE \u00b7 CAR \u00b7 $4,400 \u00b7 2.60/1k \u00b7 Hubbard game \u00b7 +$4,400 \u00b7 1 spot"},{"id":"opt-virgil","label":"Virgil","name":"Reggie Virgil","color":"#ff5a6e","sal":4300,"proj":11.39,"spots":1,"show":"11.39","meta":"WR \u00b7 ARI \u00b7 $4,300 \u00b7 2.65/1k \u00b7 Olave game bring-back \u00b7 +$4,300 \u00b7 1 spot"}]},{"t":"DST + VETO GATE","sub":"Defense last \u00b7 veto check before lock","opts":[{"id":"opt-jets","label":"Jets DST","name":"Jets DST","color":"#3ecf7a","sal":2600,"proj":9.45,"spots":1,"show":"9.45","meta":"NYJ vs NE \u00b7 $2,600 \u00b7 slate-top DST \u00b7 Maye out \u00b7 +$2,600 \u00b7 1 spot"},{"id":"opt-ravens","label":"Ravens DST","name":"Ravens DST","color":"#9a7bff","sal":2900,"proj":9.21,"spots":1,"show":"9.21","meta":"BAL vs CLE \u00b7 $2,900 \u00b7 40.5 floor game \u00b7 +$2,900 \u00b7 1 spot"},{"id":"opt-chargers","label":"Chargers DST","name":"Chargers DST","color":"#ffc72c","sal":3000,"proj":8.82,"spots":1,"show":"8.82","meta":"LAC vs MIA \u00b7 $3,000 \u00b7 MIA implied 18.5 low \u00b7 +$3,000 \u00b7 1 spot"},{"id":"opt-saints","label":"Saints DST","name":"Saints DST","color":"#d3bc8d","sal":3200,"proj":8.98,"spots":1,"show":"8.98","meta":"NO vs ARI \u00b7 $3,200 \u00b7 dome \u00b7 +$3,200 \u00b7 1 spot"}],"veto":["OUT SAT \u00b7 Bijan / London / Bucky / Evans / Deebo / Tate","CLEARED SAT \u00b7 Bowers / Pitts","VETO \u00b7 Lamar IR \u00b7 Maye OUT \u00b7 Shough OUT","GATE \u00b7 Stevenson Q undiscounted","VETO \u00b7 Slovis Q won't start \u2014 Beck is ARI QB","No DST against Ward \u2014 LV DST vetoed"]}];
+var CORE_SAL=36900,CORE_PROJ=89.34,LEFT0=13100,SPOTS0=4;
+var bSel={};
+function fmt$(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US")}
+function optById(id){for(var i=0;i<BNODES.length;i++){for(var j=0;j<BNODES[i].opts.length;j++){
+ if(BNODES[i].opts[j].id===id)return{node:i,opt:BNODES[i].opts[j]}}}return null}
+function renderNodes(){
+ document.getElementById("nodes").innerHTML=BNODES.map(function(n,i){
+  var sel=bSel[i]?optById(bSel[i]).opt:null;
+  return '<button class="bnode'+(sel?" has":"")+'" data-node="'+i+'" aria-label="Node '+(i+1)+" "+n.t+'">'+
+   '<span class="bn">'+(i+1)+'</span><span class="bt"><b>'+n.t+"</b><small>"+n.sub+"</small></span>"+
+   '<span class="bsel">'+(sel?esc(sel.label.toUpperCase()):"")+'</span><span class="chev">▸</span></button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".bnode"),function(b){
+  b.onclick=function(){openSheet(+b.dataset.node)}});
+}
+function buildMath(){
+ var sal=0,proj=0,spots=0,labels=[];
+ Object.keys(bSel).forEach(function(i){var o=optById(bSel[i]).opt;
+  sal+=o.sal;proj+=o.proj;spots+=o.spots;labels.push(o.label)});
+ var left=LEFT0-sal,leftSpots=SPOTS0-spots;
+ var spentEl=document.getElementById("bSpent"),leftEl=document.getElementById("bLeft"),avgEl=document.getElementById("bAvg");
+ spentEl.textContent=labels.length?fmt$(CORE_SAL+sal):"$36.9k";
+ document.getElementById("bSpentL").textContent=(labels.length?"SPENT":"CORE 5")+" · "+(CORE_PROJ+proj).toFixed(2)+" PROJ";
+ leftEl.textContent=fmt$(left);leftEl.className="n"+(left<0?" over":"");
+ document.getElementById("bLeftL").textContent="LEFT · "+leftSpots+(leftSpots===1?" SPOT":" SPOTS");
+ avgEl.textContent=leftSpots>0?fmt$(Math.round(left/leftSpots)):"—";
+ avgEl.className="n"+((leftSpots>0&&left/leftSpots<3000)||leftSpots<0?" over":"");
+ document.getElementById("bAvgL").textContent=leftSpots>0?"AVG / SPOT":"NO SPOTS LEFT";
+ var line=document.getElementById("bPriced");
+ if(!labels.length){line.textContent="No pieces priced — the $13,100 is all yours to place."}
+ else{
+  var warn=left<0?" Over cap — swap a core piece out or unprice something.":
+   leftSpots<0?" More priced spots than the four left (WR·WR·TE·DST) — unprice a piece.":
+   leftSpots===0?" All four spots priced by you — your call at lock.":"";
+  line.innerHTML="Priced: <b>"+labels.map(esc).join(" · ")+"</b> — +"+fmt$(sal)+" · "+spots+
+   (spots===1?" spot":" spots")+" · proj +"+proj.toFixed(2)+"."+esc(warn)}
+ renderNodes();
+}
+var sheetNode=null;
+function openSheet(i){
+ sheetNode=i;var n=BNODES[i];
+ var html='<div class="sheethead"><div><b>'+(i+1)+" · "+n.t+"</b><small>"+n.sub+
+  ' · tap a piece to price it</small></div><button class="done" id="sheetDone">DONE</button></div>';
+ html+=n.opts.map(function(o){
+  return '<button class="bopt'+(bSel[i]===o.id?" on":"")+'" data-opt="'+o.id+'">'+
+   '<span class="nm"><span style="color:'+o.color+'">●</span> '+esc(o.name)+
+   (o.core?'<span class="corebadge">'+o.core+"</span>":"")+"<small>"+esc(o.meta)+"</small></span>"+
+   '<span class="pj">'+o.show+"<small>"+(o.spots===2?"COMBO PROJ":"PROJ")+"</small></span></button>";
+ }).join("");
+ if(n.note)html+='<div class="elsechip amber">'+esc(n.note)+"</div>";
+ if(n.veto)html+='<div class="elsechips">'+n.veto.map(function(v){
+  return '<span class="mchip '+(v.indexOf("CHECK")===0?"amber":v.indexOf("VETO")===0?"red":"")+'">'+esc(v)+"</span>"}).join("")+"</div>";
+ var sheet=document.getElementById("sheet");sheet.innerHTML=html;
+ sheet.classList.add("on");document.getElementById("scrim").classList.add("on");
+ document.getElementById("sheetDone").onclick=closeSheet;
+ Array.prototype.forEach.call(sheet.querySelectorAll(".bopt"),function(b){
+  b.onclick=function(){
+   if(bSel[i]===b.dataset.opt)delete bSel[i];else bSel[i]=b.dataset.opt;
+   buildMath();openSheet(i)}});
+}
+function closeSheet(){
+ var sheet=document.getElementById("sheet");if(sheet)sheet.classList.remove("on");
+ var scrim=document.getElementById("scrim");if(scrim)scrim.classList.remove("on");
+ sheetNode=null;
+}
+document.getElementById("scrim").onclick=closeSheet;
+document.getElementById("bReset").onclick=function(){bSel={};buildMath();closeSheet()};
+function openBuildForGame(key){
+ var preset={"TEN@LV":"opt-ridley","SF@KC":"opt-kittle","CAR@PIT":"opt-mcmillan","ARI@NO":"opt-mcbride","TB@ATL":"opt-hurst","LAC@MIA":"opt-kolar","CLE@BAL":"opt-ravens","NE@NYJ":"opt-jets"}[key];
+ bSel={};
+ if(preset){var f=optById(preset);if(f)bSel[f.node]=preset}
+ buildMath();showPage("build");
+}
+document.getElementById("pinCore").onclick=function(){showPage("build")};
+document.getElementById("pinCore2").onclick=function(){showPage("build")};
+document.getElementById("pinCheap").onclick=function(){showPage("build");openSheet(3)};
+buildMath();
+(function(){
+ var cleared=["Ward 20.69","Pollard 17.90","CMC 18.08","Hubbard 17.60","Olave 15.07","Bowers ✓ cleared","Pitts ✓ cleared","Tucker TB lead","Kittle funnel"];
+ document.getElementById("gateCleared").innerHTML=cleared.map(function(c){
+  return '<span class="mchip green">'+esc(c)+"</span>"}).join("");
+ var rows=[["Bijan Robinson","OUT SAT · ATL GUTTED","red"],["Drake London","OUT SAT · PITTS CLEARED","red"],["Bucky Irving","OUT SAT · TUCKER TB LEAD","red"],["Mike Evans","OUT SAT · SF FUNNEL","red"],["Deebo Samuel Sr.","OUT SAT · CMC/KITTLE","red"],["Carnell Tate","OUT SAT · AYOMANOR/RIDLEY","red"],["Brock Bowers","CLEARED SAT · 11.68 FULL-GO","green"],["Kyle Pitts Sr.","CLEARED SAT · 8.96","green"],["Rhamondre Stevenson","Q · 12.99 UNDISCOUNTED","amber"],["Lamar Jackson","IR · Brissett 12.13 BAL","red"],["Drake Maye","OUT · DeVito 12.59 NE","red"],["Tyler Shough","OUT · Rattler 17.43 NO","red"]];
+ document.getElementById("gateRows").innerHTML=rows.map(function(r){
+  return '<div class="lrow gaterow"><span class="nm">'+esc(r[0])+"</span>"+
+   '<span class="mchip '+r[2]+'">'+esc(r[1])+"</span></div>"}).join("");
+})();
+(function(){
+ var gs=DATA.games.slice().sort(function(a,b){return b.total-a.total});
+ document.getElementById("heatRows").innerHTML=gs.map(function(g){
+  var teams=g.game.split("@");
+  var tops=teams.map(function(t,i){var p=clean(g.sides[t])[0];
+   return esc(lastName(p.Player))+(i?"":" "+p.ProjPoints.toFixed(1))}).join(" · ");
+  var leak=bestLeak(g,teams[1]),leak2=bestLeak(g,teams[0]);
+  var best=leak.d>=leak2.d?{l:leak,off:teams[0]}:{l:leak2,off:teams[1]};
+  return '<button class="lrow heatrow" data-g="'+g.game+'">'+
+   '<span class="mu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
+   '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+   '<span class="pj" style="text-align:left">'+g.total.toFixed(1).replace(/\.0$/,"")+
+   ' <small style="font-size:10px;color:#93a6bf">'+esc(moveTxt(g.game))+"</small></span>"+
+   '<span class="nm">'+tops+"</span>"+
+   '<span class="meta" style="color:'+(best.l.d>=2?"#ff8a3d":"#93a6bf")+'">'+best.l.pos+" "+sgn(best.l.d)+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".heatrow"),function(b){
+  b.onclick=function(){openGame(b.dataset.g)}});
+})();
+var rpsMode="leak";
+function renderRps(){
+ var rows=[];
+ DATA.games.forEach(function(g){Object.keys(g.leaks_against).forEach(function(def){
+  var off=g.game.split("@").filter(function(t){return t!==def})[0];
+  ["QB","RB","WR","TE"].forEach(function(pos){
+   rows.push({g:g,def:def,off:off,pos:pos,lk:g.leaks_against[def][pos]})})})});
+ rows.sort(function(a,b){return rpsMode==="leak"?b.lk.delta-a.lk.delta:a.lk.delta-b.lk.delta});
+ document.getElementById("rpsRows").innerHTML=rows.slice(0,10).map(function(r){
+  var who=posPlayer(r.g,r.off,r.pos),color=TC[r.off]||"#5b9bff";
+  var pct=Math.max(2,Math.min(98,(r.lk.delta+12)/26*100));
+  return '<button class="lrow rpsrow" data-g="'+r.g.game+'">'+
+   '<span class="pos">'+r.pos+'</span>'+
+   '<span class="vs"><span style="color:'+color+'">'+r.off+'</span> vs '+r.def+
+   "<small>"+r.lk.recent.toFixed(1)+" rec · Δ "+sgn(r.lk.delta)+"</small></span>"+
+   '<span class="slider"><span class="zero"></span><span class="dot2" style="left:'+pct+"%;border-color:"+color+'"></span></span>'+
+   '<span class="who">'+(who?esc(lastName(who.Player))+" <b>"+who.ProjPoints.toFixed(2)+"</b><small>"+
+    money(who.Salary)+" · season "+r.lk.season.toFixed(1)+"</small>":"—")+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".rpsrow"),function(b){
+  b.onclick=function(){openGame(b.dataset.g)}});
+ document.getElementById("tgLeak").className=rpsMode==="leak"?"on":"";
+ document.getElementById("tgWall").className=rpsMode==="wall"?"on":"";
+}
+document.getElementById("tgLeak").onclick=function(){rpsMode="leak";renderRps()};
+document.getElementById("tgWall").onclick=function(){rpsMode="wall";renderRps()};
+renderRps();
+var POOL={};
+DATA.games.forEach(function(g){Object.keys(g.sides).forEach(function(t){
+ g.sides[t].forEach(function(p){if(!p.out&&!POOL[p.Player])
+  POOL[p.Player]=Object.assign({Team:t,Game:g.game},p)})})});
+DATA.top_board.forEach(function(p){if(!POOL[p.Player])POOL[p.Player]=p});
+DATA.cheap_value.forEach(function(p){if(!POOL[p.Player])POOL[p.Player]=p});
+var boardPos="QB";
+function renderBoard(){
+ var tabs=["QB","RB","WR","TE","DST","CHEAP"];
+ document.getElementById("boardTabs").innerHTML=tabs.map(function(t){
+  return '<button data-pos="'+t+'" class="'+(t===boardPos?"on":"")+'">'+t+"</button>"}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#boardTabs button"),function(b){
+  b.onclick=function(){boardPos=b.dataset.pos;renderBoard()}});
+ var ps;
+ if(boardPos==="DST")ps=DATA.dst.slice(0,8);
+ else if(boardPos==="CHEAP")ps=DATA.cheap_value.filter(function(p){return p.Position!=="QB"}).slice(0,8);
+ else ps=Object.keys(POOL).map(function(k){return POOL[k]})
+   .filter(function(p){return p.Position===boardPos})
+   .sort(function(a,b){return b.ProjPoints-a.ProjPoints}).slice(0,8);
+ document.getElementById("boardRows").innerHTML=ps.map(function(p,i){
+  var team=p.Team||"";
+  return '<div class="lrow boardrow"><span class="rk">'+(i+1)+"</span>"+
+   '<span class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+esc(p.Player)+tagFor(p)+
+   " <small>"+(p.Position||"DST")+" · "+team+"</small></span>"+
+   '<span class="pj">'+p.ProjPoints.toFixed(2)+"</span>"+
+   '<span class="meta">'+money(p.Salary)+"<br>"+p.value.toFixed(2)+"/1k</span></div>";
+ }).join("");
+}
+renderBoard();
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"){if(sheetNode!==null)closeSheet();else showPage("slate")}});
+</script>
+
+<script>
+/* ===== Christmas slate (Fri Dec 25) — beside Sunday, same single-use pages ===== */
+var XDATA={"games":[{"game":"GB@CHI","total":48.5,"sides":{"GB":[{"Player":"Jordan Love","Position":"QB","Salary":6100,"ProjPoints":19.53,"value":3.2},{"Player":"Matthew Golden","Position":"WR","Salary":7000,"ProjPoints":15.4,"value":2.2},{"Player":"Tyrod Taylor","Position":"QB","Salary":4000,"ProjPoints":9.63,"value":2.41},{"Player":"Christian Watson","Position":"WR","Salary":6900,"ProjPoints":8.01,"value":1.16},{"Player":"Savion Williams","Position":"WR","Salary":3500,"ProjPoints":7.4,"value":2.11},{"Player":"Packers","Position":"DST","Salary":2700,"ProjPoints":7.22,"value":2.67},{"Player":"Chris Brooks","Position":"RB","Salary":4800,"ProjPoints":7.16,"value":1.49},{"Player":"Josh Jacobs","Position":"RB","Salary":6300,"ProjPoints":6.2,"value":0.98}],"CHI":[{"Player":"Caleb Williams","Position":"QB","Salary":6600,"ProjPoints":16.4,"value":2.48},{"Player":"Rome Odunze","Position":"WR","Salary":6100,"ProjPoints":15.02,"value":2.46},{"Player":"D'Andre Swift","Position":"RB","Salary":6500,"ProjPoints":14.0,"value":2.15},{"Player":"Luther Burden III","Position":"WR","Salary":6300,"ProjPoints":12.79,"value":2.03},{"Player":"Kyle Monangai","Position":"RB","Salary":6000,"ProjPoints":11.11,"value":1.85},{"Player":"Colston Loveland","Position":"TE","Salary":5000,"ProjPoints":8.9,"value":1.78},{"Player":"Kalif Raymond","Position":"WR","Salary":3600,"ProjPoints":8.51,"value":2.36},{"Player":"Tyson Bagent","Position":"QB","Salary":4000,"ProjPoints":8.47,"value":2.12}]},"leaks_against":{"GB":{"QB":{"season":15.5,"recent":16.6,"delta":1.1,"trend":"stable"},"RB":{"season":25.7,"recent":23.7,"delta":-2.0,"trend":"stable"},"WR":{"season":37.2,"recent":38.1,"delta":1.0,"trend":"stable"},"TE":{"season":10.1,"recent":12.7,"delta":2.6,"trend":"stable"},"TOT":{"season":88.4,"recent":91.2,"delta":2.8,"trend":"stable"}},"CHI":{"QB":{"season":19.7,"recent":14.1,"delta":-5.6,"trend":"SHRINKING"},"RB":{"season":20.6,"recent":25.8,"delta":5.2,"trend":"GROWING"},"WR":{"season":31.2,"recent":31.7,"delta":0.5,"trend":"stable"},"TE":{"season":11.4,"recent":5.4,"delta":-6.0,"trend":"SHRINKING"},"TOT":{"season":83.0,"recent":77.0,"delta":-6.0,"trend":"SHRINKING"}}}},{"game":"BUF@DEN","total":52.5,"sides":{"BUF":[{"Player":"Josh Allen","Position":"QB","Salary":7100,"ProjPoints":18.88,"value":2.66},{"Player":"James Cook III","Position":"RB","Salary":7700,"ProjPoints":16.14,"value":2.1},{"Player":"DJ Moore","Position":"WR","Salary":6200,"ProjPoints":14.27,"value":2.3},{"Player":"Khalil Shakir","Position":"WR","Salary":5200,"ProjPoints":13.88,"value":2.67},{"Player":"Kyle Allen","Position":"QB","Salary":4000,"ProjPoints":9.74,"value":2.44},{"Player":"Dalton Kincaid","Position":"TE","Salary":4400,"ProjPoints":8.47,"value":1.93},{"Player":"Bills","Position":"DST","Salary":3000,"ProjPoints":5.99,"value":2.0},{"Player":"Dawson Knox","Position":"TE","Salary":2900,"ProjPoints":5.82,"value":2.01}],"DEN":[{"Player":"Bo Nix","Position":"QB","Salary":5600,"ProjPoints":17.07,"value":3.05},{"Player":"Pat Bryant","Position":"WR","Salary":5100,"ProjPoints":16.85,"value":3.3},{"Player":"Jonah Coleman","Position":"RB","Salary":6200,"ProjPoints":12.47,"value":2.01},{"Player":"RJ Harvey","Position":"RB","Salary":5200,"ProjPoints":11.53,"value":2.22},{"Player":"Jaylen Waddle","Position":"WR","Salary":4900,"ProjPoints":10.88,"value":2.22},{"Player":"Jarrett Stidham","Position":"QB","Salary":4000,"ProjPoints":9.82,"value":2.46},{"Player":"Sam Ehlinger","Position":"QB","Salary":4000,"ProjPoints":9.82,"value":2.46},{"Player":"Troy Franklin","Position":"WR","Salary":3400,"ProjPoints":7.48,"value":2.2}]},"leaks_against":{"BUF":{"QB":{"season":18.1,"recent":5.5,"delta":-12.6,"trend":"SHRINKING"},"RB":{"season":24.8,"recent":17.7,"delta":-7.1,"trend":"SHRINKING"},"WR":{"season":35.1,"recent":18.5,"delta":-16.5,"trend":"SHRINKING"},"TE":{"season":12.6,"recent":7.2,"delta":-5.4,"trend":"SHRINKING"},"TOT":{"season":90.5,"recent":48.9,"delta":-41.6,"trend":"SHRINKING"}},"DEN":{"QB":{"season":18.7,"recent":25.4,"delta":6.7,"trend":"GROWING"},"RB":{"season":24.8,"recent":27.5,"delta":2.7,"trend":"stable"},"WR":{"season":28.4,"recent":28.1,"delta":-0.3,"trend":"stable"},"TE":{"season":19.7,"recent":31.1,"delta":11.4,"trend":"GROWING"},"TOT":{"season":91.4,"recent":112.1,"delta":20.7,"trend":"GROWING"}}}},{"game":"LAR@SEA","total":38.5,"sides":{"LAR":[{"Player":"Blake Corum","Position":"RB","Salary":7200,"ProjPoints":15.0,"value":2.08},{"Player":"Matthew Stafford","Position":"QB","Salary":5400,"ProjPoints":8.87,"value":1.64},{"Player":"Konata Mumpfield","Position":"WR","Salary":4600,"ProjPoints":8.87,"value":1.93},{"Player":"Stetson Bennett IV","Position":"QB","Salary":4000,"ProjPoints":8.21,"value":2.05},{"Player":"Ty Simpson","Position":"QB","Salary":4000,"ProjPoints":8.21,"value":2.05},{"Player":"Kyren Williams","Position":"RB","Salary":5400,"ProjPoints":7.74,"value":1.43},{"Player":"Colby Parkinson","Position":"TE","Salary":3500,"ProjPoints":7.3,"value":2.09},{"Player":"Rams","Position":"DST","Salary":2800,"ProjPoints":7.09,"value":2.53}],"SEA":[{"Player":"Jaxon Smith-Njigba","Position":"WR","Salary":9000,"ProjPoints":15.21,"value":1.69},{"Player":"Sam Darnold","Position":"QB","Salary":5800,"ProjPoints":13.68,"value":2.36},{"Player":"Cooper Kupp","Position":"WR","Salary":4100,"ProjPoints":8.69,"value":2.12},{"Player":"Emanuel Wilson","Position":"RB","Salary":5600,"ProjPoints":8.63,"value":1.54},{"Player":"Jalen Milroe","Position":"QB","Salary":4000,"ProjPoints":8.58,"value":2.15},{"Player":"Nick Mullens","Position":"QB","Salary":4000,"ProjPoints":8.58,"value":2.15},{"Player":"Seahawks","Position":"DST","Salary":3300,"ProjPoints":8.3,"value":2.52},{"Player":"AJ Barner","Position":"TE","Salary":3900,"ProjPoints":7.64,"value":1.96}]},"leaks_against":{"LAR":{"QB":{"season":15.6,"recent":9.3,"delta":-6.3,"trend":"SHRINKING"},"RB":{"season":18.0,"recent":10.5,"delta":-7.5,"trend":"SHRINKING"},"WR":{"season":26.2,"recent":23.7,"delta":-2.5,"trend":"stable"},"TE":{"season":10.8,"recent":12.3,"delta":1.5,"trend":"stable"},"TOT":{"season":70.6,"recent":55.8,"delta":-14.8,"trend":"SHRINKING"}},"SEA":{"QB":{"season":11.7,"recent":11.6,"delta":-0.0,"trend":"stable"},"RB":{"season":20.1,"recent":18.3,"delta":-1.8,"trend":"stable"},"WR":{"season":21.9,"recent":22.4,"delta":0.5,"trend":"stable"},"TE":{"season":10.9,"recent":13.2,"delta":2.3,"trend":"stable"},"TOT":{"season":64.6,"recent":65.6,"delta":1.0,"trend":"stable"}}}}],"pool":[{"Player":"Jordan Love","Position":"QB","Salary":6100,"Team":"GB","Opponent":"CHI","ProjPoints":19.53,"value":3.2},{"Player":"Josh Allen","Position":"QB","Salary":7100,"Team":"BUF","Opponent":"DEN","ProjPoints":18.88,"value":2.66},{"Player":"Bo Nix","Position":"QB","Salary":5600,"Team":"DEN","Opponent":"BUF","ProjPoints":17.07,"value":3.05},{"Player":"Pat Bryant","Position":"WR","Salary":5100,"Team":"DEN","Opponent":"BUF","ProjPoints":16.85,"value":3.3},{"Player":"Caleb Williams","Position":"QB","Salary":6600,"Team":"CHI","Opponent":"GB","ProjPoints":16.4,"value":2.48},{"Player":"James Cook III","Position":"RB","Salary":7700,"Team":"BUF","Opponent":"DEN","ProjPoints":16.14,"value":2.1},{"Player":"Matthew Golden","Position":"WR","Salary":7000,"Team":"GB","Opponent":"CHI","ProjPoints":15.4,"value":2.2},{"Player":"Jaxon Smith-Njigba","Position":"WR","Salary":9000,"Team":"SEA","Opponent":"LAR","ProjPoints":15.21,"value":1.69},{"Player":"Rome Odunze","Position":"WR","Salary":6100,"Team":"CHI","Opponent":"GB","ProjPoints":15.02,"value":2.46},{"Player":"Blake Corum","Position":"RB","Salary":7200,"Team":"LAR","Opponent":"SEA","ProjPoints":15.0,"value":2.08},{"Player":"DJ Moore","Position":"WR","Salary":6200,"Team":"BUF","Opponent":"DEN","ProjPoints":14.27,"value":2.3},{"Player":"D'Andre Swift","Position":"RB","Salary":6500,"Team":"CHI","Opponent":"GB","ProjPoints":14.0,"value":2.15},{"Player":"Khalil Shakir","Position":"WR","Salary":5200,"Team":"BUF","Opponent":"DEN","ProjPoints":13.88,"value":2.67},{"Player":"Sam Darnold","Position":"QB","Salary":5800,"Team":"SEA","Opponent":"LAR","ProjPoints":13.68,"value":2.36},{"Player":"Luther Burden III","Position":"WR","Salary":6300,"Team":"CHI","Opponent":"GB","ProjPoints":12.79,"value":2.03},{"Player":"Jonah Coleman","Position":"RB","Salary":6200,"Team":"DEN","Opponent":"BUF","ProjPoints":12.47,"value":2.01},{"Player":"RJ Harvey","Position":"RB","Salary":5200,"Team":"DEN","Opponent":"BUF","ProjPoints":11.53,"value":2.22},{"Player":"Kyle Monangai","Position":"RB","Salary":6000,"Team":"CHI","Opponent":"GB","ProjPoints":11.11,"value":1.85},{"Player":"Jaylen Waddle","Position":"WR","Salary":4900,"Team":"DEN","Opponent":"BUF","ProjPoints":10.88,"value":2.22},{"Player":"Colston Loveland","Position":"TE","Salary":5000,"Team":"CHI","Opponent":"GB","ProjPoints":8.9,"value":1.78},{"Player":"Matthew Stafford","Position":"QB","Salary":5400,"Team":"LAR","Opponent":"SEA","ProjPoints":8.87,"value":1.64},{"Player":"Konata Mumpfield","Position":"WR","Salary":4600,"Team":"LAR","Opponent":"SEA","ProjPoints":8.87,"value":1.93},{"Player":"Cooper Kupp","Position":"WR","Salary":4100,"Team":"SEA","Opponent":"LAR","ProjPoints":8.69,"value":2.12},{"Player":"Emanuel Wilson","Position":"RB","Salary":5600,"Team":"SEA","Opponent":"LAR","ProjPoints":8.63,"value":1.54},{"Player":"Kalif Raymond","Position":"WR","Salary":3600,"Team":"CHI","Opponent":"GB","ProjPoints":8.51,"value":2.36},{"Player":"Dalton Kincaid","Position":"TE","Salary":4400,"Team":"BUF","Opponent":"DEN","ProjPoints":8.47,"value":1.93},{"Player":"Seahawks","Position":"DST","Salary":3300,"Team":"SEA","Opponent":"LAR","ProjPoints":8.3,"value":2.52},{"Player":"Christian Watson","Position":"WR","Salary":6900,"Team":"GB","Opponent":"CHI","ProjPoints":8.01,"value":1.16},{"Player":"Kyren Williams","Position":"RB","Salary":5400,"Team":"LAR","Opponent":"SEA","ProjPoints":7.74,"value":1.43},{"Player":"AJ Barner","Position":"TE","Salary":3900,"Team":"SEA","Opponent":"LAR","ProjPoints":7.64,"value":1.96},{"Player":"Troy Franklin","Position":"WR","Salary":3400,"Team":"DEN","Opponent":"BUF","ProjPoints":7.48,"value":2.2},{"Player":"Savion Williams","Position":"WR","Salary":3500,"Team":"GB","Opponent":"CHI","ProjPoints":7.4,"value":2.11},{"Player":"Colby Parkinson","Position":"TE","Salary":3500,"Team":"LAR","Opponent":"SEA","ProjPoints":7.3,"value":2.09},{"Player":"Packers","Position":"DST","Salary":2700,"Team":"GB","Opponent":"CHI","ProjPoints":7.22,"value":2.67},{"Player":"Chris Brooks","Position":"RB","Salary":4800,"Team":"GB","Opponent":"CHI","ProjPoints":7.16,"value":1.49},{"Player":"Rams","Position":"DST","Salary":2800,"Team":"LAR","Opponent":"SEA","ProjPoints":7.09,"value":2.53},{"Player":"Bears","Position":"DST","Salary":3100,"Team":"CHI","Opponent":"GB","ProjPoints":7.07,"value":2.28},{"Player":"Sam Roush","Position":"TE","Salary":3300,"Team":"CHI","Opponent":"GB","ProjPoints":6.6,"value":2.0},{"Player":"Zavion Thomas","Position":"WR","Salary":3000,"Team":"CHI","Opponent":"GB","ProjPoints":6.53,"value":2.18},{"Player":"Adam Trautman","Position":"TE","Salary":2600,"Team":"DEN","Opponent":"BUF","ProjPoints":6.27,"value":2.41},{"Player":"Josh Jacobs","Position":"RB","Salary":6300,"Team":"GB","Opponent":"CHI","ProjPoints":6.2,"value":0.98},{"Player":"Tyler Higbee","Position":"TE","Salary":3800,"Team":"LAR","Opponent":"SEA","ProjPoints":6.1,"value":1.61},{"Player":"Zach Charbonnet","Position":"RB","Salary":6100,"Team":"SEA","Opponent":"LAR","ProjPoints":6.08,"value":1.0},{"Player":"Courtland Sutton","Position":"WR","Salary":3700,"Team":"DEN","Opponent":"BUF","ProjPoints":6.04,"value":1.63},{"Player":"Bills","Position":"DST","Salary":3000,"Team":"BUF","Opponent":"DEN","ProjPoints":5.99,"value":2.0},{"Player":"Evan Engram","Position":"TE","Salary":2700,"Team":"DEN","Opponent":"BUF","ProjPoints":5.84,"value":2.16},{"Player":"Dawson Knox","Position":"TE","Salary":2900,"Team":"BUF","Opponent":"DEN","ProjPoints":5.82,"value":2.01},{"Player":"Velus Jones Jr.","Position":"RB","Salary":4600,"Team":"SEA","Opponent":"LAR","ProjPoints":5.77,"value":1.25},{"Player":"Jonnu Smith","Position":"TE","Salary":3000,"Team":"GB","Opponent":"CHI","ProjPoints":5.7,"value":1.9},{"Player":"Keon Coleman","Position":"WR","Salary":3200,"Team":"BUF","Opponent":"DEN","ProjPoints":5.64,"value":1.76},{"Player":"Jackson Hawes","Position":"TE","Salary":2500,"Team":"BUF","Opponent":"DEN","ProjPoints":5.6,"value":2.24},{"Player":"Broncos","Position":"DST","Salary":2500,"Team":"DEN","Opponent":"BUF","ProjPoints":5.57,"value":2.23},{"Player":"Tutu Atwell","Position":"WR","Salary":3000,"Team":"LAR","Opponent":"SEA","ProjPoints":5.49,"value":1.83},{"Player":"Bo Melton","Position":"WR","Salary":3000,"Team":"GB","Opponent":"CHI","ProjPoints":5.44,"value":1.81},{"Player":"Max Klare","Position":"TE","Salary":2800,"Team":"LAR","Opponent":"SEA","ProjPoints":5.43,"value":1.94},{"Player":"Salvon Ahmed","Position":"RB","Salary":4000,"Team":"CHI","Opponent":"GB","ProjPoints":5.32,"value":1.33},{"Player":"Ty Johnson","Position":"RB","Salary":4200,"Team":"BUF","Opponent":"DEN","ProjPoints":5.3,"value":1.26},{"Player":"Marvin Mims Jr.","Position":"WR","Salary":3000,"Team":"DEN","Opponent":"BUF","ProjPoints":5.23,"value":1.74},{"Player":"Nate Adkins","Position":"TE","Salary":2500,"Team":"DEN","Opponent":"BUF","ProjPoints":5.2,"value":2.08},{"Player":"Dallen Bentley","Position":"TE","Salary":2500,"Team":"DEN","Opponent":"BUF","ProjPoints":5.2,"value":2.08},{"Player":"Mitchell Fraboni","Position":"TE","Salary":2500,"Team":"DEN","Opponent":"BUF","ProjPoints":5.2,"value":2.08},{"Player":"Hayden Large","Position":"TE","Salary":2500,"Team":"CHI","Opponent":"GB","ProjPoints":5.07,"value":2.03},{"Player":"Qadir Ismail","Position":"TE","Salary":2500,"Team":"CHI","Opponent":"GB","ProjPoints":5.07,"value":2.03},{"Player":"MarShawn Lloyd","Position":"RB","Salary":4300,"Team":"GB","Opponent":"CHI","ProjPoints":5.02,"value":1.17},{"Player":"Eric Saubert","Position":"TE","Salary":2500,"Team":"SEA","Opponent":"LAR","ProjPoints":5.02,"value":2.01},{"Player":"Nick Kallerup","Position":"TE","Salary":2500,"Team":"SEA","Opponent":"LAR","ProjPoints":5.02,"value":2.01},{"Player":"Jack Stoll","Position":"TE","Salary":2500,"Team":"LAR","Opponent":"SEA","ProjPoints":4.99,"value":2.0},{"Player":"Mark Redman","Position":"TE","Salary":2500,"Team":"GB","Opponent":"CHI","ProjPoints":4.97,"value":1.99},{"Player":"Tanner Arkin","Position":"TE","Salary":2500,"Team":"GB","Opponent":"CHI","ProjPoints":4.97,"value":1.99},{"Player":"Rashid Shaheed","Position":"WR","Salary":3100,"Team":"SEA","Opponent":"LAR","ProjPoints":4.6,"value":1.48},{"Player":"Jahdae Walker","Position":"WR","Salary":3000,"Team":"CHI","Opponent":"GB","ProjPoints":4.59,"value":1.53},{"Player":"Roschon Johnson","Position":"RB","Salary":4000,"Team":"CHI","Opponent":"GB","ProjPoints":4.52,"value":1.13},{"Player":"Skyy Moore","Position":"WR","Salary":3000,"Team":"GB","Opponent":"CHI","ProjPoints":4.52,"value":1.51},{"Player":"J. Michael Sturdivant","Position":"WR","Salary":3000,"Team":"GB","Opponent":"CHI","ProjPoints":4.52,"value":1.51},{"Player":"Skyler Bell","Position":"WR","Salary":3000,"Team":"BUF","Opponent":"DEN","ProjPoints":4.36,"value":1.45},{"Player":"Greg Dortch","Position":"WR","Salary":3000,"Team":"BUF","Opponent":"DEN","ProjPoints":4.36,"value":1.45},{"Player":"Kaleb Johnson","Position":"RB","Salary":4500,"Team":"GB","Opponent":"CHI","ProjPoints":4.32,"value":0.96},{"Player":"Xavier Smith","Position":"WR","Salary":3300,"Team":"LAR","Opponent":"SEA","ProjPoints":4.31,"value":1.31},{"Player":"Adam Prentice","Position":"RB","Salary":4000,"Team":"DEN","Opponent":"BUF","ProjPoints":4.24,"value":1.06},{"Player":"Tory Horton","Position":"WR","Salary":3000,"Team":"SEA","Opponent":"LAR","ProjPoints":4.19,"value":1.4},{"Player":"Brennan Presley","Position":"WR","Salary":3000,"Team":"LAR","Opponent":"SEA","ProjPoints":4.15,"value":1.38},{"Player":"CJ Daniels","Position":"WR","Salary":3000,"Team":"LAR","Opponent":"SEA","ProjPoints":4.08,"value":1.36},{"Player":"Tyler Badie","Position":"RB","Salary":4000,"Team":"DEN","Opponent":"BUF","ProjPoints":4.06,"value":1.01},{"Player":"Ray Davis","Position":"RB","Salary":4000,"Team":"BUF","Opponent":"DEN","ProjPoints":4.03,"value":1.01},{"Player":"Ronnie Rivers","Position":"RB","Salary":4000,"Team":"LAR","Opponent":"SEA","ProjPoints":3.99,"value":1.0},{"Player":"Brady Russell","Position":"RB","Salary":4000,"Team":"SEA","Opponent":"LAR","ProjPoints":3.97,"value":0.99},{"Player":"Tyrell Shavers","Position":"WR","Salary":3000,"Team":"BUF","Opponent":"DEN","ProjPoints":3.95,"value":1.32},{"Player":"Keleki Latu","Position":"TE","Salary":2500,"Team":"BUF","Opponent":"DEN","ProjPoints":2.81,"value":1.12},{"Player":"Irvin Charles","Position":"WR","Salary":3000,"Team":"SEA","Opponent":"LAR","ProjPoints":2.09,"value":0.7}],"dst":[{"Player":"Seahawks","Position":"DST","Salary":3300,"Team":"SEA","Opponent":"LAR","ProjPoints":8.3,"value":2.52},{"Player":"Packers","Position":"DST","Salary":2700,"Team":"GB","Opponent":"CHI","ProjPoints":7.22,"value":2.67},{"Player":"Rams","Position":"DST","Salary":2800,"Team":"LAR","Opponent":"SEA","ProjPoints":7.09,"value":2.53},{"Player":"Bears","Position":"DST","Salary":3100,"Team":"CHI","Opponent":"GB","ProjPoints":7.07,"value":2.28},{"Player":"Bills","Position":"DST","Salary":3000,"Team":"BUF","Opponent":"DEN","ProjPoints":5.99,"value":2.0},{"Player":"Broncos","Position":"DST","Salary":2500,"Team":"DEN","Opponent":"BUF","ProjPoints":5.57,"value":2.23}],"cheap":[{"Player":"Adam Trautman","Position":"TE","Salary":2600,"Team":"DEN","Opponent":"BUF","ProjPoints":6.27,"value":2.41},{"Player":"Kalif Raymond","Position":"WR","Salary":3600,"Team":"CHI","Opponent":"GB","ProjPoints":8.51,"value":2.36},{"Player":"Jackson Hawes","Position":"TE","Salary":2500,"Team":"BUF","Opponent":"DEN","ProjPoints":5.6,"value":2.24},{"Player":"Jaylen Waddle","Position":"WR","Salary":4900,"Team":"DEN","Opponent":"BUF","ProjPoints":10.88,"value":2.22},{"Player":"Troy Franklin","Position":"WR","Salary":3400,"Team":"DEN","Opponent":"BUF","ProjPoints":7.48,"value":2.2},{"Player":"Zavion Thomas","Position":"WR","Salary":3000,"Team":"CHI","Opponent":"GB","ProjPoints":6.53,"value":2.18},{"Player":"Evan Engram","Position":"TE","Salary":2700,"Team":"DEN","Opponent":"BUF","ProjPoints":5.84,"value":2.16},{"Player":"Cooper Kupp","Position":"WR","Salary":4100,"Team":"SEA","Opponent":"LAR","ProjPoints":8.69,"value":2.12},{"Player":"Savion Williams","Position":"WR","Salary":3500,"Team":"GB","Opponent":"CHI","ProjPoints":7.4,"value":2.11},{"Player":"Colby Parkinson","Position":"TE","Salary":3500,"Team":"LAR","Opponent":"SEA","ProjPoints":7.3,"value":2.09}]};
+var XWX={"GB@CHI":"20 MPH WIND","BUF@DEN":"5 MPH","LAR@SEA":"7 MPH"};
+var XMOVE={"GB@CHI":"CHI 26.0","BUF@DEN":"BUF 27.8","LAR@SEA":"SEA 21.0"};
+var XTC={"GB":"#ffb612","CHI":"#fb6a2a","BUF":"#6d8dff","DEN":"#ff8a3d","LAR":"#7ec8e3","SEA":"#3ecf7a"};
+Object.keys(XTC).forEach(function(k){TC[k]=XTC[k]});
+var XFLAGS={"GB@CHI":[["amber","WIND 20 MPH · PASSING DISCOUNTED"],["amber","WATSON Q HALVED 8.01"],["amber","JACOBS Q HALVED 6.20"]],
+"BUF@DEN":[["green","ALLEN + COOK + BRYANT Q-FREE"],["amber","TE LEAK VS DEN +11.4 STALE"]],
+"LAR@SEA":[["red","ADAMS + PUKA IR · EXCLUDED"],["amber","CHARBONNET Q HALVED 6.08"],["amber","STAFFORD 8.87 TRAP"]]};
+var XPTAG={"Christian Watson":["amber","Q · HALVED"],"Josh Jacobs":["amber","Q · HALVED"],
+"Zach Charbonnet":["amber","Q · HALVED"],"Matthew Stafford":["red","TRAP"],
+"Colby Parkinson":["green","CHEAP CEILING · PROVEN + LEAK"],"Jackson Hawes":["amber","PRAYER · THIN ROLE"]};
+Object.keys(XPTAG).forEach(function(k){PTAG[k]=XPTAG[k]});
+var XSHORT={"BUF@DEN":"ALLEN + COOK + BRYANT Q-FREE","GB@CHI":"WIND 20 MPH · WATSON/JACOBS Q HALVED","LAR@SEA":"ADAMS + PUKA IR · STAFFORD TRAP"};
+var XGC={"BUF@DEN":{"tier":"yes","tl":"YES · TARGET · 52.5 THU · BUF IMPLIED 27.75","v":["Allen + Cook. ","Bryant bring-back."],"stack":"BUF",
+ "trap":"Trap: QB/TE leaks vs DEN (+6.7/+11.4) stale Nov 22. Nix 17.07 is the other QB door, not both.",
+ "cheap":"Waddle $4,900 / 10.88 · Hawes $2,500 TE dart vs DEN leak — PRAYER role, flagged."},
+"GB@CHI":{"tier":"play","tl":"PLAYABLE · 48.5 THU · CHI IMPLIED 26.0 · WIND 20","v":["Love + Golden. ","Wind caps it."],"stack":"GB",
+ "trap":"Trap: 20 mph wind already discounts passing — recheck Fri AM. Watson/Jacobs sit → Golden + Brooks absorb.",
+ "cheap":"Raymond $3,600 / 8.51 · 2.36/1k · Loveland TE vs GB leak +2.6 stale."},
+"LAR@SEA":{"tier":"fade","tl":"FADE / GATE · 38.5 THU · LAR IMPLIED 17.5","v":["Corum or JSN. ","38.5 floor."],"stack":"SEA",
+ "trap":"Trap: Adams + Puka IR — Stafford 8.87 is a trap. Charbonnet Q halved; Wilson 8.63 absorbs.",
+ "cheap":"Parkinson $3,500 / 7.30 — cheap ceiling: proven touches, TE leak vs SEA +2.3 stale."}};
+var mode="sun";
+function xGame(key){return XDATA.games.filter(function(g){return g.game===key})[0]}
+function xTop(g){var t=g.game.split("@");
+ return clean(g.sides[t[0]]).concat(clean(g.sides[t[1]])).sort(function(a,b){return b.ProjPoints-a.ProjPoints})[0]}
+function xDot(key){var f=XFLAGS[key]||[];
+ if(f.some(function(x){return x[0]==="red"}))return"red";
+ if(f.some(function(x){return x[0]==="amber"}))return"amber";return"green"}
+function showX(id){
+ curPage=id;closeSheet();
+ Array.prototype.forEach.call(document.querySelectorAll(".page"),function(p){
+  p.classList.toggle("on",p.id==="page-"+id)});
+ var navId=id.replace(/^x/,"");
+ Array.prototype.forEach.call(document.querySelectorAll("#mainnav button"),function(b){
+  b.classList.toggle("on",b.dataset.nav===navId)});
+}
+function setMode(m){
+ mode=m;
+ if(m==="xmas"){showX("xslate")}else{showPage("slate")}
+}
+/* nav becomes mode-aware; Sunday handlers otherwise untouched */
+Array.prototype.forEach.call(document.querySelectorAll("#mainnav button"),function(b){
+ b.onclick=function(){if(b.dataset.nav==="lab"){mode="sun";showPage("lab")}else if(mode==="xmas")showX("x"+b.dataset.nav);else showPage(b.dataset.nav)}});
+Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
+ b.onclick=function(){setMode(b.dataset.mode)}});
+(function(){
+ var tiers=[["yes","TARGET · BUILD HERE","th-target"],["play","PLAYABLE · WIND GATE","th-play"],
+            ["fade","FADE / GATE · WAIT OR SKIP","th-fade"]];
+ var html="";
+ tiers.forEach(function(t){
+  var gs=XDATA.games.filter(function(g){return XGC[g.game].tier===t[0]});
+  html+='<div class="tierhead '+t[2]+'"><span>'+t[1]+'</span><small>'+gs.length+(gs.length===1?" GAME":" GAMES")+'</small></div>';
+  gs.forEach(function(g){
+   var teams=g.game.split("@"),top=xTop(g);
+   var flags=(XFLAGS[g.game]||[]).map(function(f){return f[1]}).join(" · ");
+   html+='<button class="grow" data-xg="'+g.game+'" aria-label="'+g.game+" total "+g.total+". "+esc(flags)+'">'+
+    '<span class="mu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
+    '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+    '<span class="gtot">'+g.total.toFixed(1)+' <small>'+esc(XMOVE[g.game])+'</small></span>'+
+    '<span class="gtop">'+esc(top.Player==="Jaxon Smith-Njigba"?"JSN":lastName(top.Player))+' <b>'+top.ProjPoints.toFixed(2)+'</b> <small>'+
+     top.Position+'</small><small style="display:block;margin-top:5px;letter-spacing:.6px">'+esc(XSHORT[g.game])+'</small></span>'+
+    '<span class="dot '+xDot(g.game)+'"></span></button>'});
+ });
+ document.getElementById("xtiers").innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-xg]"),function(b){
+  b.onclick=function(){openXGame(b.dataset.xg)}});
+})();
+function openXGame(key){
+ var g=xGame(key),m=XGC[key],teams=key.split("@"),stack=m.stack;
+ var opp=teams[0]===stack?teams[1]:teams[0];
+ var side=clean(g.sides[stack]),qb=side.filter(function(p){return p.Position==="QB"})[0];
+ var catchers=side.filter(function(p){return p.Position==="WR"||p.Position==="TE"});
+ var opt=side.filter(function(p){return p!==qb&&p!==catchers[0]})[0];
+ var bring=clean(g.sides[opp]).filter(function(p){return p.Position!=="QB"}).slice(0,2);
+ var gates=(XFLAGS[key]||[]).map(function(f){
+  return '<span class="mchip '+f[0]+'">'+f[1]+"</span>"}).join("");
+ var dsts=XDATA.dst.filter(function(d){return teams.indexOf(d.Team)>=0});
+ var dstTxt=dsts.map(function(d){return d.Player+" "+d.ProjPoints.toFixed(2)}).join(" · ");
+ document.getElementById("xgamewrap").innerHTML=
+  '<div class="ghead2"><button class="back" id="xgvBack">← XMAS</button>'+
+   '<span class="gmu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
+   '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+   '<span class="gtotal"><span class="n">'+g.total.toFixed(1)+
+   '</span><span class="l">THU · '+esc(XMOVE[key])+" · "+esc(XWX[key])+"</span></span></div>"+
+  '<div class="chiprow"><span class="tierbadge '+m.tier+'">'+m.tl+"</span>"+gates+"</div>"+
+  '<h2 class="gverdict">'+esc(m.v[0])+'<span style="color:'+TC[stack]+'">'+esc(m.v[1])+"</span></h2>"+
+  '<div class="lab"><b>Who + why</b> · soft spots · leaks stale Nov 22</div>'+
+  '<div class="sliders">'+sliderCard(g,teams[1],teams[0])+sliderCard(g,teams[0],teams[1])+"</div>"+
+  '<div class="stackgrid">'+
+   '<div class="stacktile"><div class="sl" style="color:'+TC[stack]+'">MAIN STACK · '+stack+"</div>"+
+    ingHTML(qb,stack,"QB")+ingHTML(catchers[0],stack,"TOP CATCHER")+ingHTML(opt,stack,"OPTION")+"</div>"+
+   '<div class="stacktile bring"><div class="sl">BRING-BACK · '+opp+"</div>"+
+    bring.map(function(p,i){return ingHTML(p,opp,i?"OPTION":"BRING-BACK")}).join("")+
+    '<div class="ing"><div class="nm">DST veto<small>No DST vs your stack · '+esc(dstTxt)+
+    '</small></div><div class="pj">—<small>VETO</small></div></div></div></div>'+
+  '<div class="else">'+
+   '<div class="elsechip green"><b>CHEAP</b> · '+esc(m.cheap)+"</div>"+
+   '<div class="elsechip amber">'+esc(m.trap)+"</div></div>"+
+  '<button class="bigbtn" id="xgvBuild">OPEN '+key+" IN BUILD →</button>"+
+  '<div class="note">Thu bake · Q halved · Fri AM wind recheck · ingredients only</div>';
+ showX("xgame");
+ document.getElementById("xgvBack").onclick=function(){showX("xslate")};
+ document.getElementById("xgvBuild").onclick=function(){openXBuildForGame(key)};
+}
+openXGame("BUF@DEN");showPage("slate");
+var XBNODES=[
+ {"t":"BRING-BACK · CHI","sub":"Other side of Love core · WR/FLEX","opts":[
+  {"id":"x-odunze","label":"Odunze","name":"Rome Odunze","color":"#fb6a2a","sal":6100,"proj":15.02,"spots":1,"show":"15.02","meta":"WR · CHI · $6,100 · top CHI catcher · wind-discounted · +$6,100 · 1 spot"},
+  {"id":"x-swift","label":"Swift","name":"D'Andre Swift","color":"#fb6a2a","sal":6500,"proj":14.0,"spots":1,"show":"14.00","meta":"RB · CHI · $6,500 · FLEX door · touches 13/-/13 · +$6,500 · 1 spot"},
+  {"id":"x-burden","label":"Burden","name":"Luther Burden III","color":"#fb6a2a","sal":6300,"proj":12.79,"spots":1,"show":"12.79","meta":"WR · CHI · $6,300 · rising touches 6/5/8 · +$6,300 · 1 spot"}],
+  "note":"Bring-back eats the $4,225 avg — pricing one means cheap ceiling + cheap DST around it."},
+ {"t":"TARGET GAME · BUF@DEN 52.5","sub":"Second anchor · Bryant + Cook already core","opts":[
+  {"id":"x-moore","label":"Moore","name":"DJ Moore","color":"#6d8dff","sal":6200,"proj":14.27,"spots":1,"show":"14.27","meta":"WR · BUF (pool label) · $6,200 · Allen's top catcher · +$6,200 · 1 spot"},
+  {"id":"x-shakir","label":"Shakir","name":"Khalil Shakir","color":"#6d8dff","sal":5200,"proj":13.88,"spots":1,"show":"13.88","meta":"WR · BUF · $5,200 · 2.67/1k · touches falling 7/10/6 · +$5,200 · 1 spot"},
+  {"id":"x-harvey","label":"Harvey","name":"RJ Harvey","color":"#ff8a3d","sal":5200,"proj":11.53,"spots":1,"show":"11.53","meta":"RB · DEN · $5,200 · FLEX · rising touches 9/9/12 · +$5,200 · 1 spot"},
+  {"id":"x-waddle","label":"Waddle","name":"Jaylen Waddle","color":"#ff8a3d","sal":4900,"proj":10.88,"spots":1,"show":"10.88","meta":"WR · DEN (pool label) · $4,900 · sub-$5K value · +$4,900 · 1 spot"}]},
+ {"t":"MINI-STACK / ANCHOR · LAR@SEA","sub":"38.5 floor game · one piece max","opts":[
+  {"id":"x-jsn","label":"JSN","name":"Jaxon Smith-Njigba","color":"#3ecf7a","sal":9000,"proj":15.21,"spots":1,"show":"15.21","meta":"WR · SEA · $9,000 · slate-priciest WR · eats the remainder · +$9,000 · 1 spot"},
+  {"id":"x-mumpfield","label":"Mumpfield","name":"Konata Mumpfield","color":"#7ec8e3","sal":4600,"proj":8.87,"spots":1,"show":"8.87","meta":"WR · LAR · $4,600 · Adams/Puka IR lifts tree · +$4,600 · 1 spot"},
+  {"id":"x-kupp","label":"Kupp","name":"Cooper Kupp","color":"#3ecf7a","sal":4100,"proj":8.69,"spots":1,"show":"8.69","meta":"WR · SEA · $4,100 · latest-week touches 7 · +$4,100 · 1 spot"}],
+  "note":"Stafford 8.87 is not priced — 17.5 implied with Adams + Puka IR is a trap, not value."},
+ {"t":"CHEAP CEILING","sub":"Sub-$5K · proven role · leak stale Nov 22","opts":[
+  {"id":"x-parkinson","label":"Parkinson","name":"Colby Parkinson","color":"#7ec8e3","sal":3500,"proj":7.3,"spots":1,"show":"7.30","meta":"TE · LAR · $3,500 · 2.09/1k · touches 4/6/10 · TE leak vs SEA +2.3 · +$3,500 · 1 spot"},
+  {"id":"x-raymond","label":"Raymond","name":"Kalif Raymond","color":"#fb6a2a","sal":3600,"proj":8.51,"spots":1,"show":"8.51","meta":"WR · CHI · $3,600 · 2.36/1k best cheap value · touches 4/8/6 · +$3,600 · 1 spot"},
+  {"id":"x-trautman","label":"Trautman","name":"Adam Trautman","color":"#ff8a3d","sal":2600,"proj":6.27,"spots":1,"show":"6.27","meta":"TE · DEN · $2,600 · 2.41/1k top cheap value · thin touches 1/3/3 · +$2,600 · 1 spot"},
+  {"id":"x-hawes","label":"Hawes","name":"Jackson Hawes","color":"#6d8dff","sal":2500,"proj":5.6,"spots":1,"show":"5.60","meta":"TE · BUF · $2,500 · TE leak vs DEN +11.4 stale · PRAYER role 1/-/1 · +$2,500 · 1 spot"}]},
+ {"t":"DST + VETO GATE","sub":"Defense last · veto check before lock","opts":[
+  {"id":"x-seahawks","label":"Seahawks DST","name":"Seahawks DST","color":"#3ecf7a","sal":3300,"proj":8.3,"spots":1,"show":"8.30","meta":"SEA vs LAR · $3,300 · slate-top DST · LAR implied 17.5 · +$3,300 · 1 spot"},
+  {"id":"x-packers","label":"Packers DST","name":"Packers DST","color":"#ffb612","sal":2700,"proj":7.22,"spots":1,"show":"7.22","meta":"GB vs CHI · $2,700 · wind game · +$2,700 · 1 spot"},
+  {"id":"x-rams","label":"Rams DST","name":"Rams DST","color":"#7ec8e3","sal":2800,"proj":7.09,"spots":1,"show":"7.09","meta":"LAR vs SEA · $2,800 · 38.5 floor game · +$2,800 · 1 spot"},
+  {"id":"x-bears","label":"Bears DST","name":"Bears DST","color":"#fb6a2a","sal":3100,"proj":7.07,"spots":1,"show":"7.07","meta":"CHI vs GB · $3,100 · vs your Love stack — veto flag · +$3,100 · 1 spot"}],
+  "veto":["VETO · Adams + Puka IR — excluded from bake","GATE · Watson / Jacobs / Charbonnet Q halved","GATE · Chicago wind 20 mph — recheck Fri AM","VETO · Stafford 8.87 trap at 17.5 implied","No DST against Love — Bears DST vetoed"]}];
+var XCORE_SAL=33100,XCORE_PROJ=82.92,XLEFT0=16900,XSPOTS0=4;
+var xbSel={};
+function xOptById(id){for(var i=0;i<XBNODES.length;i++){for(var j=0;j<XBNODES[i].opts.length;j++){
+ if(XBNODES[i].opts[j].id===id)return{node:i,opt:XBNODES[i].opts[j]}}}return null}
+function renderXNodes(){
+ document.getElementById("xnodes").innerHTML=XBNODES.map(function(n,i){
+  var sel=xbSel[i]?xOptById(xbSel[i]).opt:null;
+  return '<button class="bnode'+(sel?" has":"")+'" data-xnode="'+i+'" aria-label="Node '+(i+1)+" "+n.t+'">'+
+   '<span class="bn">'+(i+1)+'</span><span class="bt"><b>'+n.t+"</b><small>"+n.sub+"</small></span>"+
+   '<span class="bsel">'+(sel?esc(sel.label.toUpperCase()):"")+'</span><span class="chev">▸</span></button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-xnode]"),function(b){
+  b.onclick=function(){openXSheet(+b.dataset.xnode)}});
+}
+function xBuildMath(){
+ var sal=0,proj=0,spots=0,labels=[];
+ Object.keys(xbSel).forEach(function(i){var o=xOptById(xbSel[i]).opt;
+  sal+=o.sal;proj+=o.proj;spots+=o.spots;labels.push(o.label)});
+ var left=XLEFT0-sal,leftSpots=XSPOTS0-spots;
+ var spentEl=document.getElementById("xbSpent"),leftEl=document.getElementById("xbLeft"),avgEl=document.getElementById("xbAvg");
+ spentEl.textContent=labels.length?fmt$(XCORE_SAL+sal):"$33.1k";
+ document.getElementById("xbSpentL").textContent=(labels.length?"SPENT":"CORE 5")+" · "+(XCORE_PROJ+proj).toFixed(2)+" PROJ";
+ leftEl.textContent=fmt$(left);leftEl.className="n"+(left<0?" over":"");
+ document.getElementById("xbLeftL").textContent="LEFT · "+leftSpots+(leftSpots===1?" SPOT":" SPOTS");
+ avgEl.textContent=leftSpots>0?fmt$(Math.round(left/leftSpots)):"—";
+ avgEl.className="n"+((leftSpots>0&&left/leftSpots<3000)||leftSpots<0?" over":"");
+ document.getElementById("xbAvgL").textContent=leftSpots>0?"AVG / SPOT":"NO SPOTS LEFT";
+ var line=document.getElementById("xbPriced");
+ if(!labels.length){line.textContent="No pieces priced — the $16,900 is all yours to place."}
+ else{
+  var warn=left<0?" Over cap — swap a core piece out or unprice something.":
+   leftSpots<0?" More priced spots than the four left (WR·TE·FLEX·DST) — unprice a piece.":
+   leftSpots===0?" All four spots priced by you — your call at lock.":"";
+  line.innerHTML="Priced: <b>"+labels.map(esc).join(" · ")+"</b> — +"+fmt$(sal)+" · "+spots+
+   (spots===1?" spot":" spots")+" · proj +"+proj.toFixed(2)+"."+esc(warn)}
+ renderXNodes();
+}
+function openXSheet(i){
+ sheetNode=i;var n=XBNODES[i];
+ var html='<div class="sheethead"><div><b>'+(i+1)+" · "+n.t+"</b><small>"+n.sub+
+  ' · tap a piece to price it</small></div><button class="done" id="sheetDone">DONE</button></div>';
+ html+=n.opts.map(function(o){
+  return '<button class="bopt'+(xbSel[i]===o.id?" on":"")+'" data-xopt="'+o.id+'">'+
+   '<span class="nm"><span style="color:'+o.color+'">●</span> '+esc(o.name)+
+   "<small>"+esc(o.meta)+"</small></span>"+
+   '<span class="pj">'+o.show+"<small>PROJ</small></span></button>";
+ }).join("");
+ if(n.note)html+='<div class="elsechip amber">'+esc(n.note)+"</div>";
+ if(n.veto)html+='<div class="elsechips">'+n.veto.map(function(v){
+  return '<span class="mchip '+(v.indexOf("VETO")===0?"red":"amber")+'">'+esc(v)+"</span>"}).join("")+"</div>";
+ var sheet=document.getElementById("sheet");sheet.innerHTML=html;
+ sheet.classList.add("on");document.getElementById("scrim").classList.add("on");
+ document.getElementById("sheetDone").onclick=closeSheet;
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-xopt]"),function(b){
+  b.onclick=function(){
+   if(xbSel[i]===b.dataset.xopt)delete xbSel[i];else xbSel[i]=b.dataset.xopt;
+   xBuildMath();openXSheet(i)}});
+}
+function openXBuildForGame(key){
+ var preset={"GB@CHI":"x-odunze","BUF@DEN":"x-moore","LAR@SEA":"x-jsn"}[key];
+ xbSel={};
+ if(preset){var f=xOptById(preset);if(f)xbSel[f.node]=preset}
+ xBuildMath();showX("xbuild");
+}
+document.getElementById("xbReset").onclick=function(){xbSel={};xBuildMath();closeSheet()};
+document.getElementById("xbBack").onclick=function(){showX("xslate")};
+document.getElementById("xpinCore").onclick=function(){showX("xbuild")};
+document.getElementById("xpinCore2").onclick=function(){showX("xbuild")};
+document.getElementById("xpinCheap").onclick=function(){showX("xbuild");openXSheet(3)};
+xBuildMath();
+(function(){
+ var cleared=["Love 19.53","Golden 15.40","Cook 16.14","Bryant 16.85","Corum 15.00","Allen 18.88","Nix 17.07","Caleb 16.40","JSN 15.21","Odunze 15.02"];
+ document.getElementById("xgateCleared").innerHTML=cleared.map(function(c){
+  return '<span class="mchip green">'+esc(c)+"</span>"}).join("");
+ var rows=[["Davante Adams","IR · EXCLUDED FROM BAKE","red"],["Puka Nacua","IR · EXCLUDED FROM BAKE","red"],
+ ["Cole Kmet","IR · EXCLUDED","red"],["Tucker Kraft","IR · EXCLUDED","red"],["Luke Musgrave","OUT · EXCLUDED","red"],
+ ["Christian Watson","Q · HALVED 8.01 · GOLDEN ABSORBS","amber"],["Josh Jacobs","Q · HALVED 6.20 · BROOKS ABSORBS","amber"],
+ ["Zach Charbonnet","Q · HALVED 6.08 · WILSON ABSORBS","amber"],["Chicago wind","20 MPH AT KICKOFF · RECHECK FRI AM","amber"],
+ ["Matthew Stafford","TRAP · 8.87 · LAR IMPLIED 17.5","amber"]];
+ document.getElementById("xgateRows").innerHTML=rows.map(function(r){
+  return '<div class="lrow gaterow"><span class="nm">'+esc(r[0])+"</span>"+
+   '<span class="mchip '+r[2]+'">'+esc(r[1])+"</span></div>"}).join("");
+})();
+(function(){
+ var gs=XDATA.games.slice().sort(function(a,b){return b.total-a.total});
+ document.getElementById("xheatRows").innerHTML=gs.map(function(g){
+  var teams=g.game.split("@");
+  var tops=teams.map(function(t,i){var p=clean(g.sides[t])[0];
+   return esc(lastName(p.Player))+(i?"":" "+p.ProjPoints.toFixed(1))}).join(" · ");
+  var leak=bestLeak(g,teams[1]),leak2=bestLeak(g,teams[0]);
+  var best=leak.d>=leak2.d?{l:leak,off:teams[0]}:{l:leak2,off:teams[1]};
+  return '<button class="lrow heatrow" data-xheat="'+g.game+'">'+
+   '<span class="mu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
+   '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+   '<span class="pj" style="text-align:left">'+g.total.toFixed(1)+
+   ' <small style="font-size:10px;color:#93a6bf">'+esc(XMOVE[g.game])+"</small></span>"+
+   '<span class="nm">'+tops+"</span>"+
+   '<span class="meta" style="color:'+(best.l.d>=2?"#ff8a3d":"#93a6bf")+'">'+best.l.pos+" "+sgn(best.l.d)+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-xheat]"),function(b){
+  b.onclick=function(){openXGame(b.dataset.xheat)}});
+})();
+var xrpsMode="leak";
+function renderXRps(){
+ var rows=[];
+ XDATA.games.forEach(function(g){Object.keys(g.leaks_against).forEach(function(def){
+  var off=g.game.split("@").filter(function(t){return t!==def})[0];
+  ["QB","RB","WR","TE"].forEach(function(pos){
+   rows.push({g:g,def:def,off:off,pos:pos,lk:g.leaks_against[def][pos]})})})});
+ rows.sort(function(a,b){return xrpsMode==="leak"?b.lk.delta-a.lk.delta:a.lk.delta-b.lk.delta});
+ document.getElementById("xrpsRows").innerHTML=rows.slice(0,10).map(function(r){
+  var who=posPlayer(r.g,r.off,r.pos),color=TC[r.off]||"#5b9bff";
+  var pct=Math.max(2,Math.min(98,(r.lk.delta+12)/26*100));
+  return '<button class="lrow rpsrow" data-xrps="'+r.g.game+'">'+
+   '<span class="pos">'+r.pos+'</span>'+
+   '<span class="vs"><span style="color:'+color+'">'+r.off+'</span> vs '+r.def+
+   "<small>"+r.lk.recent.toFixed(1)+" rec · Δ "+sgn(r.lk.delta)+"</small></span>"+
+   '<span class="slider"><span class="zero"></span><span class="dot2" style="left:'+pct+"%;border-color:"+color+'"></span></span>'+
+   '<span class="who">'+(who?esc(lastName(who.Player))+" <b>"+who.ProjPoints.toFixed(2)+"</b><small>"+
+    money(who.Salary)+" · season "+r.lk.season.toFixed(1)+"</small>":"—")+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-xrps]"),function(b){
+  b.onclick=function(){openXGame(b.dataset.xrps)}});
+ document.getElementById("xtgLeak").className=xrpsMode==="leak"?"on":"";
+ document.getElementById("xtgWall").className=xrpsMode==="wall"?"on":"";
+}
+document.getElementById("xtgLeak").onclick=function(){xrpsMode="leak";renderXRps()};
+document.getElementById("xtgWall").onclick=function(){xrpsMode="wall";renderXRps()};
+renderXRps();
+var xBoardPos="QB";
+function renderXBoard(){
+ var tabs=["QB","RB","WR","TE","DST","CHEAP"];
+ document.getElementById("xboardTabs").innerHTML=tabs.map(function(t){
+  return '<button data-xpos="'+t+'" class="'+(t===xBoardPos?"on":"")+'">'+t+"</button>"}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#xboardTabs button"),function(b){
+  b.onclick=function(){xBoardPos=b.dataset.xpos;renderXBoard()}});
+ var ps;
+ if(xBoardPos==="DST")ps=XDATA.dst.slice(0,8);
+ else if(xBoardPos==="CHEAP")ps=XDATA.cheap.slice(0,8);
+ else ps=XDATA.pool.filter(function(p){return p.Position===xBoardPos})
+   .sort(function(a,b){return b.ProjPoints-a.ProjPoints}).slice(0,8);
+ document.getElementById("xboardRows").innerHTML=ps.map(function(p,i){
+  return '<div class="lrow boardrow"><span class="rk">'+(i+1)+"</span>"+
+   '<span class="nm"><span style="color:'+(TC[p.Team]||"#93a6bf")+'">●</span> '+esc(p.Player)+tagFor(p)+
+   " <small>"+p.Position+" · "+p.Team+"</small></span>"+
+   '<span class="pj">'+p.ProjPoints.toFixed(2)+"</span>"+
+   '<span class="meta">'+money(p.Salary)+"<br>"+p.value.toFixed(2)+"/1k</span></div>";
+ }).join("");
+}
+renderXBoard();
+</script>
+
+<script>
+/* LAB — Wed bake pool (dk_projections_week16_2026.csv), Sat gates applied */
+var LABPOOL=[["Cam Ward","QB",6100,"TEN","LV",20.69],["Brock Purdy","QB",7000,"SF","KC",18.4],["Christian McCaffrey","RB",8500,"SF","KC",18.08],["Tony Pollard","RB",7200,"TEN","LV",17.9],["Chuba Hubbard","RB",8200,"CAR","PIT",17.6],["Bryce Young","QB",6500,"CAR","PIT",17.52],["Spencer Rattler","QB",5300,"NO","ARI",17.43],["Fernando Mendoza","QB",5700,"LV","TEN",16.67],["Baker Mayfield","QB",5500,"TB","ATL",16.48],["Justin Herbert","QB",5600,"LAC","MIA",16.38],["Chris Olave","WR",6900,"NO","ARI",15.07],["Kenneth Walker III","RB",7700,"KC","SF",14.92],["Zay Flowers","WR",7200,"BAL","CLE",14.89],["Tetairoa McMillan","WR",7400,"CAR","PIT",14.67],["Ashton Jeanty","RB",6400,"LV","TEN",14.15],["Travis Etienne Jr.","RB",5800,"NO","ARI",13.72],["Shedeur Sanders","QB",5200,"CLE","BAL",13.49],["Andy Dalton","QB",4600,"ATL","TB",13.15],["Patrick Mahomes","QB",6000,"KC","SF",13.0],["Rhamondre Stevenson","RB",6300,"NE","NYJ",12.99],["George Kittle","TE",6300,"SF","KC",12.88],["Travis Kelce","TE",5400,"KC","SF",12.75],["Tommy DeVito","QB",5100,"NE","NYJ",12.59],["Trey McBride","TE",6500,"ARI","NO",12.49],["Geno Smith","QB",5400,"NYJ","NE",12.47],["Mac Jones","QB",4500,"SF","KC",12.33],["Elic Ayomanor","WR",5100,"TEN","LV",12.2],["Jacoby Brissett","QB",4800,"BAL","CLE",12.13],["Garrett Wilson","WR",6000,"NYJ","NE",12.09],["Ted Hurst III","WR",4400,"TB","ATL",11.91],["Harold Fannin Jr.","TE",5600,"CLE","BAL",11.87],["Carson Beck","QB",4700,"ARI","NO",11.87],["KC Concepcion Jr.","WR",5300,"CLE","BAL",11.83],["Brock Bowers","TE",6800,"LV","TEN",11.68],["Tre Tucker","WR",4500,"LV","TEN",11.66],["Sean Tucker","RB",5900,"TB","ATL",11.59],["Malik Willis","QB",5000,"MIA","LAC",11.59],["DK Metcalf","WR",5700,"PIT","CAR",11.57],["Harrison Wallace III","WR",4700,"ARI","NO",11.51],["Omarion Hampton","RB",6100,"LAC","MIA",11.47],["Tommy Tremble","TE",4400,"CAR","PIT",11.46],["Reggie Virgil","WR",4300,"ARI","NO",11.39],["Tyler Allgeier","RB",5100,"ARI","NO",11.36],["Kyle McCord","QB",4000,"MIA","LAC",11.13],["Calvin Ridley","WR",3600,"TEN","LV",11.11],["Behren Morton","QB",4600,"NE","NYJ",11.02],["Ladd McConkey","WR",6100,"LAC","MIA",10.91],["Justin Fields","QB",4500,"KC","SF",10.83],["Quentin Johnston","WR",4600,"LAC","MIA",10.8],["Justice Hill","RB",5200,"BAL","CLE",10.68],["Braelon Allen","RB",5600,"NYJ","NE",10.62],["Derrick Henry","RB",6200,"BAL","CLE",10.59],["Xavier Restrepo","WR",4100,"TEN","LV",10.48],["Zach Wilson","QB",4000,"NO","ARI",10.47],["Mitchell Trubisky","QB",4000,"TEN","LV",10.14],["Gunnar Helm","TE",3700,"TEN","LV",10.05],["Cade Klubnik","QB",4400,"NYJ","NE",9.86],["Raheim Sanders","RB",5000,"CLE","BAL",9.65],["Will Howard","QB",4000,"PIT","CAR",9.64],["Jalon Daniels","QB",4000,"TB","ATL",9.56],["Aidan O'Connell","QB",4000,"LV","TEN",9.54],["Jets","DST",2600,"NYJ","NE",9.45],["Juwan Johnson","TE",3600,"NO","ARI",9.44],["Jalen Coker","WR",5400,"CAR","PIT",9.32],["Devaughn Vele","WR",4200,"NO","ARI",9.31],["Dillon Gabriel","QB",4000,"CLE","BAL",9.31],["Jordyn Tyson","WR",4700,"NO","ARI",9.24],["Ravens","DST",2900,"BAL","CLE",9.21],["Charlie Kolar","TE",2800,"LAC","MIA",9.2],["Adonai Mitchell","WR",4500,"NYJ","NE",9.1],["Audric Estime","RB",4300,"NO","ARI",9.08],["Emeka Egbuka","WR",4900,"TB","ATL",8.99],["Saints","DST",3200,"NO","ARI",8.98],["Kyle Pitts Sr.","TE",4300,"ATL","TB",8.96],["Dylan Sampson","RB",5400,"CLE","BAL",8.91],["Eli Raridon","TE",3000,"NE","NYJ",8.91],["Cade Otton","TE",3800,"TB","ATL",8.9],["Emmett Johnson","RB",5700,"KC","SF",8.82],["Chargers","DST",3000,"LAC","MIA",8.82],["Hunter Henry","TE",4000,"NE","NYJ",8.67],["Kenny Pickett","QB",4000,"CAR","PIT",8.55],["Breece Hall","RB",5500,"NYJ","NE",8.51],["Joe Fagnano","QB",4000,"BAL","CLE",8.41],["DJ Uiagalelei","QB",4000,"LAC","MIA",8.41],["Josh Downs","WR",5200,"KC","SF",8.4],["Josh Williams","RB",4900,"TB","ATL",8.37],["Carnell Tate","WR",7100,"TEN","LV",8.32],["Omar Cooper Jr.","WR",5000,"NYJ","NE",8.31],["Drake London","WR",6400,"ATL","TB",8.3],["Pat Freiermuth","TE",3500,"PIT","CAR",8.3],["Buccaneers","DST",3100,"TB","ATL",8.23],["Caleb Douglas","WR",4400,"MIA","LAC",8.17],["Derius Davis","WR",3100,"LAC","MIA",8.01],["Panthers","DST",2600,"CAR","PIT",8.0],["Jaylen Warren","RB",6000,"PIT","CAR",7.94],["Germie Bernard","WR",4200,"PIT","CAR",7.9],["DeMario Douglas","WR",4800,"NE","NYJ",7.89],["Dolphins","DST",2200,"MIA","LAC",7.78],["Keenan Allen","WR",4800,"SF","KC",7.71],["Jalen McMillan","WR",3800,"TB","ATL",7.7],["Brian Robinson Jr.","RB",5500,"ATL","TB",7.68],["Jonathon Brooks","RB",4700,"CAR","PIT",7.55],["David Njoku","TE",3300,"LAC","MIA",7.55],["Mason Taylor","TE",3100,"NYJ","NE",7.55],["Ja'Kobi Lane","WR",3700,"BAL","CLE",7.54],["Jahan Dotson","WR",3900,"ATL","TB",7.52],["Falcons","DST",2500,"ATL","TB",7.44],["Kaelon Black","RB",4500,"SF","KC",7.42],["Chris Godwin Jr.","WR",3900,"TB","ATL",7.33],["Browns","DST",2700,"CLE","BAL",7.31],["Alvin Kamara","RB",4800,"NO","ARI",7.28],["Josh Cuevas","TE",2500,"BAL","CLE",7.27],["Zachariah Branch","WR",3400,"ATL","TB",7.25],["Patriots","DST",3400,"NE","NYJ",7.2],["Cardinals","DST",2400,"ARI","NO",7.17],["Steelers","DST",2500,"PIT","CAR",6.99],["John Metchie III","WR",3400,"CAR","PIT",6.95],["Jerry Jeudy","WR",3300,"CLE","BAL",6.95],["Mack Hollins","WR",4000,"NE","NYJ",6.93],["Mark Andrews","TE",3900,"BAL","CLE",6.91],["Kenyon Sadiq","TE",2900,"NYJ","NE",6.89],["Greg Dulcich","TE",3200,"MIA","LAC",6.81],["Michael Mayer","TE",2800,"LV","TEN",6.77],["Mitchell Evans","TE",2700,"CAR","PIT",6.77],["Bijan Robinson","RB",7500,"ATL","TB",6.73],["Noah Fant","TE",2600,"NO","ARI",6.73],["Rico Dowdle","RB",5000,"PIT","CAR",6.7],["Denzel Boston","WR",4600,"CLE","BAL",6.69],["Rashee Rice","WR",4900,"KC","SF",6.67],["Cyrus Allen","WR",3400,"KC","SF",6.55],["Max Hurleman","WR",3000,"PIT","CAR",6.52],["Romeo Doubs","WR",3800,"NE","NYJ",6.49],["Raiders","DST",2800,"LV","TEN",6.48],["Demarcus Robinson","WR",3800,"SF","KC",6.37],["Jordan Watkins","WR",3500,"SF","KC",6.22],["Kyle Juszczyk","RB",4000,"SF","KC",6.18],["Bam Knight","RB",4600,"ARI","NO",6.17],["Mike Washington Jr.","RB",4900,"LV","TEN",6.14],["Daniel Bellinger","TE",2700,"TEN","LV",6.14],["Chiefs","DST",2700,"KC","SF",6.13],["Noah Gray","TE",2900,"KC","SF",6.08],["Matt Hibner","TE",2500,"BAL","CLE",6.03],["Darnell Washington","TE",3000,"PIT","CAR",6.02],["Xavier Worthy","WR",3700,"KC","SF",6.01],["Roman Wilson","WR",3200,"PIT","CAR",6.01],["Jalen Tolbert","WR",3000,"MIA","LAC",6.01],["Chris Bell","WR",3700,"MIA","LAC",5.97],["Simi Fehoko","WR",3500,"ARI","NO",5.96],["Oscar Delp","TE",2500,"NO","ARI",5.95],["Zach Wood","TE",2500,"NO","ARI",5.95],["Luke Farrell","TE",2500,"SF","KC",5.95],["Brayden Willis","TE",2500,"SF","KC",5.95],["49ers","DST",3300,"SF","KC",5.91],["Tylan Wallace","WR",3000,"CLE","BAL",5.89],["Jake Briningstool","TE",2500,"KC","SF",5.88],["James Winchester","TE",2500,"KC","SF",5.88],["Kevin Coleman Jr.","WR",3600,"MIA","LAC",5.86],["Charlie Woerner","TE",2500,"ATL","TB",5.86],["Kedon Slovis","QB",4700,"ARI","NO",5.84],["David Martin-Robinson","TE",2500,"TEN","LV",5.83],["Kylen Granson","TE",2500,"TEN","LV",5.83],["Austin Hooper","TE",2500,"ATL","TB",5.82],["Nick Muse","TE",2500,"ATL","TB",5.82],["Hunter Long","TE",2500,"ARI","NO",5.8],["Blake Whiteheart","TE",2500,"CLE","BAL",5.73],["Carsen Ryan","TE",2500,"CLE","BAL",5.73],["Zaire Mitchell-Paden","TE",2500,"CLE","BAL",5.73],["Bauer Sharp","TE",2500,"TB","ATL",5.65],["Cameron Latu","TE",2500,"NE","NYJ",5.64],["Payne Durham","TE",2500,"TB","ATL",5.57],["Ko Kieft","TE",2500,"TB","ATL",5.57],["Evan Deckers","TE",2500,"TB","ATL",5.57],["Nick Vannett","TE",2500,"BAL","CLE",5.54],["Ja'Tavion Sanders","TE",2500,"CAR","PIT",5.45],["Deebo Samuel Sr.","WR",5500,"SF","KC",5.42],["Kaytron Allen","RB",4400,"MIA","LAC",5.4],["Justin Joly","TE",2500,"MIA","LAC",5.39],["Jalen Nailor","WR",3500,"LV","TEN",5.38],["Jeremy Ruckert","TE",2500,"NYJ","NE",5.38],["Mike Evans","WR",5800,"SF","KC",5.36],["Robert Tonyan","TE",2500,"PIT","CAR",5.36],["Ian Thomas","TE",2500,"LV","TEN",5.35],["Will Kacmarek","TE",2500,"MIA","LAC",5.33],["Titans","DST",2300,"TEN","LV",5.27],["Khalil Herbert","RB",4200,"ATL","TB",5.25],["Oronde Gadsden II","TE",2600,"LAC","MIA",5.16],["Nick Singleton","RB",4200,"TEN","LV",5.13],["Chris Blair","WR",3200,"ATL","TB",5.09],["Efton Chism III","WR",3300,"NE","NYJ",4.85],["Trevor Etienne","RB",4000,"CAR","PIT",4.82],["Dareke Young","WR",3000,"LV","TEN",4.79],["Malik Benson","WR",3000,"LV","TEN",4.79],["Elijah Higgins","TE",2500,"ARI","NO",4.79],["Michael Pittman Jr.","WR",3600,"PIT","CAR",4.73],["K.J. Osborn","WR",3000,"TEN","LV",4.73],["David Sills V","WR",3000,"TB","ATL",4.65],["Malik McClain","WR",3000,"NYJ","NE",4.63],["Andrew Armstrong","WR",3000,"KC","SF",4.63],["Cedric Tillman","WR",3000,"NO","ARI",4.56],["Jalen Cropper","WR",3000,"NO","ARI",4.56],["Tez Johnson","WR",3000,"TB","ATL",4.54],["Malachi Corley","WR",3000,"CLE","BAL",4.53],["Dillon Bell","WR",3000,"CLE","BAL",4.53],["Scott Matlock","RB",4000,"LAC","MIA",4.45],["Julius Chestnut","RB",4000,"TEN","LV",4.4],["KeAndre Lambert-Smith","WR",3000,"LAC","MIA",4.39],["Lew Nichols","RB",4000,"PIT","CAR",4.33],["Riley Nowakowski","RB",4000,"PIT","CAR",4.33],["Carlos Washington Jr.","RB",4000,"MIA","LAC",4.33],["DJ Herman","RB",4000,"MIA","LAC",4.33],["Keaton Mitchell","RB",4100,"LAC","MIA",4.32],["Brycen Tremayne","WR",3000,"CAR","PIT",4.32],["Kyle Williams","WR",3100,"NE","NYJ",4.3],["Elijah Sarratt","WR",3000,"BAL","CLE",4.29],["Devin Duvernay","WR",3000,"BAL","CLE",4.29],["Ke'Shawn Williams","WR",3000,"ARI","NO",4.27],["Anthony Tyus III","RB",4000,"CAR","PIT",4.24],["Lan Larison","RB",4000,"NE","NYJ",4.23],["Dylan Laube","RB",4000,"LV","TEN",4.21],["Isaiah Davis","RB",4000,"NYJ","NE",4.2],["Kene Nwangwu","RB",4000,"NYJ","NE",4.2],["Andrew Beck","RB",4000,"NYJ","NE",4.2],["Rasheen Ali","RB",4000,"BAL","CLE",4.12],["Gregory Desrosiers","RB",4000,"LAC","MIA",4.0],["Connor Heyward","RB",4000,"LV","TEN",3.91],["Isaiah Williams","WR",3000,"NYJ","NE",3.9],["Jordan James","RB",4000,"SF","KC",3.86],["Evan Hull","RB",4000,"ARI","NO",3.85],["Corey Kiner","RB",4300,"NE","NYJ",3.78],["Jaydn Ott","RB",4000,"KC","SF",3.56],["Jaylen Wright","RB",4700,"MIA","LAC",3.5],["Jalen Reagor","WR",3000,"MIA","LAC",2.19],["Reggie Gilliam","RB",4000,"NE","NYJ",2.12]];
+
+var LABOUT={"Bijan Robinson":1,"Drake London":1,"Mike Evans":1,"Deebo Samuel Sr.":1,"Carnell Tate":1};
+var labLocks={},labBans={},savedBuilds=[];
+function labPlayers(){return LABPOOL.filter(function(r){return !LABOUT[r[0]]}).map(function(r){
+ return {name:r[0],pos:r[1],sal:r[2],team:r[3],opp:r[4],proj:r[5],value:r[5]/(r[2]/1000)}})}
+function labSheet(title,sub,body){
+ var sheet=document.getElementById("sheet");
+ sheet.className="sheet lab-sheet on";
+ sheet.innerHTML='<div class="sheethead"><div><b>'+title+'</b><small>'+sub+'</small></div><button class="done" id="sheetDone">DONE</button></div>'+body;
+ document.getElementById("scrim").classList.add("on");
+ document.getElementById("sheetDone").onclick=function(){closeSheet();sheet.className="sheet"};
+}
+function labChipSync(){
+ var l=Object.keys(labLocks).length,b=Object.keys(labBans).length;
+ document.getElementById("labLockChip").textContent="LOCKS "+l+" · BANS "+b+(l?" · "+Object.keys(labLocks).map(lastName).join(", "):"");
+ var n="SAVED BUILDS · "+savedBuilds.length+" →";
+ document.getElementById("labSavedBtn").textContent=n;
+ document.getElementById("bSaved").textContent="SAVED · "+savedBuilds.length;
+ document.getElementById("xbSaved").textContent="SAVED · "+savedBuilds.length;
+}
+/* estimated ownership: rank-decay within position + value bump. ESTIMATE ONLY. */
+function estOwn(p,rank){
+ var o=(p.proj-5)*1.5+Math.max(0,(p.value-2))*3-rank*0.4;
+ return Math.max(0.8,Math.min(32,Math.round(o*10)/10))}
+function stackRows(nCatch){
+ var ps=labPlayers().filter(function(p){return !labBans[p.name]});
+ var teams={};ps.forEach(function(p){(teams[p.team]=teams[p.team]||[]).push(p)});
+ var out=[];
+ Object.keys(teams).forEach(function(t){
+  var side=teams[t].slice().sort(function(a,b){return b.proj-a.proj});
+  var qb=side.filter(function(p){return p.pos==="QB"})[0];if(!qb)return;
+  var catchers=side.filter(function(p){return p.pos==="WR"||p.pos==="TE"}).slice(0,nCatch);
+  var opp=qb.opp,bring=(teams[opp]||[]).filter(function(p){return p.pos!=="QB"})
+   .sort(function(a,b){return b.proj-a.proj})[0];
+  if(!catchers.length||!bring)return;
+  var pieces=[qb].concat(catchers,[bring]);
+  var proj=pieces.reduce(function(a,p){return a+p.proj},0);
+  var sal=pieces.reduce(function(a,p){return a+p.sal},0);
+  out.push({team:t,opp:opp,pieces:pieces,proj:proj,sal:sal,val:proj/(sal/1000)});
+ });
+ return out.sort(function(a,b){return b.proj-a.proj});
+}
+function openPlaybook(){
+ var ps=labPlayers().filter(function(p){return !labBans[p.name]});
+ function top(pos){return ps.filter(function(p){return p.pos===pos}).sort(function(a,b){return b.proj-a.proj})[0]}
+ var cheap=ps.filter(function(p){return p.sal<5000&&p.pos!=="QB"&&p.pos!=="DST"})
+  .sort(function(a,b){return b.value-a.value}).slice(0,3);
+ var env=DATA.games.slice().sort(function(a,b){return b.total-a.total}).slice(0,3);
+ var rowsHtml=
+  '<div class="labrow" style="grid-template-columns:1fr auto"><span class="nm">PLAN · Ward dome first, SF funnel second<small>Single-entry GPP · nothing 100% unless locked</small></span><span class="pj">3+1<small>SHAPE</small></span></div>'+
+  env.map(function(g){return '<div class="labrow" style="grid-template-columns:1fr auto"><span class="nm">'+g.game+' <small>'+esc(moveTxt(g.game))+' implied high · '+esc(WX[g.game][0])+'</small></span><span class="pj">'+g.total.toFixed(1)+'<small>TOTAL</small></span></div>'}).join("")+
+  ["QB","RB","WR","TE","DST"].map(function(pos){var p=top(pos);
+   return '<div class="labrow" style="grid-template-columns:34px 1fr auto"><span class="nm" style="color:#5b9bff">'+pos+'</span><span class="nm">'+esc(p.name)+' <small>'+p.team+' vs '+p.opp+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k</small></span><span class="pj">'+p.proj.toFixed(2)+'<small>PROJ</small></span></div>'}).join("")+
+  cheap.map(function(p){return '<div class="labrow" style="grid-template-columns:1fr auto;border-color:#7a3a16"><span class="nm">CHEAP · '+esc(p.name)+' <small>'+p.pos+' '+p.team+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k</small></span><span class="pj" style="color:#ff8a3d">'+p.proj.toFixed(2)+'<small>PROJ</small></span></div>'}).join("")+
+  '<div class="elsechip red"><b>OUT SAT</b> · Bijan · London · Bucky · Evans · Deebo · Tate — excluded. Tucker TB lead, SF → CMC/Kittle.</div>'+
+  '<div class="elsechip green"><b>CLEARED SAT</b> · Bowers 11.68 · Pitts 8.96 full-go. Stevenson Q undiscounted. Leaks stale Nov 22.</div>';
+ labSheet("PLAYBOOK SHEET","W16 SUN · WED BAKE · SAT GATES · INGREDIENTS ONLY",'<div class="labrows">'+rowsHtml+"</div>");
+}
+var stackShape=2;
+function openStacks(){
+ var rows=stackRows(stackShape).slice(0,8);
+ var seg='<div class="seg"><button data-shape="1" class="'+(stackShape===1?"on":"")+'">QB+1+BB · 2+1</button><button data-shape="2" class="'+(stackShape===2?"on":"")+'">QB+2+BB · 3+1</button></div>';
+ var body=seg+'<div class="labrows">'+rows.map(function(r,i){
+  return '<div class="labrow stackrow"><span class="pj" style="text-align:left;color:#5f728e;font-size:13px">'+(i+1)+'</span>'+
+   '<span class="nm"><span style="color:'+(TC[r.team]||"#93a6bf")+'">●</span> '+r.pieces.map(function(p){return esc(lastName(p.name))}).join(" + ")+
+   '<small>'+r.team+' stack + '+r.opp+' bring-back · '+fmt$(r.sal)+' · '+r.val.toFixed(2)+'/1k</small></span>'+
+   '<span class="pj">'+r.proj.toFixed(2)+'<small>COMBINED</small></span></div>'}).join("")+"</div>"+
+  '<div class="note">Ranked by combined proj · salary shown, not spent for you</div>';
+ labSheet("STACK SCORER","CORE INGREDIENTS · NO FINISHED LINEUP",body);
+ Array.prototype.forEach.call(document.querySelectorAll("[data-shape]"),function(b){
+  b.onclick=function(){stackShape=+b.dataset.shape;openStacks()}});
+}
+var poolSort="proj",poolPos="ALL";
+function openPool(){
+ var ps=labPlayers();
+ if(poolPos!=="ALL")ps=ps.filter(function(p){return p.pos===poolPos});
+ ps.sort(function(a,b){return poolSort==="salary"?b.sal-a.sal:poolSort==="value"?b.value-a.value:b.proj-a.proj});
+ var seg='<div class="seg">'+[["proj","PROJ"],["value","VALUE"],["salary","SALARY"]].map(function(x){
+   return '<button data-sort="'+x[0]+'" class="'+(poolSort===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+
+  ["ALL","QB","RB","WR","TE","DST"].map(function(x){
+   return '<button data-ppos="'+x+'" class="'+(poolPos===x?"on":"")+'">'+x+"</button>"}).join("")+"</div>";
+ var body=seg+'<div class="labrows">'+ps.slice(0,9).map(function(p){
+  var locked=labLocks[p.name],banned=labBans[p.name];
+  return '<div class="labrow poolrow" style="'+(banned?"opacity:.45":"")+'"><span class="nm">'+
+   '<span style="color:'+(TC[p.team]||"#93a6bf")+'">●</span> '+esc(p.name)+
+   '<small>'+p.pos+' · '+p.team+' vs '+p.opp+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k</small></span>'+
+   '<span class="pj">'+p.proj.toFixed(2)+'<small>PROJ</small></span>'+
+   '<span class="lb"><button data-lock="'+esc(p.name)+'" class="'+(locked?"lockon":"")+'">'+(locked?"LOCKED":"LOCK")+'</button>'+
+   '<button data-ban="'+esc(p.name)+'" class="'+(banned?"banon":"")+'">'+(banned?"BANNED":"BAN")+"</button></span></div>"}).join("")+"</div>"+
+  '<div class="note">Top 9 by '+poolSort+' · 6 OUT excluded · ban hits stacks/leverage</div>';
+ labSheet("POOL","WED BAKE · SAT GATES · "+labPlayers().length+" PLAYABLE",body);
+ Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"),function(b){b.onclick=function(){poolSort=b.dataset.sort;openPool()}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-ppos]"),function(b){b.onclick=function(){poolPos=b.dataset.ppos;openPool()}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lock]"),function(b){b.onclick=function(){
+  var n=b.dataset.lock;if(labLocks[n])delete labLocks[n];else{labLocks[n]=1;delete labBans[n]}labChipSync();openPool()}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-ban]"),function(b){b.onclick=function(){
+  var n=b.dataset.ban;if(labBans[n])delete labBans[n];else{labBans[n]=1;delete labLocks[n]}labChipSync();openPool()}});
+}
+function openLev(){
+ var rows=levRows().slice(0,9);
+ var body='<div class="elsechip amber"><b>OWNERSHIP ESTIMATED</b> · rank + value model, no real ownership source — do not read as real.</div>'+
+ '<div class="labrows">'+rows.map(function(p){
+  return '<div class="labrow levrow"><span class="nm">'+esc(p.name)+
+   '<small>'+p.pos+' · '+p.team+' · '+money(p.sal)+' · proj '+p.proj.toFixed(2)+'</small>'+
+   '<span class="ownbar"><i style="width:'+Math.min(100,p.own*2.6)+'%"></i></span></span>'+
+   '<span class="pj" style="color:#ff8a3d">'+p.own.toFixed(1)+'%<small>EST OWN</small></span>'+
+   '<span class="pj">'+p.lev.toFixed(1)+'<small>LEV</small></span></div>'}).join("")+"</div>"+
+  '<div class="note">Lev = proj ÷ est own% · tiebreak, not a target</div>';
+ labSheet("LEVERAGE","OWNERSHIP ESTIMATED · LABELED · NOT REAL",body);
+}
+function copyText(txt,btn){
+ function done(){if(btn){var o=btn.textContent;btn.textContent="COPIED ✓";setTimeout(function(){btn.textContent=o},1400)}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}
+ else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+function buildSnapshot(kind){
+ var isX=kind==="xmas",sel=isX?xbSel:bSel,find=isX?xOptById:optById;
+ var core=isX?"Love · Golden · Cook · Bryant · Corum":"Ward · Pollard · CMC · Hubbard · Olave";
+ var coreSal=isX?XCORE_SAL:CORE_SAL,coreProj=isX?XCORE_PROJ:CORE_PROJ,left0=isX?XLEFT0:LEFT0,spots0=isX?XSPOTS0:SPOTS0;
+ var pieces=[],sal=0,proj=0,spots=0;
+ Object.keys(sel).sort().forEach(function(i){var o=find(sel[i]).opt;pieces.push(o);sal+=o.sal;proj+=o.proj;spots+=o.spots});
+ var left=left0-sal,leftSpots=spots0-spots;
+ var lines=[(isX?"Upside 7.0 XMAS build":"Upside 7.0 W16 SUN build")+" — ingredients, my lineup to finish",
+  "Core 5: "+core+" · "+fmt$(coreSal)+" · "+coreProj.toFixed(2)+" proj"];
+ pieces.forEach(function(o){lines.push("Priced: "+o.name+" · "+fmt$(o.sal)+" · "+o.proj.toFixed(2)+" proj")});
+ if(!pieces.length)lines.push("Priced: none yet");
+ lines.push("Spent "+fmt$(coreSal+sal)+" · proj "+(coreProj+proj).toFixed(2)+" · left "+fmt$(left)+" for "+leftSpots+" spot(s)"+
+  (left<0?" · OVER CAP":""));
+ var locks=Object.keys(labLocks);if(locks.length&&!isX)lines.push("Locks: "+locks.join(", "));
+ return {kind:kind,pieces:pieces.map(function(o){return o.label}),sal:coreSal+sal,proj:coreProj+proj,
+  left:left,leftSpots:leftSpots,text:lines.join("\n")};
+}
+function openSaved(){
+ var body=savedBuilds.length?'<div class="labrows">'+savedBuilds.map(function(b,i){
+   return '<div class="labrow savedrow"><span class="nm">'+(b.kind==="xmas"?"XMAS":"SUN W16")+" · "+fmt$(b.sal)+" · "+b.proj.toFixed(2)+
+    '<small>'+(b.pieces.length?esc(b.pieces.join(" · ")):"core only")+" · left "+fmt$(b.left)+" / "+b.leftSpots+" spots</small></span>"+
+    '<span class="lb"><button data-copybuild="'+i+'">COPY</button><button data-delbuild="'+i+'">✕</button></span></div>'}).join("")+"</div>"
+  :'<div class="elsechip">No saved builds yet — price pieces in Build, tap SAVE BUILD.</div><div class="labrows"></div>';
+ labSheet("SAVED BUILDS","THIS SESSION · COPY TO KEEP",body+'<div class="note">Saved builds keep your priced pieces here; copy-build is the keeper.</div>');
+ Array.prototype.forEach.call(document.querySelectorAll("[data-copybuild]"),function(b){
+  b.onclick=function(){copyText(savedBuilds[+b.dataset.copybuild].text,b)}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-delbuild]"),function(b){
+  b.onclick=function(){savedBuilds.splice(+b.dataset.delbuild,1);labChipSync();openSaved()}});
+}
+function wireBuildActions(kind,prefix){
+ document.getElementById(prefix+"Save").onclick=function(){
+  savedBuilds.unshift(buildSnapshot(kind));labChipSync();
+  var b=document.getElementById(prefix+"Save"),o=b.textContent;b.textContent="SAVED ✓";
+  setTimeout(function(){b.textContent=o},1400)};
+ document.getElementById(prefix+"Copy").onclick=function(){copyText(buildSnapshot(kind).text,this)};
+ document.getElementById(prefix+"Saved").onclick=openSaved;
+}
+wireBuildActions("sun","b");wireBuildActions("xmas","xb");
+document.getElementById("labSavedBtn").onclick=openSaved;
+Array.prototype.forEach.call(document.querySelectorAll("[data-lab]"),function(b){
+ b.onclick=function(){({playbook:openPlaybook,stacks:openStacks,pool:openPool,lev:openLev})[b.dataset.lab]()}});
+/* over-cap alerts hook into existing math */
+var _buildMath=buildMath;buildMath=function(){_buildMath();capAlert("b",LEFT0,SPOTS0,bSel,optById)};
+var _xBuildMath=xBuildMath;xBuildMath=function(){_xBuildMath();capAlert("xb",XLEFT0,XSPOTS0,xbSel,xOptById)};
+function capAlert(prefix,left0,spots0,sel,find){
+ var sal=0,spots=0;Object.keys(sel).forEach(function(i){var o=find(sel[i]).opt;sal+=o.sal;spots+=o.spots});
+ var left=left0-sal,ls=spots0-spots,el=document.getElementById(prefix+"CapAlert");
+ if(left<0){el.textContent="⚠ OVER CAP by "+fmt$(-left)+" — unprice a piece before lock.";el.className="capalert on"}
+ else if(ls<0){el.textContent="⚠ TOO MANY SPOTS priced — unprice a piece.";el.className="capalert on"}
+ else{el.textContent="";el.className="capalert"}
+}
+buildMath();xBuildMath();
+(function(){var top=stackRows(2)[0];
+ document.getElementById("labStackTop").innerHTML=top.proj.toFixed(1)+"<small> "+top.team+"</small>";
+ document.getElementById("labPoolN").innerHTML=labPlayers().length+"<small> players</small>";
+ labChipSync()})();
+</script>
+</body></html>
