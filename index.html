@@ -233,6 +233,51 @@ font-size:11px;font-weight:900;letter-spacing:1px;color:#93a6bf}
 .capalert{flex:0 0 auto;display:none;background:#260f16;border:1px solid #ff5a6e;color:#ffd3db;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:900;letter-spacing:.6px}
 .capalert.on{display:block}
 .savedrow{grid-template-columns:1fr auto;flex:0 0 64px}
+/* full game cards + auto Sunday */
+.autostrip{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#0a1a12;border:1px solid #1e4d36;border-radius:11px;padding:7px 10px;min-height:34px;width:100%;text-align:left}
+.autostrip .at{font-size:10px;font-weight:900;letter-spacing:.8px;color:#a9e8c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.autostrip .at small{display:block;font-size:9px;font-weight:700;letter-spacing:.3px;color:#7fae93;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.autostrip .cd{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;text-align:right}
+.autostrip .cd small{display:block;font-family:Archivo,sans-serif;font-size:8px;font-weight:900;letter-spacing:1.2px;color:#7fae93}
+.autostrip.due{background:#26180a;border-color:#ffb612;animation:duepulse 1.2s ease-in-out infinite}
+.autostrip.due .at{color:#ffcf9e}.autostrip.due .at small{color:#d8a86a}
+@keyframes duepulse{50%{border-color:#7a3a16}}
+@media(prefers-reduced-motion:reduce){.autostrip.due{animation:none}}
+.timeline .done{opacity:.55}.timeline .done small{color:#a9e8c6}
+.cardnav{display:flex;align-items:center;gap:5px;min-width:0}
+.arrowbtn{border:1px solid #22334f;background:#0a1220;color:#9cc4ff;border-radius:999px;
+width:30px;height:30px;font-size:15px;font-weight:900;line-height:1;flex:0 0 auto}
+.implbar{flex:0 0 auto;display:flex;height:23px;border-radius:8px;overflow:hidden;border:1px solid #1e2f4c}
+.implbar div{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.8px;color:#08111f;white-space:nowrap;min-width:0;overflow:hidden}
+.implbar div b{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.rpsmini{flex:0 0 auto;display:grid;grid-template-columns:44px repeat(4,1fr);gap:3px}
+.rpsmini span{display:flex;align-items:center;justify-content:center;border-radius:7px;padding:4px 2px;
+font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;background:#0a1220;border:1px solid #1a2942;color:#93a6bf;white-space:nowrap}
+.rpsmini .rh{font-family:Archivo,sans-serif;font-size:8.5px;font-weight:900;letter-spacing:1.4px;color:#7d90ab;background:none;border:0}
+.rpsmini .rt{font-family:Archivo,sans-serif;font-size:10px;font-weight:900;letter-spacing:.6px}
+.rpsmini .hot{background:#3a1c08;border-color:#7a3a16;color:#ffb27a}
+.rpsmini .lean{background:#26180a;border-color:#5c3d16;color:#ffcf9e}
+.rpsmini .wall{background:#0d1c2e;border-color:#23486e;color:#7fb3e8}
+.stackfoot{flex:0 0 auto;border-top:1px solid #22334f;padding-top:5px;margin-top:2px;
+display:flex;justify-content:space-between;gap:6px;font-size:9px;font-weight:900;letter-spacing:1px;color:#7d90ab;white-space:nowrap;overflow:hidden}
+.stackfoot b{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;letter-spacing:0}
+.cardactions{flex:0 0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:7px}
+.flowbtn{min-height:46px;border-radius:13px;border:1px solid #2f5da8;background:#0c1830;color:#9cc4ff;
+font-size:12px;font-weight:900;letter-spacing:1.2px}
+.flowbtn:active{background:#10203c}
+#page-game,#page-xgame{gap:5px}
+#page-game .gtotal .l,#page-xgame .gtotal .l{white-space:nowrap}
+#page-game .gverdict,#page-xgame .gverdict{font-size:21px;line-height:1.08}
+#page-game .srow,#page-xgame .srow{padding:6px 10px}
+#page-game .slider,#page-xgame .slider{margin:5px 2px 1px}
+#page-game .elsechip,#page-xgame .elsechip{font-size:10.5px;padding:5px 8px;line-height:1.25}
+#page-game .stacktile,#page-xgame .stacktile{padding:8px 10px}
+#page-game .ing .nm,#page-xgame .ing .nm{font-size:11.5px}
+#page-game .ing .nm small,#page-xgame .ing .nm small{font-size:8.5px}
+#page-game .ing .pj,#page-xgame .ing .pj{font-size:15px}
+#page-game .mchip,#page-xgame .mchip{font-size:9px;padding:4px 6px}
+#page-game .tierbadge,#page-xgame .tierbadge{font-size:9.5px;padding:4px 7px}
 @media(max-height:740px){
  .verdictline{font-size:18px}.gverdict{font-size:20px}.gtotal .n{font-size:28px}
  .saltile .n{font-size:20px}.bigbtn{min-height:42px}.page{gap:6px}
@@ -245,15 +290,19 @@ font-size:11px;font-weight:900;letter-spacing:1px;color:#93a6bf}
  <div class="ph"><div class="logo">UPSIDE <b>7.0</b> <span>/ SLATE</span></div>
   <span class="pill"><i></i>WED BAKE · SAT GATES</span></div>
  <h1 class="verdictline">Ward's slate. <span class="acc">51.5 · 46.5</span></h1>
- <div class="sub">8 games · 6 OUT Sat · leaks stale Nov 22</div>
+ <div class="sub">8 game cards · tap a game · 6 OUT Sat · leaks stale Nov 22</div>
  <div class="slateswitch" role="tablist" aria-label="Slate"><button class="on" data-mode="sun">SUN · W16 · 8 GAMES</button><button data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
- <div class="timeline">
-  <div class="now"><b>SAT</b><small>✓ GATES</small></div>
-  <div class="next"><b>9:00</b><small>ROLES</small></div>
-  <div><b>10:30</b><small>REFRESH</small></div>
-  <div><b>11:00</b><small>INACT.</small></div>
-  <div><b>12:00</b><small>LOCK</small></div>
+ <div class="timeline" id="sunTimeline">
+  <div class="now" data-pass="sat"><b>SAT</b><small>✓ GATES</small></div>
+  <div class="next" data-pass="roles"><b>9:00</b><small>ROLES</small></div>
+  <div data-pass="refresh"><b>10:30</b><small>REFRESH</small></div>
+  <div data-pass="inactives"><b>11:00</b><small>INACT.</small></div>
+  <div data-pass="lock"><b>12:00</b><small>LOCK</small></div>
  </div>
+ <button class="autostrip" id="autoStrip" aria-live="polite">
+  <span class="at">AUTO SUNDAY · ARMED<small>Pulls the latest published bake at each pass</small></span>
+  <span class="cd">—<small>NEXT PASS</small></span>
+ </button>
  <div class="tiers" id="tiers"></div>
  <div class="pinned">
   <button class="pin" id="pinCore"><span class="pl">CORE 5 · 89.34 PROJ → BUILD</span>
@@ -444,7 +493,7 @@ var WX={"TB@ATL":["RETRACTABLE"],"CLE@BAL":["49\u00b0 \u00b7 6 mph"],"LAC@MIA":[
 var MOVE={"TEN@LV":"LV 27.0","SF@KC":"SF 24.8","CAR@PIT":"CAR 22.8","ARI@NO":"NO 25.3","TB@ATL":"TB 22.8","LAC@MIA":"LAC 23.0","CLE@BAL":"BAL 21.8","NE@NYJ":"NYJ 21.0"};
 var TC={"TB":"#ff3355","ATL":"#ff7a59","CLE":"#fb6a2a","BAL":"#9a7bff","LAC":"#ffc72c","MIA":"#1fc8c0","ARI":"#ff5a6e","NO":"#d3bc8d","NE":"#6d8dff","NYJ":"#3ecf7a","CAR":"#2ea3e0","PIT":"#ffb612","TEN":"#7ec8e3","LV":"#c0c6ce","SF":"#ff8a3d","KC":"#ffd23d"};
 var GFLAGS={"TEN@LV":[["red","TATE OUT"],["green","BOWERS CLEARED"]],"SF@KC":[["red","DEEBO + EVANS OUT"],["green","SF FUNNELS CMC / KITTLE"]],"CAR@PIT":[["green","HUBBARD + YOUNG Q-FREE"]],"ARI@NO":[["red","SHOUGH OUT"],["amber","SLOVIS Q \u00b7 WON'T START"]],"TB@ATL":[["red","BIJAN / LONDON / BUCKY OUT"],["green","TUCKER TB LEAD"],["green","PITTS CLEARED"]],"LAC@MIA":[["amber","MIA QB ROLE CHECK SUN"]],"CLE@BAL":[["red","LAMAR IR"]],"NE@NYJ":[["red","MAYE OUT"],["amber","STEVENSON NEW Q \u00b7 UNDISCOUNTED"]]};
-var PTAG={"Brock Bowers":["green","CLEARED SAT"],"Rhamondre Stevenson":["amber","Q \u00b7 UNDISCOUNTED"],"Kyle Pitts Sr.":["green","CLEARED SAT"],"Drake London":["red","OUT"],"Sean Tucker":["green","TB LEAD \u00b7 BUCKY OUT"],"George Kittle":["green","FUNNEL \u00b7 DEEBO/EVANS OUT"],"Charlie Kolar":["green","BEST SUB-$5K VALUE \u00b7 PROVEN"],"Calvin Ridley":["amber","EMERGING \u00b7 SNAP-CONFIRMED"]};
+var PTAG={"Brock Bowers":["green","CLEARED SAT"],"Rhamondre Stevenson":["amber","Q \u00b7 UNDISCOUNTED"],"Kyle Pitts Sr.":["green","CLEARED SAT"],"Drake London":["red","OUT"],"Sean Tucker":["green","TB LEAD"],"George Kittle":["green","FUNNEL"],"Charlie Kolar":["green","BEST VALUE"],"Calvin Ridley":["amber","EMERGING"]};
 var OUT={"Bijan Robinson":1,"Drake London":1,"Mike Evans":1,"Deebo Samuel Sr.":1,"Carnell Tate":1};
 var UNHALVE={};
 function applyGates(list){(list||[]).forEach(function(p){
@@ -525,9 +574,46 @@ function sliderCard(g,def,off){
 }
 function ingHTML(p,team,role){
  if(!p)return"";
+ var rshort={"QB":"QB","TOP CATCHER":"CATCHER","BRING-BACK":"BACK"}[role]||p.Position;
  return '<div class="ing"><div class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+
-  esc(p.Player)+tagFor(p)+"<small>"+role+" · "+p.Position+" · "+money(p.Salary)+" · "+
+  esc(p.Player)+tagFor(p)+"<small>"+rshort+" · "+money(p.Salary)+" · "+
   p.value.toFixed(2)+'/1k</small></div><div class="pj">'+p.ProjPoints.toFixed(2)+"<small>PROJ</small></div></div>";
+}
+/* ===== Full game cards: all 8 Sunday games, 6.0-style RPS-admin depth ===== */
+var CARDORDER=["TEN@LV","SF@KC","CAR@PIT","ARI@NO","TB@ATL","LAC@MIA","CLE@BAL","NE@NYJ"];
+var GELSE={
+"TEN@LV":"DST: none — 51.5 dome vetoes both defenses. Mendoza 16.67 is the other QB door if you flip the stack.",
+"SF@KC":"Kelce 12.75 vs SF TE leak +5.4 (stale) is KC's cleanest bring-back after Walker. Allen 7.71 is SF's only other catcher in the bake.",
+"CAR@PIT":"Panthers DST 8.00 vs PIT implied 19.8. Coker 9.32 is the second CAR catcher if McMillan prices you out.",
+"ARI@NO":"Saints DST 8.98 in the dome. McBride 12.49 is the ARI bring-back; Wallace/Virgil both 11.4+ if you need the cheap side.",
+"TB@ATL":"Otton 8.90 runs into ATL's TE wall −8.0 (stale) — Hurst/Egbuka are the TB catchers. Bucs DST 8.23 vs gutted ATL.",
+"LAC@MIA":"Chargers DST 8.82 vs MIA implied 18.5 slate-low. Hampton 11.47 if you want LAC without Herbert.",
+"CLE@BAL":"Ravens DST 9.21 in the 40.5 floor. Henry 10.59 / Hill 10.68 split caps both BAL backs.",
+"NE@NYJ":"Jets DST 9.45 slate-top vs DeVito. Wilson 12.09 vs NE WR leak +16.2 (stale) is the one NYJ door."};
+var FLOWNODE={"TEN@LV":0,"SF@KC":2,"CAR@PIT":2,"ARI@NO":2,"TB@ATL":3,"LAC@MIA":3,"CLE@BAL":4,"NE@NYJ":4};
+function implied(g){
+ var parts=(MOVE[g.game]||"").split(" "),hi=parts[0],hv=parseFloat(parts[1]);
+ var teams=g.game.split("@"),out={};
+ out[hi]=hv;out[teams[0]===hi?teams[1]:teams[0]]=+(g.total-hv).toFixed(1);
+ return out;
+}
+function rpsMini(g){
+ var teams=g.game.split("@"),pos=["QB","RB","WR","TE"];
+ var html='<div class="rpsmini" aria-label="RPS leak deltas by position, stale Nov 22">'+
+  '<span class="rh">RPS Δ</span>'+pos.map(function(p){return '<span class="rh">'+p+"</span>"}).join("");
+ teams.forEach(function(off){
+  var def=teams[0]===off?teams[1]:teams[0];
+  html+='<span class="rt" style="color:'+TC[off]+'">'+off+"</span>"+pos.map(function(p){
+   var d=g.leaks_against[def][p].delta;
+   var cls=d>=4?"hot":d>=2?"lean":d<=-4?"wall":"";
+   return '<span class="'+cls+'" title="'+off+" "+p+" vs "+def+" Δ "+sgn(d)+'">'+sgn(d)+"</span>"}).join("");
+ });
+ return html+"</div>";
+}
+function stackFoot(pieces,label){
+ var proj=pieces.reduce(function(a,p){return a+p.ProjPoints},0);
+ var sal=pieces.reduce(function(a,p){return a+p.Salary},0);
+ return '<div class="stackfoot"><span>'+label+'</span><span><b>'+proj.toFixed(2)+"</b> · "+fmt$(sal)+"</span></div>";
 }
 function openGame(key){
  curGameKey=key;
@@ -536,36 +622,54 @@ function openGame(key){
  var side=clean(g.sides[stack]),qb=side.filter(function(p){return p.Position==="QB"})[0];
  var catchers=side.filter(function(p){return p.Position==="WR"||p.Position==="TE"});
  var opt=side.filter(function(p){return p!==qb&&p!==catchers[0]})[0];
+ var stackPieces=[qb,catchers[0],opt].filter(Boolean);
  var bring=clean(g.sides[opp]).filter(function(p){return p.Position!=="QB"}).slice(0,2);
  var gates=(GFLAGS[key]||[]).map(function(f){
   return '<span class="mchip '+f[0]+'">'+f[1]+"</span>"}).join("");
  var dsts=DATA.dst.filter(function(d){return teams.indexOf(d.Team)>=0});
  var dstTxt=dsts.length?dsts.map(function(d){return d.Player+" "+d.ProjPoints.toFixed(2)}).join(" · "):"none top-10";
+ var imp=implied(g),idx=CARDORDER.indexOf(key);
+ var prev=CARDORDER[(idx+CARDORDER.length-1)%CARDORDER.length];
+ var next=CARDORDER[(idx+1)%CARDORDER.length];
  document.getElementById("gamewrap").innerHTML=
-  '<div class="ghead2"><button class="back" id="gvBack">← SLATE</button>'+
+  '<div class="ghead2"><div class="cardnav"><button class="back" id="gvBack">← SLATE</button>'+
+   '<button class="arrowbtn" id="gvPrev" aria-label="Previous game card '+prev+'">‹</button>'+
    '<span class="gmu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
    '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+   '<button class="arrowbtn" id="gvNext" aria-label="Next game card '+next+'">›</button></div>'+
    '<span class="gtotal"><span class="n">'+g.total.toFixed(1).replace(/\.0$/,"")+
-   '</span><span class="l">WED · '+esc(moveTxt(key))+" · "+esc(WX[key][0])+"</span></span></div>"+
-  '<div class="chiprow"><span class="tierbadge '+m.tier+'">'+m.tl+"</span>"+gates+"</div>"+
+   '</span><span class="l">WED TOTAL · '+(idx+1)+'/8</span></span></div>'+
+  '<div class="implbar" aria-label="Implied points '+teams[0]+" "+imp[teams[0]]+", "+teams[1]+" "+imp[teams[1]]+'">'+
+   teams.map(function(t){return '<div style="flex:'+imp[t]+';background:'+TC[t]+'">'+t+" IMPLIED <b>"+
+    imp[t].toFixed(1)+"</b></div>"}).join("")+"</div>"+
+  '<div class="chiprow"><span class="tierbadge '+m.tier+'">'+m.tl+"</span>"+
+   '<span class="mchip wx">WX · '+esc(WX[key][0])+"</span>"+gates+"</div>"+
   '<h2 class="gverdict">'+esc(m.v[0])+'<span style="color:'+TC[stack]+'">'+esc(m.v[1])+"</span></h2>"+
   '<div class="lab"><b>Who + why</b> · soft spots · leaks stale Nov 22</div>'+
   '<div class="sliders">'+sliderCard(g,teams[1],teams[0])+sliderCard(g,teams[0],teams[1])+"</div>"+
+  rpsMini(g)+
   '<div class="stackgrid">'+
    '<div class="stacktile"><div class="sl" style="color:'+TC[stack]+'">MAIN STACK · '+stack+"</div>"+
-    ingHTML(qb,stack,"QB")+ingHTML(catchers[0],stack,"TOP CATCHER")+ingHTML(opt,stack,"OPTION")+"</div>"+
+    ingHTML(qb,stack,"QB")+ingHTML(catchers[0],stack,"TOP CATCHER")+ingHTML(opt,stack,"OPTION")+
+    stackFoot(stackPieces,"STACK 3")+"</div>"+
    '<div class="stacktile bring"><div class="sl">BRING-BACK · '+opp+"</div>"+
     bring.map(function(p,i){return ingHTML(p,opp,i?"OPTION":"BRING-BACK")}).join("")+
-    '<div class="ing"><div class="nm">DST veto<small>No DST vs your stack · '+esc(dstTxt)+
-    '</small></div><div class="pj">—<small>VETO</small></div></div></div></div>'+
+    '<div class="ing"><div class="nm">DST veto<small>No DST vs your stack</small></div><div class="pj">—<small>VETO</small></div></div>'+
+    stackFoot(bring,"BACK 2")+"</div></div>"+
   '<div class="else">'+
    '<div class="elsechip green"><b>CHEAP</b> · '+esc(m.cheap)+"</div>"+
-   '<div class="elsechip amber">'+esc(m.trap)+"</div></div>"+
-  '<button class="bigbtn" id="gvBuild">OPEN '+key+" IN BUILD →</button>"+
-  '<div class="note">Wed bake · Sat gates · Sun 11 inactives · ingredients only</div>';
+   '<div class="elsechip amber">'+esc(m.trap)+"</div>"+
+   '<div class="elsechip"><b>ANYTHING ELSE</b> · '+esc(GELSE[key]||"")+"</div></div>"+
+  '<div class="cardactions"><button class="flowbtn" id="gvFlow">OPEN IN FLOW ▸</button>'+
+   '<button class="bigbtn" id="gvBuild">OPEN '+key+" IN BUILD →</button></div>"+
+  '<div class="note" id="cardStamp">'+esc(window.AUTOSTAMP||"As of Sat gates · Wed bake · leaks stale Nov 22 · Sun passes refresh")+"</div>";
  showPage("game");
  document.getElementById("gvBack").onclick=function(){showPage("slate")};
+ document.getElementById("gvPrev").onclick=function(){openGame(prev)};
+ document.getElementById("gvNext").onclick=function(){openGame(next)};
  document.getElementById("gvBuild").onclick=function(){openBuildForGame(key)};
+ document.getElementById("gvFlow").onclick=function(){
+  openBuildForGame(key);openSheet(FLOWNODE[key]==null?0:FLOWNODE[key])};
 }
 openGame("TEN@LV");showPage("slate");
 var BNODES=[{"t":"MAIN STACK \u00b7 WARD CORE","sub":"Complete Ward \u00b7 WR spot","opts":[{"id":"opt-ridley","label":"Ridley","name":"Calvin Ridley","color":"#7ec8e3","sal":3600,"proj":11.11,"spots":1,"show":"11.11","meta":"WR \u00b7 TEN \u00b7 $3,600 \u00b7 3.09/1k \u00b7 EMERGING, snap-confirmed \u00b7 Ward stack \u00b7 +$3,600 \u00b7 1 spot"},{"id":"opt-ayomanor","label":"Ayomanor","name":"Elic Ayomanor","color":"#7ec8e3","sal":5100,"proj":12.2,"spots":1,"show":"12.20","meta":"WR \u00b7 TEN \u00b7 $5,100 \u00b7 top TEN catcher in bake \u00b7 Tate OUT \u00b7 +$5,100 \u00b7 1 spot"},{"id":"opt-restrepo","label":"Restrepo","name":"Xavier Restrepo","color":"#7ec8e3","sal":4100,"proj":10.48,"spots":1,"show":"10.48","meta":"WR \u00b7 TEN \u00b7 $4,100 \u00b7 2.56/1k \u00b7 Ward stack, cheaper \u00b7 +$4,100 \u00b7 1 spot"}],"note":"Tate OUT Saturday \u2014 Ayomanor/Ridley/Restrepo absorb the TEN WR tree."},{"t":"BRING-BACK \u00b7 LV","sub":"Other side of TEN@LV 51.5","opts":[{"id":"opt-tucker","label":"Tucker","name":"Tre Tucker","color":"#c0c6ce","sal":4500,"proj":11.66,"spots":1,"show":"11.66","meta":"WR \u00b7 LV \u00b7 $4,500 \u00b7 2.59/1k \u00b7 LV implied 27.0 high \u00b7 +$4,500 \u00b7 1 spot"},{"id":"opt-bowers","label":"Bowers","name":"Brock Bowers \u2014 cleared","color":"#c0c6ce","sal":6800,"proj":11.68,"spots":1,"show":"11.68","meta":"TE \u00b7 LV \u00b7 $6,800 \u00b7 11.68 \u00b7 cleared Saturday, full-go \u00b7 +$6,800 \u00b7 1 spot"},{"id":"opt-mayer","label":"Mayer","name":"Michael Mayer","color":"#c0c6ce","sal":2800,"proj":6.77,"spots":1,"show":"6.77","meta":"TE \u00b7 LV \u00b7 $2,800 \u00b7 cheap LV TE door \u00b7 +$2,800 \u00b7 1 spot"}]},{"t":"MINI-STACK / ANCHOR","sub":"Second game anchor \u00b7 WR or TE","opts":[{"id":"opt-mcmillan","label":"McMillan","name":"Tetairoa McMillan","color":"#2ea3e0","sal":7400,"proj":14.67,"spots":1,"show":"14.67","meta":"WR \u00b7 CAR \u00b7 $7,400 \u00b7 Hubbard game anchor \u00b7 eats the remainder \u00b7 +$7,400 \u00b7 1 spot"},{"id":"opt-kittle","label":"Kittle","name":"George Kittle","color":"#ff8a3d","sal":6300,"proj":12.88,"spots":1,"show":"12.88","meta":"TE \u00b7 SF \u00b7 $6,300 \u00b7 CMC game anchor \u00b7 +$6,300 \u00b7 1 spot"},{"id":"opt-mcbride","label":"McBride","name":"Trey McBride","color":"#ff5a6e","sal":6500,"proj":12.49,"spots":1,"show":"12.49","meta":"TE \u00b7 ARI \u00b7 $6,500 \u00b7 Olave game bring-back \u00b7 +$6,500 \u00b7 1 spot"}],"note":"Anchors blow the $3,275 avg \u2014 pricing one means cheap ceiling + cheap DST around it."},{"t":"CHEAP CEILING \u00b7 PROVEN","sub":"Best sub-$5K value first","opts":[{"id":"opt-kolar","label":"Kolar","name":"Charlie Kolar","color":"#ffc72c","sal":2800,"proj":9.2,"spots":1,"show":"9.20","meta":"TE \u00b7 LAC \u00b7 $2,800 \u00b7 3.29/1k best sub-$5K value \u00b7 PROVEN role \u00b7 +$2,800 \u00b7 1 spot"},{"id":"opt-hurst","label":"Hurst","name":"Ted Hurst III","color":"#ff3355","sal":4400,"proj":11.91,"spots":1,"show":"11.91","meta":"WR \u00b7 TB \u00b7 $4,400 \u00b7 2.71/1k \u00b7 Bucky out, TB funnel \u00b7 +$4,400 \u00b7 1 spot"},{"id":"opt-tremble","label":"Tremble","name":"Tommy Tremble","color":"#2ea3e0","sal":4400,"proj":11.46,"spots":1,"show":"11.46","meta":"TE \u00b7 CAR \u00b7 $4,400 \u00b7 2.60/1k \u00b7 Hubbard game \u00b7 +$4,400 \u00b7 1 spot"},{"id":"opt-virgil","label":"Virgil","name":"Reggie Virgil","color":"#ff5a6e","sal":4300,"proj":11.39,"spots":1,"show":"11.39","meta":"WR \u00b7 ARI \u00b7 $4,300 \u00b7 2.65/1k \u00b7 Olave game bring-back \u00b7 +$4,300 \u00b7 1 spot"}]},{"t":"DST + VETO GATE","sub":"Defense last \u00b7 veto check before lock","opts":[{"id":"opt-jets","label":"Jets DST","name":"Jets DST","color":"#3ecf7a","sal":2600,"proj":9.45,"spots":1,"show":"9.45","meta":"NYJ vs NE \u00b7 $2,600 \u00b7 slate-top DST \u00b7 Maye out \u00b7 +$2,600 \u00b7 1 spot"},{"id":"opt-ravens","label":"Ravens DST","name":"Ravens DST","color":"#9a7bff","sal":2900,"proj":9.21,"spots":1,"show":"9.21","meta":"BAL vs CLE \u00b7 $2,900 \u00b7 40.5 floor game \u00b7 +$2,900 \u00b7 1 spot"},{"id":"opt-chargers","label":"Chargers DST","name":"Chargers DST","color":"#ffc72c","sal":3000,"proj":8.82,"spots":1,"show":"8.82","meta":"LAC vs MIA \u00b7 $3,000 \u00b7 MIA implied 18.5 low \u00b7 +$3,000 \u00b7 1 spot"},{"id":"opt-saints","label":"Saints DST","name":"Saints DST","color":"#d3bc8d","sal":3200,"proj":8.98,"spots":1,"show":"8.98","meta":"NO vs ARI \u00b7 $3,200 \u00b7 dome \u00b7 +$3,200 \u00b7 1 spot"}],"veto":["OUT SAT \u00b7 Bijan / London / Bucky / Evans / Deebo / Tate","CLEARED SAT \u00b7 Bowers / Pitts","VETO \u00b7 Lamar IR \u00b7 Maye OUT \u00b7 Shough OUT","GATE \u00b7 Stevenson Q undiscounted","VETO \u00b7 Slovis Q won't start \u2014 Beck is ARI QB","No DST against Ward \u2014 LV DST vetoed"]}];
@@ -1122,6 +1226,18 @@ function openPool(){
  Array.prototype.forEach.call(document.querySelectorAll("[data-ban]"),function(b){b.onclick=function(){
   var n=b.dataset.ban;if(labBans[n])delete labBans[n];else{labBans[n]=1;delete labLocks[n]}labChipSync();openPool()}});
 }
+function levRows(){
+ var all=labPlayers(),topQB={};
+ all.forEach(function(p){if(p.pos==="QB"&&(!topQB[p.team]||p.proj>topQB[p.team].proj))topQB[p.team]=p});
+ var ps=all.filter(function(p){return !labBans[p.name]&&p.proj>=11&&
+  (p.pos!=="QB"||topQB[p.team]===p)});
+ var byPos={};
+ ps.forEach(function(p){(byPos[p.pos]=byPos[p.pos]||[]).push(p)});
+ Object.keys(byPos).forEach(function(pos){
+  byPos[pos].sort(function(a,b){return b.proj-a.proj})
+   .forEach(function(p,i){p.own=Math.max(1.5,estOwn(p,i));p.lev=p.proj/p.own})});
+ return ps.sort(function(a,b){return b.lev-a.lev});
+}
 function openLev(){
  var rows=levRows().slice(0,9);
  var body='<div class="elsechip amber"><b>OWNERSHIP ESTIMATED</b> · rank + value model, no real ownership source — do not read as real.</div>'+
@@ -1197,5 +1313,72 @@ buildMath();xBuildMath();
  document.getElementById("labStackTop").innerHTML=top.proj.toFixed(1)+"<small> "+top.team+"</small>";
  document.getElementById("labPoolN").innerHTML=labPlayers().length+"<small> players</small>";
  labChipSync()})();
+</script>
+<script>
+/* ===== Auto Sunday updates =====
+   Passes Sun Dec 27, 2026 CT (CST = UTC-6): 9:00 roles, 10:30 refresh,
+   11:00 inactives, 12:00 lock. At each pass the page pulls the latest
+   published bake (GitHub Pages push / republish). If you have priced
+   pieces or saved builds, it never reloads under you — it flags DUE
+   and waits for your tap. */
+var PASSES=[
+ {id:"roles",label:"9:00 ROLES",t:Date.UTC(2026,11,27,15,0)},
+ {id:"refresh",label:"10:30 REFRESH",t:Date.UTC(2026,11,27,16,30)},
+ {id:"inactives",label:"11:00 INACTIVES",t:Date.UTC(2026,11,27,17,0)},
+ {id:"lock",label:"12:00 LOCK",t:Date.UTC(2026,11,27,18,0)}];
+var autoLoadedAt=Date.now(),autoDue=null;
+function hasWork(){
+ return Object.keys(bSel).length>0||Object.keys(xbSel).length>0||savedBuilds.length>0}
+function cdTxt(ms){
+ if(ms<0)ms=0;var m=Math.floor(ms/60000),h=Math.floor(m/60);
+ if(h>=24)return Math.floor(h/24)+"d "+(h%24)+"h";
+ if(h>0)return h+"h "+String(m%60).padStart(2,"0")+"m";
+ return m+"m "+String(Math.floor(ms%60000/1000)).padStart(2,"0")+"s"}
+function autoTick(){
+ var now=Date.now(),strip=document.getElementById("autoStrip");
+ var done=PASSES.filter(function(p){return now>=p.t});
+ var next=PASSES.filter(function(p){return now<p.t})[0];
+ /* a pass crossed while this page was open (+90s for the push to land) */
+ var crossed=PASSES.filter(function(p){
+  return autoLoadedAt<p.t&&now>=p.t+90000&&p.id!=="lock"})[0];
+ if(crossed&&!autoDue){
+  if(!hasWork()){location.reload();return}
+  autoDue=crossed;
+ }
+ var tl=document.getElementById("sunTimeline");
+ if(tl)Array.prototype.forEach.call(tl.children,function(cell){
+  var id=cell.dataset.pass;cell.className="";
+  if(id==="sat")cell.className=done.length?"done":"now";
+  else if(done.some(function(p){return p.id===id}))cell.className="done";
+  else if(next&&next.id===id)cell.className="next";
+ });
+ var main,sub,cd,cdl;
+ if(autoDue){
+  main="↻ "+autoDue.label+" PASS DUE — TAP TO PULL UPDATE";
+  sub="Your priced pieces / saved builds are untouched until you tap";
+  cd="TAP";cdl="TO REFRESH";
+ }else if(!next){
+  main="LOCKED · 12:00 CT";sub="Final bake — no more Sunday passes";cd="12:00";cdl="LOCKED";
+ }else if(done.length){
+  main="AUTO SUNDAY · ✓ "+done[done.length-1].label+" PASS";
+  sub="Next "+next.label+" CT pulls the latest published bake";
+  cd=cdTxt(next.t-now);cdl="TO "+next.label;
+ }else{
+  main="AUTO SUNDAY · ARMED";
+  sub="Pulls the latest published bake at each pass";
+  cd=cdTxt(next.t-now);cdl="TO "+next.label;
+ }
+ if(strip){
+  strip.className="autostrip"+(autoDue?" due":"");
+  strip.innerHTML='<span class="at">'+main+"<small>"+sub+'</small></span>'+
+   '<span class="cd">'+cd+"<small>"+cdl+"</small></span>";
+ }
+ window.AUTOSTAMP=!next?"As of final bake · locked 12:00 CT":
+  "As of Sat gates · Wed bake · next auto Sun "+next.label+" CT";
+ var stamp=document.getElementById("cardStamp");
+ if(stamp)stamp.textContent=window.AUTOSTAMP;
+}
+document.getElementById("autoStrip").onclick=function(){location.reload()};
+autoTick();setInterval(autoTick,20000);
 </script>
 </body></html>
