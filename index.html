@@ -428,6 +428,92 @@ nav button{min-height:52px;font-size:10px}
  .tiers{gap:2px}
  .tierhead{font-size:9px;padding:0 2px;line-height:1.25}
 }
+/* ===== Game-card stack tiles: never squish below content =====
+   Root cause of the overlap: .stackgrid/.ing could flex-shrink to
+   min-height:0, so at short iframe heights (host chrome eats the
+   viewport) rows collapsed under their own text. Tiles now hold a
+   real minimum height, rows hold theirs, names/tags wrap instead
+   of colliding, and the rest of the card compresses to pay for it. */
+#page-game,#page-xgame{gap:4px}
+#page-game .stackgrid,#page-xgame .stackgrid{flex:1 1 auto;min-height:158px}
+#page-game .stacktile,#page-xgame .stacktile{padding:8px 9px;gap:2px}
+#page-game .stacktile .sl,#page-xgame .stacktile .sl{
+ line-height:1.25;letter-spacing:1.4px;margin-bottom:2px}
+#page-game .ing,#page-xgame .ing{
+ flex:1 0 auto;min-height:37px;padding:4px 0;gap:7px}
+#page-game .ing .nm,#page-xgame .ing .nm{
+ font-size:11.5px;line-height:1.18;white-space:normal;
+ overflow:visible;overflow-wrap:break-word}
+#page-game .ing .nm small,#page-xgame .ing .nm small{
+ font-size:8.5px;line-height:1.2;margin-top:2px;
+ white-space:normal;overflow:visible;text-overflow:clip}
+#page-game .ing .pj,#page-xgame .ing .pj{font-size:16px;flex:0 0 auto}
+#page-game .gtag,#page-xgame .gtag{white-space:normal;line-height:1.3}
+#page-game .stackfoot,#page-xgame .stackfoot{
+ padding-top:4px;margin-top:1px;line-height:1.25}
+/* pay for the tile height by tightening the rest of the card */
+#page-game .implbar,#page-xgame .implbar{height:22px}
+#page-game .gverdict,#page-xgame .gverdict{font-size:20px;line-height:1.08}
+#page-game .srow,#page-xgame .srow{padding:5px 9px}
+#page-game .slider,#page-xgame .slider{margin:4px 2px 1px}
+#page-game .rpsmini span,#page-xgame .rpsmini span{padding:3px 2px;line-height:1.2}
+#page-game .else,#page-xgame .else{gap:4px}
+#page-game .elsechip,#page-xgame .elsechip{font-size:10px;padding:5px 8px;line-height:1.22}
+#page-game .flowbtn,#page-game .bigbtn,#page-xgame .bigbtn{min-height:48px}
+/* short viewports (360x740, in-app webview): compress chrome, keep tiles whole */
+@media(max-height:760px){
+ #page-game,#page-xgame{gap:3px;padding:5px 9px}
+ #page-game .arrowbtn,#page-xgame .arrowbtn{width:38px;height:38px;font-size:18px}
+ #page-game .back,#page-xgame .back{min-height:38px;padding:7px 11px}
+ #page-game .gtotal .n,#page-xgame .gtotal .n{font-size:26px}
+ #page-game .implbar{height:19px}
+ #page-game .mchip,#page-xgame .mchip,
+ #page-game .tierbadge,#page-xgame .tierbadge{font-size:8px;padding:2px 5px;line-height:1.2}
+ #page-game .gverdict,#page-xgame .gverdict{font-size:17px;line-height:1.06}
+ #page-game .lab,#page-xgame .lab{font-size:8px;line-height:1.2}
+ #page-game .srow,#page-xgame .srow{padding:3px 8px;gap:8px}
+ #page-game .srow .pos,#page-xgame .srow .pos{font-size:14px}
+ #page-game .srow .tag,#page-xgame .srow .tag{font-size:7px;padding:1px 4px;margin-top:3px}
+ #page-game .sline,#page-xgame .sline{font-size:10px;line-height:1.15}
+ #page-game .sline .big,#page-xgame .sline .big{font-size:13px}
+ #page-game .slider,#page-xgame .slider{height:3px;margin:2px 2px 0}
+ #page-game .rpsmini{gap:2px}
+ #page-game .rpsmini span{padding:1.5px 2px;font-size:10.5px;line-height:1.15}
+ #page-game .stackgrid,#page-xgame .stackgrid{min-height:160px}
+ #page-game .ing,#page-xgame .ing{min-height:32px;padding:2px 0}
+ #page-game .ing .nm,#page-xgame .ing .nm{font-size:10.5px;line-height:1.14}
+ #page-game .ing .nm small,#page-xgame .ing .nm small{font-size:8px;line-height:1.15}
+ #page-game .ing .pj,#page-xgame .ing .pj{font-size:14.5px}
+ #page-game .gtag,#page-xgame .gtag{font-size:7.5px;padding:1px 4px}
+ #page-game .else,#page-xgame .else{gap:3px}
+ #page-game .elsechip,#page-xgame .elsechip{font-size:9px;padding:3px 7px;line-height:1.18}
+ #page-game .flowbtn,#page-game .bigbtn,#page-xgame .bigbtn{min-height:44px}
+ #page-game .flowbtn,#page-game .bigbtn{font-size:11px;letter-spacing:.8px;white-space:nowrap}
+ #page-game .note,#page-xgame .note{font-size:8.5px;line-height:1.2}
+}
+/* in-app webview heights (~700px with host chrome): one more notch */
+@media(max-height:715px){
+ #page-game,#page-xgame{gap:2px;padding:4px 8px}
+ #page-game .arrowbtn,#page-xgame .arrowbtn{width:36px;height:36px}
+ #page-game .back,#page-xgame .back{min-height:36px;padding:6px 10px}
+ #page-game .gtotal .n,#page-xgame .gtotal .n{font-size:24px}
+ #page-game .implbar{height:18px}
+ #page-game .mchip,#page-xgame .mchip,
+ #page-game .tierbadge,#page-xgame .tierbadge{font-size:7.5px;padding:2px 4px}
+ #page-game .gverdict,#page-xgame .gverdict{font-size:16px}
+ #page-game .srow,#page-xgame .srow{padding:2px 7px}
+ #page-game .srow .pos,#page-xgame .srow .pos{font-size:13px}
+ #page-game .sline,#page-xgame .sline{font-size:9.5px}
+ #page-game .sline .big,#page-xgame .sline .big{font-size:12.5px}
+ #page-game .rpsmini span{padding:1px 2px;font-size:10px}
+ #page-game .stackgrid,#page-xgame .stackgrid{min-height:152px}
+ #page-game .ing,#page-xgame .ing{min-height:30px}
+ #page-game .ing .nm,#page-xgame .ing .nm{font-size:10px}
+ #page-game .ing .nm small,#page-xgame .ing .nm small{font-size:7.5px}
+ #page-game .ing .pj,#page-xgame .ing .pj{font-size:14px}
+ #page-game .elsechip,#page-xgame .elsechip{font-size:8.5px;padding:3px 6px;line-height:1.15}
+ #page-game .note,#page-xgame .note{font-size:8px}
+}
 </style></head><body>
 <div class="app">
 <div class="pages" id="pages">
@@ -719,7 +805,7 @@ function sliderCard(g,def,off){
 }
 function ingHTML(p,team,role){
  if(!p)return"";
- var rshort={"QB":"QB","TOP CATCHER":"CATCHER","BRING-BACK":"BACK"}[role]||p.Position;
+ var rshort={"QB":"QB","TOP CATCHER":p.Position,"BRING-BACK":"BACK"}[role]||p.Position;
  return '<div class="ing"><div class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+
   esc(p.Player)+tagFor(p)+"<small>"+rshort+" · "+money(p.Salary)+" · "+
   p.value.toFixed(2)+'/1k</small></div><div class="pj">'+p.ProjPoints.toFixed(2)+"<small>PROJ</small></div></div>";
