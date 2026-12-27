@@ -514,6 +514,121 @@ nav button{min-height:52px;font-size:10px}
  #page-game .elsechip,#page-xgame .elsechip{font-size:8.5px;padding:3px 6px;line-height:1.15}
  #page-game .note,#page-xgame .note{font-size:8px}
 }
+/* ===== Real lineup builder (Build pages) ===== */
+.app{max-width:min(860px,100vw)}
+#page-build,#page-xbuild{gap:6px}
+#page-build .saltiles,#page-xbuild .saltiles{grid-template-columns:repeat(4,1fr);gap:6px}
+#page-build .saltile,#page-xbuild .saltile{padding:7px 8px}
+#page-build .saltile .n,#page-xbuild .saltile .n{font-size:clamp(14.5px,4.3vw,20px)}
+#page-build .saltile .l,#page-xbuild .saltile .l{font-size:8px;letter-spacing:1px}
+.saltile .n.good{color:#3ecf7a}
+.statusrow{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.bstatus{flex:1 1 auto;min-width:0;min-height:44px;display:flex;align-items:center;padding:6px 11px;
+ border-radius:11px;border:1px solid #22334f;background:#0a1220;font-size:11px;font-weight:900;
+ letter-spacing:.5px;color:#a9bcd4;line-height:1.3}
+.bstatus.ok{border-color:#1e4d36;background:#0d2018;color:#a9e8c6}
+.bstatus.over{border-color:#ff5a6e;background:#260f16;color:#ffd3db}
+.corebtn{flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:11px;border:1px solid #7a3a16;
+ background:#26180a;color:#ffcf9e;font-size:10.5px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.corebtn.arm{border-color:#ff5a6e;background:#260f16;color:#ffd3db}
+.slots{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px}
+.slotrow{flex:1 1 0;min-height:44px;display:flex;align-items:stretch;gap:5px}
+.slotmain{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:46px 1fr auto;align-items:center;
+ gap:7px;text-align:left;background:#0a1220;border:1px solid #1e2f4c;border-radius:12px;padding:4px 9px}
+.slotrow.filled .slotmain{border-color:#2f5da8;background:#0c1830}
+.slotrow.empty .slotmain{border-style:dashed;border-color:#2a4066}
+.slotmain:active{border-color:#5b9bff;background:#10203c}
+.slotpos{font-size:12px;font-weight:900;letter-spacing:1.2px;color:#5b9bff;text-align:center;
+ border:1px solid #22334f;border-radius:8px;padding:7px 0;background:#0d1a2e}
+.slotrow.empty .slotpos{color:#7d90ab}
+.slotnm{min-width:0;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slotnm small{display:block;color:#7d90ab;font-size:10px;font-weight:700;margin-top:2px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slotrow.empty .slotnm{color:#9cc4ff;letter-spacing:.6px}
+.slotnm .gtag{font-size:7px;padding:1px 4px;letter-spacing:.3px;margin-left:4px}
+.slotnum{text-align:right;white-space:nowrap}
+.slotnum .sal{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700}
+.slotnum .pj{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:#93a6bf;margin-top:2px}
+.slotx{flex:0 0 44px;min-height:44px;border-radius:12px;border:1px solid #22334f;background:#0a1220;
+ color:#ff8fa3;font-size:16px;font-weight:900}
+.slotrow.empty .slotx{color:#5b9bff;font-size:20px}
+.slotx:active{background:#1a2f52}
+#page-build .buildactions,#page-xbuild .buildactions{grid-template-columns:repeat(4,1fr)}
+#page-build .buildactions button,#page-xbuild .buildactions button{font-size:10px;letter-spacing:.8px;padding:0 2px}
+.buildactions button.arm{border-color:#ff5a6e;background:#260f16;color:#ffd3db}
+/* pool picker sheet: full height, list scrolls inside only */
+.sheet.pool-sheet{height:100%;max-height:100%;border-radius:0;padding-top:14px}
+.sheet.pool-sheet::before{display:none}
+.poolctx{flex:0 0 auto;font-size:11px;font-weight:800;color:#93a6bf;letter-spacing:.3px}
+.poolctx b{color:#fff}.poolctx .over{color:#ff7a6b}
+.poolsearch{flex:0 0 auto;width:100%;min-height:46px;border-radius:12px;border:1px solid #2a4066;
+ background:#0c1626;color:#f4f7fb;font:inherit;font-size:16px;font-weight:700;padding:10px 13px;outline:none}
+.poolsearch:focus{border-color:#5b9bff}
+.poolsearch::placeholder{color:#5f728e}
+.poolpills{flex:0 0 auto;display:flex;gap:5px;flex-wrap:wrap}
+.poolpills button{min-height:44px;padding:9px 13px;border-radius:999px;border:1px solid #22334f;
+ background:#0a1220;color:#93a6bf;font-size:10.5px;font-weight:900;letter-spacing:1px}
+.poolpills button.on{background:#2f5da8;border-color:#2f5da8;color:#fff}
+.poolpills .spacer{flex:1 1 auto}
+.poollist{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ display:flex;flex-direction:column;gap:5px;padding-bottom:4px;overscroll-behavior:contain}
+.poolpick{flex:0 0 auto;width:100%;min-height:58px;display:grid;grid-template-columns:1fr auto 34px;
+ align-items:center;gap:9px;text-align:left;border:1px solid #1f3050;border-radius:13px;
+ padding:7px 11px;background:#0c1626}
+.poolpick:active{border-color:#5b9bff;background:#10203c}
+.poolpick .nm{min-width:0;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poolpick .nm small{display:block;color:#7d90ab;font-size:10px;font-weight:700;margin-top:3px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poolpick .num{text-align:right;white-space:nowrap}
+.poolpick .num .sal{display:block;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700}
+.poolpick .num .pj{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:#93a6bf;margin-top:2px}
+.poolpick .addc{width:32px;height:32px;border-radius:50%;border:1px solid #2f5da8;color:#9cc4ff;
+ display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;justify-self:center}
+.poolpick.current{border-color:#3ecf7a;background:#0d2018;box-shadow:inset 0 0 0 1px #3ecf7a}
+.poolpick.current .addc{border-color:#3ecf7a;color:#a9e8c6;font-size:14px}
+.poolpick.inlineup{opacity:.55}
+.poolpick.out{opacity:.75;border-color:#5c2434}
+.poolpick.out .addc{border-color:#5c2434;color:#ff8fa3}
+.poolpick.armed{border-color:#ff5a6e;background:#260f16;opacity:1}
+.poolpick.armed .addc{border-color:#ff5a6e;color:#ffd3db;font-size:11px}
+.poolpick .inbadge{display:inline-block;font-size:8px;font-weight:900;letter-spacing:.8px;border-radius:5px;
+ padding:2px 5px;margin-left:6px;background:#0d2018;border:1px solid #1e4d36;color:#a9e8c6;vertical-align:2px}
+.poolempty{flex:0 0 auto;padding:18px 12px;text-align:center;color:#93a6bf;font-size:12px;font-weight:800}
+.removebtn{flex:0 0 auto;width:100%;min-height:46px;border-radius:12px;border:1px solid #5c2434;
+ background:#260f16;color:#ffb3c0;font-size:11px;font-weight:900;letter-spacing:1.2px}
+/* toast */
+.toast{position:absolute;left:12px;right:12px;top:60px;z-index:40;display:none;align-items:center;
+ justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;border-radius:14px;
+ background:#10203c;border:1px solid #2f5da8;color:#eaf2ff;font-size:12.5px;font-weight:800;
+ line-height:1.35;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{display:flex}
+.toast.insheet{top:auto;bottom:14px}
+.toast.warn{border-color:#ff5a6e;background:#2a1018}
+.toast .tgo{flex:0 0 auto;color:#9cc4ff;font-size:10.5px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+/* tap-to-add affordances elsewhere */
+.addplus{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;
+ border-radius:50%;border:1px solid #2f5da8;color:#9cc4ff;font-size:15px;font-weight:900;vertical-align:-7px}
+.addplus.in{border-color:#1e4d36;color:#a9e8c6;font-size:12px}
+.ing[data-add]{cursor:pointer}
+.ing[data-add]:active{background:#10203c;border-radius:8px}
+.boardrow{grid-template-columns:22px 1fr auto 50px 30px;gap:6px;cursor:pointer}
+.boardrow:active{border-color:#5b9bff;background:#10203c}
+.boardrow .nm{font-size:12px}
+.poolrow .nm[data-add],.labrow .nm[data-add]{cursor:pointer}
+.savedrow{flex:0 0 auto;min-height:76px;padding-top:9px;padding-bottom:9px}
+.savedrow .nm{white-space:normal;line-height:1.3}
+.savedrow .nm small{white-space:normal;line-height:1.35}
+.savedrow .lb button{min-width:46px;padding:10px 7px}
+@media(max-height:760px){
+ #page-build,#page-xbuild{gap:4px}
+ #page-build .note,#page-xbuild .note{display:none}
+ #page-build .sub,#page-xbuild .sub{display:none}
+ #page-build .saltile,#page-xbuild .saltile{padding:5px 8px}
+ .bstatus{min-height:38px;font-size:10.5px}
+ .corebtn{min-height:38px}
+ .slotnm{font-size:12.5px}
+ #page-build .buildactions button,#page-xbuild .buildactions button{min-height:44px}
+}
 </style></head><body>
 <div class="app">
 <div class="pages" id="pages">
@@ -545,25 +660,24 @@ nav button{min-height:52px;font-size:10px}
  </div>
 </section>
 <section class="page" id="page-game" aria-label="Game command"><div id="gamewrap" style="display:contents"></div></section>
-<section class="page" id="page-build" aria-label="Build command">
+<section class="page" id="page-build" aria-label="Build your lineup">
  <div class="ph"><button class="back" data-nav="slate">← SLATE</button>
-  <span class="pill"><i></i>BUILD · WED BAKE · SAT GATES</span>
-  <button class="back" id="bReset">RESET</button></div>
- <h2 class="verdictline">Core set, <span class="acc">four spots yours.</span></h2>
- <div class="sub">Ward·Pollard·CMC·Hubbard·Olave · WR·WR·TE·DST left · tap a node</div>
+  <span class="pill"><i></i>BUILD · W16 SUN</span>
+  <button class="back" id="bFlow">FLOW ▸</button></div>
+ <h2 class="verdictline">Build your nine. <span class="acc">Your call.</span></h2>
+ <div class="sub">Tap a slot to pick · tap + on any name to add</div>
  <div class="saltiles" aria-live="polite">
-  <div class="saltile"><span class="n" id="bSpent">$36.9k</span><span class="l" id="bSpentL">CORE 5 · 89.34 PROJ</span></div>
-  <div class="saltile left"><span class="n" id="bLeft">$13,100</span><span class="l" id="bLeftL">LEFT · 4 SPOTS</span></div>
-  <div class="saltile"><span class="n" id="bAvg">$3,275</span><span class="l" id="bAvgL">AVG / SPOT</span></div>
+  <div class="saltile"><span class="n" id="bSpent">$0</span><span class="l" id="bSpentL">SPENT</span></div>
+  <div class="saltile left"><span class="n" id="bLeft">$50,000</span><span class="l" id="bLeftL">LEFT</span></div>
+  <div class="saltile"><span class="n" id="bAvg">$5,556</span><span class="l" id="bAvgL">AVG / OPEN</span></div>
+  <div class="saltile"><span class="n" id="bProj">0.00</span><span class="l" id="bProjL">PROJ</span></div>
  </div>
- <div class="capalert" id="bCapAlert" role="alert"></div><div class="priced" id="bPriced">No pieces priced — the $13,100 is all yours to place.</div>
- <div class="buildactions"><button id="bSave">SAVE BUILD</button><button id="bCopy">COPY BUILD</button><button id="bSaved">SAVED · 0</button></div><div class="nodes" id="nodes"></div>
- <div class="chiprow">
-  <span class="mchip">EXPOSURE · NOTHING 100% UNLESS LOCKED</span>
-  <span class="mchip">WR · WR · TE · DST LEFT</span>
-  <span class="mchip green">SAT GATES SET · SUN 11 INACTIVES</span>
- </div>
- <div class="note">Wed bake · Sat gates · leaks stale Nov 22 · ingredients + math only</div>
+ <div class="statusrow"><div class="bstatus" id="bStatus" role="status">0/9 filled — tap QB to start, or load the Core 5.</div>
+  <button class="corebtn" id="bCore">LOAD CORE 5</button></div>
+ <div class="slots" id="bSlots"></div>
+ <div class="buildactions"><button id="bSave">SAVE</button><button id="bCopy">COPY</button><button id="bSaved">SAVED · 0</button><button id="bClear">CLEAR</button></div>
+ <div class="note">Wed bake · Sat gates · OUT = override tap · leaks stale Nov 22</div>
+ <div hidden><div class="capalert" id="bCapAlert"></div><div class="priced" id="bPriced"></div><div class="nodes" id="nodes"></div></div>
 </section>
 <section class="page" id="page-gates" aria-label="Gates">
  <div class="ph"><div class="logo">GATES <span>/ SAT</span></div>
@@ -627,25 +741,24 @@ nav button{min-height:52px;font-size:10px}
  </div>
 </section>
 <section class="page" id="page-xgame" aria-label="Christmas game command"><div id="xgamewrap" style="display:contents"></div></section>
-<section class="page" id="page-xbuild" aria-label="Christmas build command">
+<section class="page" id="page-xbuild" aria-label="Build your Christmas lineup">
  <div class="ph"><button class="back" id="xbBack">← XMAS</button>
-  <span class="pill"><i></i>BUILD · XMAS</span>
-  <button class="back" id="xbReset">RESET</button></div>
- <h2 class="verdictline">Core set, <span class="acc">four spots yours.</span></h2>
- <div class="sub">Love·Golden·Cook·Bryant·Corum · WR·TE·FLEX·DST left · tap a node</div>
+  <span class="pill"><i></i>🎄 BUILD · XMAS FRI</span>
+  <button class="back" id="xbFlow">FLOW ▸</button></div>
+ <h2 class="verdictline">Build your nine. <span class="acc">Your call.</span></h2>
+ <div class="sub">Tap a slot to pick · tap + on any name to add</div>
  <div class="saltiles" aria-live="polite">
-  <div class="saltile"><span class="n" id="xbSpent">$33.1k</span><span class="l" id="xbSpentL">CORE 5 · 82.92 PROJ</span></div>
-  <div class="saltile left"><span class="n" id="xbLeft">$16,900</span><span class="l" id="xbLeftL">LEFT · 4 SPOTS</span></div>
-  <div class="saltile"><span class="n" id="xbAvg">$4,225</span><span class="l" id="xbAvgL">AVG / SPOT</span></div>
+  <div class="saltile"><span class="n" id="xbSpent">$0</span><span class="l" id="xbSpentL">SPENT</span></div>
+  <div class="saltile left"><span class="n" id="xbLeft">$50,000</span><span class="l" id="xbLeftL">LEFT</span></div>
+  <div class="saltile"><span class="n" id="xbAvg">$5,556</span><span class="l" id="xbAvgL">AVG / OPEN</span></div>
+  <div class="saltile"><span class="n" id="xbProj">0.00</span><span class="l" id="xbProjL">PROJ</span></div>
  </div>
- <div class="capalert" id="xbCapAlert" role="alert"></div><div class="priced" id="xbPriced">No pieces priced — the $16,900 is all yours to place.</div>
- <div class="buildactions"><button id="xbSave">SAVE BUILD</button><button id="xbCopy">COPY BUILD</button><button id="xbSaved">SAVED · 0</button></div><div class="nodes" id="xnodes"></div>
- <div class="chiprow">
-  <span class="mchip">EXPOSURE · NOTHING 100% UNLESS LOCKED</span>
-  <span class="mchip">WR · TE · FLEX · DST LEFT</span>
-  <span class="mchip amber">CHI WIND 20 MPH · RECHECK FRI AM</span>
- </div>
- <div class="note">Thu bake · Q halved · leaks stale Nov 22 · ingredients + math only</div>
+ <div class="statusrow"><div class="bstatus" id="xbStatus" role="status">0/9 filled — tap QB to start, or load the Core 5.</div>
+  <button class="corebtn" id="xbCore">LOAD CORE 5</button></div>
+ <div class="slots" id="xbSlots"></div>
+ <div class="buildactions"><button id="xbSave">SAVE</button><button id="xbCopy">COPY</button><button id="xbSaved">SAVED · 0</button><button id="xbClear">CLEAR</button></div>
+ <div class="note">Thu bake · Q halved · wind recheck Fri AM · leaks stale Nov 22</div>
+ <div hidden><div class="capalert" id="xbCapAlert"></div><div class="priced" id="xbPriced"></div><div class="nodes" id="xnodes"></div></div>
 </section>
 <section class="page" id="page-xgates" aria-label="Christmas gates">
  <div class="ph"><div class="logo">GATES <span>/ XMAS</span></div>
@@ -705,7 +818,8 @@ nav button{min-height:52px;font-size:10px}
  <div class="note">Wed bake pool · Sat gates · ownership estimated · no auto lineups, ever</div>
 </section>
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Flow node options"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Options"></div>
+<button class="toast" id="toast" aria-live="polite"></button>
 </div>
 <nav id="mainnav" aria-label="Pages">
  <button data-nav="slate" class="on">SLATE</button>
@@ -806,9 +920,11 @@ function sliderCard(g,def,off){
 function ingHTML(p,team,role){
  if(!p)return"";
  var rshort={"QB":"QB","TOP CATCHER":p.Position,"BRING-BACK":"BACK"}[role]||p.Position;
- return '<div class="ing"><div class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+
+ var kind=["GB","CHI","BUF","DEN","LAR","SEA"].indexOf(team)>=0?"xmas":"sun";
+ var inn=typeof lineups!=="undefined"&&lineups[kind].indexOf(p.Player)>=0;
+ return '<div class="ing" data-add="'+esc(p.Player)+'" data-slate="'+kind+'" role="button" aria-label="Add '+esc(p.Player)+' to your lineup"><div class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+
   esc(p.Player)+tagFor(p)+"<small>"+rshort+" · "+money(p.Salary)+" · "+
-  p.value.toFixed(2)+'/1k</small></div><div class="pj">'+p.ProjPoints.toFixed(2)+"<small>PROJ</small></div></div>";
+  p.value.toFixed(2)+'/1k</small></div><span class="addplus'+(inn?" in":"")+'">'+(inn?"✓":"+")+'</span><div class="pj">'+p.ProjPoints.toFixed(2)+"<small>PROJ</small></div></div>";
 }
 /* ===== Full game cards: all 8 Sunday games, 6.0-style RPS-admin depth ===== */
 var CARDORDER=["TEN@LV","SF@KC","CAR@PIT","ARI@NO","TB@ATL","LAC@MIA","CLE@BAL","NE@NYJ"];
@@ -970,7 +1086,7 @@ function closeSheet(){
  sheetNode=null;
 }
 document.getElementById("scrim").onclick=closeSheet;
-document.getElementById("bReset").onclick=function(){bSel={};buildMath();closeSheet()};
+/* bFlow wired by builder module below */
 function openBuildForGame(key){
  var preset={"TEN@LV":"opt-ridley","SF@KC":"opt-kittle","CAR@PIT":"opt-mcmillan","ARI@NO":"opt-mcbride","TB@ATL":"opt-hurst","LAC@MIA":"opt-kolar","CLE@BAL":"opt-ravens","NE@NYJ":"opt-jets"}[key];
  bSel={};
@@ -1057,11 +1173,12 @@ function renderBoard(){
    .sort(function(a,b){return b.ProjPoints-a.ProjPoints}).slice(0,8);
  document.getElementById("boardRows").innerHTML=ps.map(function(p,i){
   var team=p.Team||"";
-  return '<div class="lrow boardrow"><span class="rk">'+(i+1)+"</span>"+
+  var inn=typeof lineups!=="undefined"&&lineups.sun.indexOf(p.Player)>=0;
+  return '<div class="lrow boardrow" data-add="'+esc(p.Player)+'" data-slate="sun" role="button" aria-label="Add '+esc(p.Player)+' to your lineup"><span class="rk">'+(i+1)+"</span>"+
    '<span class="nm"><span style="color:'+(TC[team]||"#93a6bf")+'">●</span> '+esc(p.Player)+tagFor(p)+
    " <small>"+(p.Position||"DST")+" · "+team+"</small></span>"+
    '<span class="pj">'+p.ProjPoints.toFixed(2)+"</span>"+
-   '<span class="meta">'+money(p.Salary)+"<br>"+p.value.toFixed(2)+"/1k</span></div>";
+   '<span class="meta">'+money(p.Salary)+"<br>"+p.value.toFixed(2)+'/1k</span><span class="addplus'+(inn?" in":"")+'">'+(inn?"✓":"+")+"</span></div>";
  }).join("");
 }
 renderBoard();
@@ -1081,7 +1198,7 @@ var XFLAGS={"GB@CHI":[["amber","WIND 20 MPH · PASSING DISCOUNTED"],["amber","WA
 "LAR@SEA":[["red","ADAMS + PUKA IR · EXCLUDED"],["amber","CHARBONNET Q HALVED 6.08"],["amber","STAFFORD 8.87 TRAP"]]};
 var XPTAG={"Christian Watson":["amber","Q · HALVED"],"Josh Jacobs":["amber","Q · HALVED"],
 "Zach Charbonnet":["amber","Q · HALVED"],"Matthew Stafford":["red","TRAP"],
-"Colby Parkinson":["green","CHEAP CEILING · PROVEN + LEAK"],"Jackson Hawes":["amber","PRAYER · THIN ROLE"]};
+"Colby Parkinson":["green","CHEAP CEILING"],"Jackson Hawes":["amber","PRAYER · THIN ROLE"]};
 Object.keys(XPTAG).forEach(function(k){PTAG[k]=XPTAG[k]});
 var XSHORT={"BUF@DEN":"ALLEN + COOK + BRYANT Q-FREE","GB@CHI":"WIND 20 MPH · WATSON/JACOBS Q HALVED","LAR@SEA":"ADAMS + PUKA IR · STAFFORD TRAP"};
 var XGC={"BUF@DEN":{"tier":"yes","tl":"YES · TARGET · 52.5 THU · BUF IMPLIED 27.75","v":["Allen + Cook. ","Bryant bring-back."],"stack":"BUF",
@@ -1277,7 +1394,7 @@ function openXBuildForGame(key){
  if(preset){var f=xOptById(preset);if(f)xbSel[f.node]=preset}
  xBuildMath();showX("xbuild");
 }
-document.getElementById("xbReset").onclick=function(){xbSel={};xBuildMath();closeSheet()};
+/* xbFlow wired by builder module below */
 document.getElementById("xbBack").onclick=function(){showX("xslate")};
 document.getElementById("xpinCore").onclick=function(){showX("xbuild")};
 document.getElementById("xpinCore2").onclick=function(){showX("xbuild")};
@@ -1355,11 +1472,12 @@ function renderXBoard(){
  else ps=XDATA.pool.filter(function(p){return p.Position===xBoardPos})
    .sort(function(a,b){return b.ProjPoints-a.ProjPoints}).slice(0,8);
  document.getElementById("xboardRows").innerHTML=ps.map(function(p,i){
-  return '<div class="lrow boardrow"><span class="rk">'+(i+1)+"</span>"+
+  var inn=typeof lineups!=="undefined"&&lineups.xmas.indexOf(p.Player)>=0;
+  return '<div class="lrow boardrow" data-add="'+esc(p.Player)+'" data-slate="xmas" role="button" aria-label="Add '+esc(p.Player)+' to your lineup"><span class="rk">'+(i+1)+"</span>"+
    '<span class="nm"><span style="color:'+(TC[p.Team]||"#93a6bf")+'">●</span> '+esc(p.Player)+tagFor(p)+
    " <small>"+p.Position+" · "+p.Team+"</small></span>"+
    '<span class="pj">'+p.ProjPoints.toFixed(2)+"</span>"+
-   '<span class="meta">'+money(p.Salary)+"<br>"+p.value.toFixed(2)+"/1k</span></div>";
+   '<span class="meta">'+money(p.Salary)+"<br>"+p.value.toFixed(2)+'/1k</span><span class="addplus'+(inn?" in":"")+'">'+(inn?"✓":"+")+"</span></div>";
  }).join("");
 }
 renderXBoard();
@@ -1420,8 +1538,10 @@ function openPlaybook(){
   '<div class="labrow" style="grid-template-columns:1fr auto"><span class="nm">PLAN · Ward dome first, SF funnel second<small>Single-entry GPP · nothing 100% unless locked</small></span><span class="pj">3+1<small>SHAPE</small></span></div>'+
   env.map(function(g){return '<div class="labrow" style="grid-template-columns:1fr auto"><span class="nm">'+g.game+' <small>'+esc(moveTxt(g.game))+' implied high · '+esc(WX[g.game][0])+'</small></span><span class="pj">'+g.total.toFixed(1)+'<small>TOTAL</small></span></div>'}).join("")+
   ["QB","RB","WR","TE","DST"].map(function(pos){var p=top(pos);
-   return '<div class="labrow" style="grid-template-columns:34px 1fr auto"><span class="nm" style="color:#5b9bff">'+pos+'</span><span class="nm">'+esc(p.name)+' <small>'+p.team+' vs '+p.opp+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k</small></span><span class="pj">'+p.proj.toFixed(2)+'<small>PROJ</small></span></div>'}).join("")+
-  cheap.map(function(p){return '<div class="labrow" style="grid-template-columns:1fr auto;border-color:#7a3a16"><span class="nm">CHEAP · '+esc(p.name)+' <small>'+p.pos+' '+p.team+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k</small></span><span class="pj" style="color:#ff8a3d">'+p.proj.toFixed(2)+'<small>PROJ</small></span></div>'}).join("")+
+   var inn=typeof lineups!=="undefined"&&lineups.sun.indexOf(p.name)>=0;
+   return '<div class="labrow" style="grid-template-columns:34px 1fr auto"><span class="nm" style="color:#5b9bff">'+pos+'</span><span class="nm" data-add="'+esc(p.name)+'" data-slate="sun" role="button" aria-label="Add '+esc(p.name)+' to your lineup"><span class="addplus'+(inn?" in":"")+'">'+(inn?"✓":"+")+'</span> '+esc(p.name)+' <small>'+p.team+' vs '+p.opp+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k · tap to add</small></span><span class="pj">'+p.proj.toFixed(2)+'<small>PROJ</small></span></div>'}).join("")+
+  cheap.map(function(p){var inn=typeof lineups!=="undefined"&&lineups.sun.indexOf(p.name)>=0;
+   return '<div class="labrow" style="grid-template-columns:1fr auto;border-color:#7a3a16"><span class="nm" data-add="'+esc(p.name)+'" data-slate="sun" role="button" aria-label="Add '+esc(p.name)+' to your lineup"><span class="addplus'+(inn?" in":"")+'">'+(inn?"✓":"+")+'</span> CHEAP · '+esc(p.name)+' <small>'+p.pos+' '+p.team+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k · tap to add</small></span><span class="pj" style="color:#ff8a3d">'+p.proj.toFixed(2)+'<small>PROJ</small></span></div>'}).join("")+
   '<div class="elsechip red"><b>OUT SAT</b> · Bijan · London · Bucky · Evans · Deebo · Tate — excluded. Tucker TB lead, SF → CMC/Kittle.</div>'+
   '<div class="elsechip green"><b>CLEARED SAT</b> · Bowers 11.68 · Pitts 8.96 full-go. Stevenson Q undiscounted. Leaks stale Nov 22.</div>';
  labSheet("PLAYBOOK SHEET","W16 SUN · WED BAKE · SAT GATES · INGREDIENTS ONLY",'<div class="labrows">'+rowsHtml+"</div>");
@@ -1451,13 +1571,14 @@ function openPool(){
    return '<button data-ppos="'+x+'" class="'+(poolPos===x?"on":"")+'">'+x+"</button>"}).join("")+"</div>";
  var body=seg+'<div class="labrows">'+ps.slice(0,9).map(function(p){
   var locked=labLocks[p.name],banned=labBans[p.name];
-  return '<div class="labrow poolrow" style="'+(banned?"opacity:.45":"")+'"><span class="nm">'+
-   '<span style="color:'+(TC[p.team]||"#93a6bf")+'">●</span> '+esc(p.name)+
+  var inn=typeof lineups!=="undefined"&&lineups.sun.indexOf(p.name)>=0;
+  return '<div class="labrow poolrow" style="'+(banned?"opacity:.45":"")+'"><span class="nm" data-add="'+esc(p.name)+'" data-slate="sun" role="button" aria-label="Add '+esc(p.name)+' to your lineup">'+
+   '<span class="addplus'+(inn?" in":"")+'">'+(inn?"✓":"+")+'</span> <span style="color:'+(TC[p.team]||"#93a6bf")+'">●</span> '+esc(p.name)+
    '<small>'+p.pos+' · '+p.team+' vs '+p.opp+' · '+money(p.sal)+' · '+p.value.toFixed(2)+'/1k</small></span>'+
    '<span class="pj">'+p.proj.toFixed(2)+'<small>PROJ</small></span>'+
    '<span class="lb"><button data-lock="'+esc(p.name)+'" class="'+(locked?"lockon":"")+'">'+(locked?"LOCKED":"LOCK")+'</button>'+
    '<button data-ban="'+esc(p.name)+'" class="'+(banned?"banon":"")+'">'+(banned?"BANNED":"BAN")+"</button></span></div>"}).join("")+"</div>"+
-  '<div class="note">Top 9 by '+poolSort+' · 6 OUT excluded · ban hits stacks/leverage</div>';
+  '<div class="note">Top 9 by '+poolSort+' · tap + name to add · OUT override in Build</div>';
  labSheet("POOL","WED BAKE · SAT GATES · "+labPlayers().length+" PLAYABLE",body);
  Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"),function(b){b.onclick=function(){poolSort=b.dataset.sort;openPool()}});
  Array.prototype.forEach.call(document.querySelectorAll("[data-ppos]"),function(b){b.onclick=function(){poolPos=b.dataset.ppos;openPool()}});
@@ -1729,5 +1850,524 @@ autoTick();setInterval(autoTick,20000);
   }
  }catch(err){}
 })();
+</script>
+<script>
+/* ===== Real lineup builder: 9 DK Classic slots, both slates =====
+   Phil builds his own nine. No auto-generated lineups: Core 5 loads
+   only on his tap, flow nodes are guidance whose pieces add on tap.
+   Current + saved builds persist in localStorage on this device. */
+var SLOTS=[
+ {label:"QB",elig:["QB"]},{label:"RB",elig:["RB"]},{label:"RB",elig:["RB"]},
+ {label:"WR",elig:["WR"]},{label:"WR",elig:["WR"]},{label:"WR",elig:["WR"]},
+ {label:"TE",elig:["TE"]},{label:"FLEX",elig:["RB","WR","TE"]},{label:"DST",elig:["DST"]}];
+var CORE_SLOTS={
+ sun:["Cam Ward","Tony Pollard","Christian McCaffrey","Chris Olave",null,null,null,"Chuba Hubbard",null],
+ xmas:["Jordan Love","James Cook III","Blake Corum","Matthew Golden","Pat Bryant",null,null,null,null]};
+var LS_LINEUPS="upside7.lineups.v1",LS_SAVED="upside7.saved.v1";
+var lineups={sun:[null,null,null,null,null,null,null,null,null],
+             xmas:[null,null,null,null,null,null,null,null,null]};
+var poolCache={},poolByName={};
+function poolFor(kind){
+ if(poolCache[kind])return poolCache[kind];
+ var ps=[];
+ if(kind==="sun"){
+  ps=LABPOOL.map(function(r){return{name:r[0],pos:r[1],sal:r[2],team:r[3],opp:r[4],proj:r[5],
+   value:r[5]/(r[2]/1000),out:!!LABOUT[r[0]],outLabel:"OUT"}});
+  [["Bucky Irving","RB","TB","ATL","OUT"],["Lamar Jackson","QB","BAL","CLE","IR"],
+   ["Drake Maye","QB","NE","NYJ","OUT"],["Tyler Shough","QB","NO","ARI","OUT"]
+  ].forEach(function(r){ps.push({name:r[0],pos:r[1],sal:null,team:r[2],opp:r[3],proj:null,
+   value:null,out:true,outLabel:r[4]})});
+ }else{
+  ps=XDATA.pool.map(function(p){return{name:p.Player,pos:p.Position,sal:p.Salary,team:p.Team,
+   opp:p.Opponent,proj:p.ProjPoints,value:p.ProjPoints/(p.Salary/1000),out:false,outLabel:"OUT"}});
+  [["Davante Adams","WR","LAR","SEA","IR"],["Puka Nacua","WR","LAR","SEA","IR"],
+   ["Cole Kmet","TE","CHI","GB","IR"],["Tucker Kraft","TE","GB","CHI","IR"],
+   ["Luke Musgrave","TE","GB","CHI","OUT"]
+  ].forEach(function(r){ps.push({name:r[0],pos:r[1],sal:null,team:r[2],opp:r[3],proj:null,
+   value:null,out:true,outLabel:r[4]})});
+ }
+ poolCache[kind]=ps;poolByName[kind]={};
+ ps.forEach(function(p){poolByName[kind][p.name]=p});
+ return ps;
+}
+function playerFor(kind,name){poolFor(kind);return poolByName[kind][name]||null}
+function flagFor(kind,p){
+ if(p.out)return["red",p.outLabel||"OUT"];
+ var t=PTAG[p.name];return t||null;
+}
+function flagHTML(kind,p){
+ var f=flagFor(kind,p);
+ return f?'<span class="gtag '+f[0]+'">'+esc(f[1])+"</span>":"";
+}
+function totals(kind){
+ var sal=0,proj=0,filled=0;
+ lineups[kind].forEach(function(name){
+  if(!name)return;var p=playerFor(kind,name);if(!p)return;
+  filled++;sal+=(p.sal||0);proj+=(p.proj||0)});
+ var left=50000-sal,open=9-filled;
+ return{sal:sal,proj:proj,filled:filled,left:left,open:open,
+  avg:open>0?Math.round(left/open):null,valid:filled===9&&left>=0,over:left<0};
+}
+function persistLineups(){
+ try{localStorage.setItem(LS_LINEUPS,JSON.stringify(lineups))}catch(e){}
+}
+function persistSaved(){
+ try{localStorage.setItem(LS_SAVED,JSON.stringify(savedBuilds))}catch(e){}
+}
+function validSlots(kind,arr){
+ var seen={},out=[null,null,null,null,null,null,null,null,null];
+ if(!arr||arr.length!==9)return out;
+ arr.forEach(function(name,i){
+  if(!name||seen[name])return;
+  var p=playerFor(kind,name);
+  if(p&&SLOTS[i].elig.indexOf(p.pos)>=0){out[i]=name;seen[name]=1}});
+ return out;
+}
+(function loadPersisted(){
+ try{
+  var raw=localStorage.getItem(LS_LINEUPS);
+  if(raw){var d=JSON.parse(raw);
+   lineups.sun=validSlots("sun",d.sun);lineups.xmas=validSlots("xmas",d.xmas)}
+ }catch(e){}
+ try{
+  var raw2=localStorage.getItem(LS_SAVED);
+  if(raw2){var s=JSON.parse(raw2);
+   if(s&&s.length)savedBuilds=s.filter(function(b){
+    return b&&(b.kind==="sun"||b.kind==="xmas")&&b.slots}).map(function(b){
+     b.slots=validSlots(b.kind,b.slots);return b})}
+ }catch(e){}
+})();
+/* toast */
+var toastTimer=null,toastKind=null;
+function showToast(msg,warn,goKind){
+ var t=document.getElementById("toast");if(!t)return;
+ toastKind=goKind||null;
+ var sh=document.getElementById("sheet");
+ t.className="toast on"+(warn?" warn":"")+(sh&&sh.classList.contains("on")?" insheet":"");
+ t.innerHTML="<span>"+esc(msg)+"</span>"+(goKind?'<span class="tgo">VIEW BUILD →</span>':"");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){t.classList.remove("on");toastKind=null},2800);
+}
+document.getElementById("toast").onclick=function(){
+ var k=toastKind;this.classList.remove("on");toastKind=null;
+ if(k)goBuild(k);
+};
+function goBuild(kind){
+ if(kind==="xmas"){mode="xmas";showX("xbuild")}else{mode="sun";showPage("build")}
+}
+/* render one builder */
+function renderBuilder(kind){
+ var pre=kind==="xmas"?"xb":"b",t=totals(kind);
+ var slotsEl=document.getElementById(pre+"Slots");if(!slotsEl)return;
+ slotsEl.innerHTML=SLOTS.map(function(slot,i){
+  var name=lineups[kind][i],p=name?playerFor(kind,name):null;
+  if(p){
+   return '<div class="slotrow filled"><button class="slotmain" data-slot="'+i+'" aria-label="Swap '+
+    slot.label+" "+esc(p.name)+'"><span class="slotpos">'+slot.label+'</span>'+
+    '<span class="slotnm">'+esc(p.name)+flagHTML(kind,p)+"<small>"+p.pos+" · "+p.team+" vs "+p.opp+
+    " · "+(p.value!=null?p.value.toFixed(2)+"/1k":"—")+"</small></span>"+
+    '<span class="slotnum"><span class="sal">'+(p.sal!=null?fmt$(p.sal):"—")+'</span>'+
+    '<span class="pj">'+(p.proj!=null?p.proj.toFixed(2):"—")+" proj</span></span></button>"+
+    '<button class="slotx" data-remove="'+i+'" aria-label="Remove '+esc(p.name)+'">✕</button></div>';
+  }
+  return '<div class="slotrow empty"><button class="slotmain" data-slot="'+i+'" aria-label="Add a '+
+   slot.label+'"><span class="slotpos">'+slot.label+'</span>'+
+   '<span class="slotnm">+ ADD '+slot.label+"<small>Tap to pick"+
+   (slot.label==="FLEX"?" · RB / WR / TE":" from the pool")+"</small></span>"+
+   '<span class="slotnum"><span class="sal">—</span><span class="pj">— proj</span></span></button>'+
+   '<button class="slotx" data-slot="'+i+'" aria-label="Add a '+slot.label+'">+</button></div>';
+ }).join("");
+ function setTile(id,txt,cls){var el=document.getElementById(id);
+  if(el){el.textContent=txt;el.className="n"+(cls?" "+cls:"")}}
+ setTile(pre+"Spent",fmt$(t.sal),t.over?"over":"");
+ setTile(pre+"Left",fmt$(t.left),t.over?"over":t.valid?"good":"");
+ setTile(pre+"Avg",t.avg!=null?fmt$(t.avg):"—",
+  t.open>0&&t.avg<3000?"over":"");
+ setTile(pre+"Proj",t.proj.toFixed(2),t.valid?"good":"");
+ function setLabel(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt}
+ setLabel(pre+"SpentL","SPENT · "+t.filled+"/9");
+ setLabel(pre+"LeftL","LEFT · "+t.open+" OPEN");
+ setLabel(pre+"AvgL","AVG / OPEN");
+ setLabel(pre+"ProjL","PROJ");
+ var st=document.getElementById(pre+"Status");
+ if(st){
+  if(t.over){st.className="bstatus over";
+   st.textContent="⚠ OVER CAP by "+fmt$(-t.left)+" · "+t.filled+"/9 filled — swap in someone cheaper."}
+  else if(t.valid){st.className="bstatus ok";
+   st.textContent="✓ VALID LINEUP · 9/9 · "+fmt$(t.left)+" left · "+t.proj.toFixed(2)+" proj. Your call at lock."}
+  else if(t.filled===0){st.className="bstatus";
+   st.textContent="0/9 filled — tap QB to start, or load the Core 5."}
+  else{st.className="bstatus";
+   st.textContent=t.filled+"/9 filled · "+t.open+" open · avg "+fmt$(t.avg)+"/open"+
+    (t.avg<3000?" · tight":"")+" — tap an empty slot."}
+ }
+ var coreBtn=document.getElementById(pre+"Core");
+ if(coreBtn&&!coreBtn.dataset.arm){
+  var isCore=CORE_SLOTS[kind].every(function(n,i){return lineups[kind][i]===n});
+  coreBtn.textContent=t.filled===0?"LOAD CORE 5":isCore?"CORE 5 ✓":"CORE 5";
+  coreBtn.classList.remove("arm");
+ }
+}
+/* add / remove */
+function addToLineup(kind,name,opts){
+ opts=opts||{};
+ var p=playerFor(kind,name);
+ if(!p){showToast(name+" is not in this slate's pool.",true,null);return{ok:false}}
+ var cur=lineups[kind].indexOf(name);
+ if(cur>=0&&cur!==opts.slot){
+  showToast(p.name+" is already in your nine ("+SLOTS[cur].label+").",true,
+   opts.quiet?null:kind);
+  return{ok:false,already:true}}
+ if(p.out&&!opts.override){
+  showToast(p.name+" is "+(p.outLabel||"OUT")+" — open the slot in Build and tap again there to override.",true,kind);
+  return{ok:false,out:true}}
+ var slot=opts.slot;
+ if(slot==null){
+  slot=-1;
+  for(var i=0;i<9;i++){
+   if(!lineups[kind][i]&&SLOTS[i].elig.indexOf(p.pos)>=0){slot=i;break}}
+  if(slot<0){
+   showToast("No open "+p.pos+" slot — swap someone out in Build first.",true,kind);
+   return{ok:false,noslot:true}}
+ }
+ lineups[kind][slot]=name;
+ persistLineups();renderBuilder(kind);
+ var t=totals(kind);
+ showToast((opts.swap?"Swapped in ":"Added ")+p.name+" → "+SLOTS[slot].label+
+  " · "+t.filled+"/9 · "+fmt$(t.left)+" left"+(t.over?" · OVER CAP":""),
+  t.over,opts.quiet?null:kind);
+ return{ok:true,slot:slot};
+}
+function removeFromLineup(kind,i){
+ var name=lineups[kind][i];if(!name)return;
+ lineups[kind][i]=null;persistLineups();renderBuilder(kind);
+ var t=totals(kind);
+ showToast("Removed "+name+" · "+t.filled+"/9 · "+fmt$(t.left)+" left.",false,null);
+}
+/* pool picker sheet */
+var poolState=null;
+function openPoolSheet(kind,slotIdx){
+ var _t=document.getElementById("toast");if(_t)_t.classList.remove("on");toastKind=null;
+ poolState={kind:kind,slot:slotIdx,sort:"proj",pill:"ALL",q:"",armed:null};
+ var slot=SLOTS[slotIdx],cur=lineups[kind][slotIdx];
+ var sheet=document.getElementById("sheet");
+ sheet.className="sheet pool-sheet on";
+ var pills=slot.elig.length>1?["ALL"].concat(slot.elig):slot.elig.slice();
+ sheet.innerHTML=
+  '<div class="sheethead"><div><b>'+(cur?"SWAP ":"ADD ")+slot.label+"</b><small>"+
+   (cur?"Currently "+esc(cur)+" · tap a name to swap":"Eligible: "+slot.elig.join(" / "))+
+   '</small></div><button class="done" id="poolDone">DONE</button></div>'+
+  '<div class="poolctx" id="poolCtx"></div>'+
+  '<input class="poolsearch" id="poolSearch" type="search" autocomplete="off" placeholder="Search name or team…">'+
+  '<div class="poolpills" id="poolPills">'+
+   pills.map(function(x){return '<button data-pill="'+x+'" class="'+
+    (poolState.pill===x?"on":"")+'">'+x+"</button>"}).join("")+
+   '<span class="spacer"></span>'+
+   [["proj","PROJ"],["value","VALUE"],["salary","SALARY"]].map(function(x){
+    return '<button data-psort="'+x[0]+'" class="'+(poolState.sort===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+
+  "</div>"+
+  (cur?'<button class="removebtn" id="poolRemove">REMOVE '+esc(cur.toUpperCase())+" FROM "+slot.label+"</button>":"")+
+  '<div class="poollist" id="poolList"></div>';
+ document.getElementById("scrim").classList.add("on");
+ document.getElementById("poolDone").onclick=closeSheet;
+ var rm=document.getElementById("poolRemove");
+ if(rm)rm.onclick=function(){closeSheet();removeFromLineup(kind,slotIdx)};
+ var search=document.getElementById("poolSearch");
+ search.oninput=function(){poolState.q=search.value.toLowerCase();renderPoolList()};
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-pill]"),function(b){
+  b.onclick=function(){poolState.pill=b.dataset.pill;syncPoolPills();renderPoolList()}});
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-psort]"),function(b){
+  b.onclick=function(){poolState.sort=b.dataset.psort;syncPoolPills();renderPoolList()}});
+ document.getElementById("poolList").onclick=function(e){
+  var row=e.target.closest?e.target.closest(".poolpick"):null;
+  if(!row)return;
+  pickFromPool(row.dataset.pick);
+ };
+ renderPoolList();
+}
+function syncPoolPills(){
+ Array.prototype.forEach.call(document.querySelectorAll("#poolPills [data-pill]"),function(b){
+  b.classList.toggle("on",b.dataset.pill===poolState.pill)});
+ Array.prototype.forEach.call(document.querySelectorAll("#poolPills [data-psort]"),function(b){
+  b.classList.toggle("on",b.dataset.psort===poolState.sort)});
+}
+function renderPoolList(){
+ if(!poolState)return;
+ var kind=poolState.kind,slot=SLOTS[poolState.slot],t=totals(kind);
+ var cur=lineups[kind][poolState.slot],curP=cur?playerFor(kind,cur):null;
+ var budget=t.left+(curP&&curP.sal?curP.sal:0);
+ var ctx=document.getElementById("poolCtx");
+ if(ctx)ctx.innerHTML="Left <b>"+fmt$(t.left)+"</b> · budget for this slot <b>"+
+  fmt$(budget)+"</b> · "+t.filled+"/9 filled"+(t.over?' · <span class="over">OVER CAP</span>':"");
+ var ps=poolFor(kind).filter(function(p){
+  if(slot.elig.indexOf(p.pos)<0)return false;
+  if(poolState.pill!=="ALL"&&p.pos!==poolState.pill)return false;
+  if(poolState.q&&(p.name+" "+p.team+" "+p.pos).toLowerCase().indexOf(poolState.q)<0)return false;
+  return true});
+ ps.sort(function(a,b){
+  if(poolState.sort==="salary")return (b.sal==null?-1:b.sal)-(a.sal==null?-1:a.sal);
+  if(poolState.sort==="value")return (b.value==null?-1:b.value)-(a.value==null?-1:a.value);
+  return (b.proj==null?-1:b.proj)-(a.proj==null?-1:a.proj)});
+ var list=document.getElementById("poolList");if(!list)return;
+ var keepScroll=list.scrollTop;
+ if(!ps.length){
+  list.innerHTML='<div class="poolempty">No '+slot.label+' matches that search.</div>';return}
+ list.innerHTML=ps.map(function(p){
+  var inIdx=lineups[kind].indexOf(p.name);
+  var isCur=inIdx===poolState.slot,inOther=inIdx>=0&&!isCur;
+  var armed=poolState.armed===p.name;
+  var pricey=p.sal!=null&&p.sal>budget;
+  var cls="poolpick"+(isCur?" current":inOther?" inlineup":p.out?" out":"")+(armed?" armed":"");
+  var badge=isCur?'<span class="inbadge">CURRENT</span>':
+   inOther?'<span class="inbadge">IN · '+SLOTS[inIdx].label+"</span>":"";
+  var sub=armed?"OUT — tap again to override":
+   p.pos+" · "+p.team+" vs "+p.opp+" · "+
+   (p.value!=null?p.value.toFixed(2)+"/1k":"no bake number")+
+   (pricey?" · over slot budget":"");
+  return '<button class="'+cls+'" data-pick="'+esc(p.name)+'" aria-label="'+
+   (isCur?"Keep ":inOther?"Already in lineup: ":"Add ")+esc(p.name)+'">'+
+   '<span class="nm"><span style="color:'+(TC[p.team]||"#93a6bf")+'">●</span> '+esc(p.name)+
+   flagHTML(kind,p)+badge+"<small>"+esc(sub)+"</small></span>"+
+   '<span class="num"><span class="sal"'+(pricey?' style="color:#ff7a6b"':"")+">"+
+   (p.sal!=null?fmt$(p.sal):"—")+'</span><span class="pj">'+
+   (p.proj!=null?p.proj.toFixed(2)+" proj":"— proj")+"</span></span>"+
+   '<span class="addc">'+(isCur?"✓":armed?"!":p.out?"✕":"+")+"</span></button>";
+ }).join("");
+ list.scrollTop=keepScroll;
+}
+function pickFromPool(name){
+ var kind=poolState.kind,slotIdx=poolState.slot;
+ var p=playerFor(kind,name);if(!p)return;
+ var inIdx=lineups[kind].indexOf(name);
+ if(inIdx===slotIdx){closeSheet();showToast("Kept "+name+" at "+SLOTS[slotIdx].label+".",false,null);return}
+ if(inIdx>=0){showToast(name+" is already in your nine ("+SLOTS[inIdx].label+") — remove him there first.",true,null);return}
+ if(p.out&&poolState.armed!==name){
+  poolState.armed=name;renderPoolList();
+  showToast(name+" is "+(p.outLabel||"OUT")+". Tap his row again to override and add anyway.",true,null);
+  return;
+ }
+ var wasSwap=!!lineups[kind][slotIdx];
+ closeSheet();
+ addToLineup(kind,name,{slot:slotIdx,override:!!p.out,swap:wasSwap,quiet:true});
+}
+/* copy text + snapshots */
+function buildText(kind,slots){
+ slots=slots||lineups[kind];
+ var sal=0,proj=0,filled=0;
+ slots.forEach(function(name){if(!name)return;var p=playerFor(kind,name);
+  if(p){filled++;sal+=(p.sal||0);proj+=(p.proj||0)}});
+ var left=50000-sal,open=9-filled;
+ var state=left<0?"OVER CAP by "+fmt$(-left):filled===9?"VALID":"INCOMPLETE";
+ var lines=[(kind==="xmas"?"Upside 7.0 XMAS":"Upside 7.0 W16 SUN")+
+  " — my lineup ("+filled+"/9 · "+fmt$(sal)+" · "+proj.toFixed(2)+" proj · "+state+")"];
+ SLOTS.forEach(function(slot,i){
+  var name=slots[i],p=name?playerFor(kind,name):null;
+  lines.push(p?slot.label+" "+p.name+" ("+p.team+") "+
+   (p.sal!=null?fmt$(p.sal):"—")+" · "+(p.proj!=null?p.proj.toFixed(2):"—")
+   :slot.label+" — empty")});
+ lines.push("Left "+fmt$(left)+(open>0?" · avg/open "+fmt$(Math.round(left/open)):""));
+ return lines.join("\n");
+}
+buildSnapshot=function(kind){
+ var t=totals(kind);
+ return{kind:kind,slots:lineups[kind].slice(),sal:t.sal,proj:t.proj,filled:t.filled,
+  left:t.left,leftSpots:t.open,text:buildText(kind)};
+};
+/* saved builds: load / copy / delete, persisted */
+openSaved=function(){
+ var body=savedBuilds.length?'<div class="labrows" style="overflow-y:auto">'+
+  savedBuilds.map(function(b,i){
+   var when=b.ts?new Date(b.ts):null;
+   var whenTxt=when?(when.getMonth()+1)+"/"+when.getDate()+" "+
+    when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+   var names=b.slots.filter(Boolean).map(lastName).join(" · ");
+   return '<div class="labrow savedrow"><span class="nm">'+
+    (b.kind==="xmas"?"🎄 XMAS":"SUN W16")+" · "+(b.filled!=null?b.filled:b.slots.filter(Boolean).length)+
+    "/9 · "+fmt$(b.sal)+" · "+(+b.proj).toFixed(2)+
+    "<small>"+esc(names||"empty")+" · left "+fmt$(b.left)+(whenTxt?" · "+whenTxt:"")+"</small></span>"+
+    '<span class="lb"><button data-loadbuild="'+i+'">LOAD</button>'+
+    '<button data-copybuild="'+i+'">COPY</button>'+
+    '<button data-delbuild="'+i+'" aria-label="Delete saved build">✕</button></span></div>'}).join("")+"</div>"
+  :'<div class="elsechip">No saved builds yet — build your nine in Build, tap SAVE.</div><div class="labrows"></div>';
+ labSheet("SAVED BUILDS","SAVED ON THIS DEVICE · LOAD TO KEEP BUILDING",
+  body+'<div class="note">LOAD replaces that slate\'s current nine. COPY is the keeper for DraftKings.</div>');
+ Array.prototype.forEach.call(document.querySelectorAll("[data-loadbuild]"),function(b){
+  b.onclick=function(){
+   var s=savedBuilds[+b.dataset.loadbuild];if(!s)return;
+   lineups[s.kind]=validSlots(s.kind,s.slots);
+   persistLineups();renderBuilder(s.kind);closeSheet();goBuild(s.kind);
+   showToast("Loaded saved "+(s.kind==="xmas"?"XMAS":"SUN")+" build · "+
+    totals(s.kind).filled+"/9 · "+fmt$(totals(s.kind).left)+" left.",false,null)}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-copybuild]"),function(b){
+  b.onclick=function(){var s=savedBuilds[+b.dataset.copybuild];
+   copyText(buildText(s.kind,s.slots),b)}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-delbuild]"),function(b){
+  b.onclick=function(){savedBuilds.splice(+b.dataset.delbuild,1);
+   persistSaved();labChipSync();openSaved()}});
+};
+var _labSheet=labSheet;
+labSheet=function(t,sub,body){
+ var _t=document.getElementById("toast");if(_t)_t.classList.remove("on");toastKind=null;
+ _labSheet(t,sub,body)};
+labChipSync=function(){
+ var l=Object.keys(labLocks).length,b=Object.keys(labBans).length;
+ var chip=document.getElementById("labLockChip");
+ if(chip)chip.textContent="LOCKS "+l+" · BANS "+b+
+  (l?" · "+Object.keys(labLocks).map(lastName).join(", "):"");
+ var n="SAVED BUILDS · "+savedBuilds.length+" →";
+ var lb=document.getElementById("labSavedBtn");if(lb)lb.textContent=n;
+ ["bSaved","xbSaved"].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.textContent="SAVED · "+savedBuilds.length});
+};
+/* flow guidance sheet: nodes + pieces, tap a piece to add it */
+function openFlow(kind){
+ var _t=document.getElementById("toast");if(_t)_t.classList.remove("on");toastKind=null;
+ var nodes=kind==="xmas"?XBNODES:BNODES;
+ var sheet=document.getElementById("sheet");
+ sheet.className="sheet lab-sheet on";
+ sheet.innerHTML='<div class="sheethead"><div><b>FLOW · '+(kind==="xmas"?"XMAS":"W16 SUN")+
+  '</b><small>Guidance only — tap a node, tap a piece to add it to your nine</small></div>'+
+  '<button class="done" id="sheetDone">DONE</button></div>'+
+  '<div class="labrows" style="overflow-y:auto">'+nodes.map(function(n,i){
+   return '<button class="bnode" style="flex:0 0 auto;min-height:58px" data-flownode="'+i+'">'+
+    '<span class="bn">'+(i+1)+'</span><span class="bt"><b>'+esc(n.t)+"</b><small>"+
+    esc(n.sub)+'</small></span><span class="bsel"></span><span class="chev">▸</span></button>'}).join("")+
+  "</div>"+
+  '<div class="note">Nothing here builds for you — every piece lands only on your tap.</div>';
+ document.getElementById("scrim").classList.add("on");
+ document.getElementById("sheetDone").onclick=closeSheet;
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-flownode]"),function(b){
+  b.onclick=function(){openFlowNode(kind,+b.dataset.flownode)}});
+}
+function openFlowNode(kind,i){
+ var nodes=kind==="xmas"?XBNODES:BNODES,n=nodes[i];if(!n)return;
+ var sheet=document.getElementById("sheet");
+ sheet.className="sheet lab-sheet on";
+ var html='<div class="sheethead"><div><b>'+(i+1)+" · "+esc(n.t)+"</b><small>"+esc(n.sub)+
+  ' · tap a piece to add it</small></div><button class="done" id="flowBack">← FLOW</button></div>';
+ html+='<div class="labrows" style="overflow-y:auto;gap:7px">'+n.opts.map(function(o){
+  var nm=o.name.replace(/ — cleared$/,"").replace(/ DST$/,"");
+  var inn=lineups[kind].indexOf(nm)>=0;
+  return '<button class="bopt'+(inn?" on":"")+'" data-flowopt="'+esc(nm)+'">'+
+   '<span class="nm"><span style="color:'+o.color+'">●</span> '+esc(o.name)+
+   (inn?'<span class="corebadge">IN YOUR NINE</span>':"")+
+   "<small>"+esc(o.meta)+"</small></span>"+
+   '<span class="pj">'+o.show+"<small>PROJ</small></span></button>"}).join("");
+ if(n.note)html+='<div class="elsechip amber">'+esc(n.note)+"</div>";
+ if(n.veto)html+='<div class="elsechips">'+n.veto.map(function(v){
+  return '<span class="mchip '+(v.indexOf("VETO")===0||v.indexOf("CHECK")===0?"red":"amber")+'">'+
+   esc(v)+"</span>"}).join("")+"</div>";
+ html+="</div>";
+ sheet.innerHTML=html;
+ document.getElementById("scrim").classList.add("on");
+ document.getElementById("flowBack").onclick=function(){openFlow(kind)};
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-flowopt]"),function(b){
+  b.onclick=function(){
+   var r=addToLineup(kind,b.dataset.flowopt,{quiet:true});
+   if(r.ok){closeSheet();goBuild(kind)}
+   else openFlowNode(kind,i)}});
+}
+openSheet=function(i){openFlowNode("sun",i)};
+openXSheet=function(i){openFlowNode("xmas",i)};
+openBuildForGame=function(key){mode="sun";showPage("build")};
+openXBuildForGame=function(key){mode="xmas";showX("xbuild")};
+buildMath=function(){renderBuilder("sun")};
+xBuildMath=function(){renderBuilder("xmas")};
+renderNodes=function(){};renderXNodes=function(){};
+hasWork=function(){
+ return lineups.sun.some(Boolean)||lineups.xmas.some(Boolean)||savedBuilds.length>0};
+/* wire builder controls */
+function wireBuilder(kind,pre){
+ var slotsEl=document.getElementById(pre+"Slots");
+ slotsEl.onclick=function(e){
+  var rm=e.target.closest?e.target.closest("[data-remove]"):null;
+  if(rm){removeFromLineup(kind,+rm.dataset.remove);return}
+  var sl=e.target.closest?e.target.closest("[data-slot]"):null;
+  if(sl)openPoolSheet(kind,+sl.dataset.slot);
+ };
+ document.getElementById(pre+"Flow").onclick=function(){openFlow(kind)};
+ var coreBtn=document.getElementById(pre+"Core");
+ coreBtn.onclick=function(){
+  var t=totals(kind);
+  var isCore=CORE_SLOTS[kind].every(function(n,i){return lineups[kind][i]===n});
+  if(isCore){showToast("Core 5 is already loaded — four spots are yours.",false,null);return}
+  if(t.filled>0&&!coreBtn.dataset.arm){
+   coreBtn.dataset.arm="1";coreBtn.textContent="REPLACE WITH CORE 5?";
+   coreBtn.classList.add("arm");
+   setTimeout(function(){delete coreBtn.dataset.arm;renderBuilder(kind)},3000);
+   return}
+  delete coreBtn.dataset.arm;
+  lineups[kind]=CORE_SLOTS[kind].slice();
+  persistLineups();renderBuilder(kind);
+  var t2=totals(kind);
+  showToast("Core 5 loaded · "+fmt$(t2.left)+" left for "+t2.open+
+   " spots — tap an empty slot.",false,null);
+ };
+ var clearBtn=document.getElementById(pre+"Clear");
+ clearBtn.onclick=function(){
+  if(!lineups[kind].some(Boolean)){showToast("Already empty — tap a slot to start.",false,null);return}
+  if(!clearBtn.dataset.arm){
+   clearBtn.dataset.arm="1";clearBtn.textContent="SURE?";
+   clearBtn.classList.add("arm");
+   setTimeout(function(){delete clearBtn.dataset.arm;
+    clearBtn.textContent="CLEAR";clearBtn.classList.remove("arm")},3000);
+   return}
+  delete clearBtn.dataset.arm;clearBtn.textContent="CLEAR";
+  clearBtn.classList.remove("arm");
+  lineups[kind]=[null,null,null,null,null,null,null,null,null];
+  persistLineups();renderBuilder(kind);
+  showToast("Cleared. Blank nine — your build from scratch.",false,null);
+ };
+ document.getElementById(pre+"Save").onclick=function(){
+  var t=totals(kind);
+  if(t.filled===0){showToast("Nothing to save yet — add a player first.",true,null);return}
+  savedBuilds.unshift({id:Date.now(),kind:kind,slots:lineups[kind].slice(),
+   sal:t.sal,proj:t.proj,filled:t.filled,left:t.left,ts:Date.now()});
+  if(savedBuilds.length>30)savedBuilds.length=30;
+  persistSaved();labChipSync();
+  showToast("Saved "+(kind==="xmas"?"XMAS":"SUN")+" build · "+t.filled+"/9 · "+
+   fmt$(t.sal)+" · "+t.proj.toFixed(2)+" proj.",false,null);
+ };
+ document.getElementById(pre+"Copy").onclick=function(){
+  copyText(buildText(kind),this)};
+ document.getElementById(pre+"Saved").onclick=openSaved;
+}
+wireBuilder("sun","b");wireBuilder("xmas","xb");
+document.getElementById("labSavedBtn").onclick=openSaved;
+function corePin(kind){
+ goBuild(kind);
+ if(!lineups[kind].some(Boolean)){
+  lineups[kind]=CORE_SLOTS[kind].slice();
+  persistLineups();renderBuilder(kind);
+  showToast("Core 5 loaded · "+fmt$(totals(kind).left)+" left for "+
+   totals(kind).open+" spots — tap an empty slot.",false,null);
+ }
+}
+document.getElementById("pinCore").onclick=function(){corePin("sun")};
+document.getElementById("pinCore2").onclick=function(){corePin("sun")};
+document.getElementById("xpinCore").onclick=function(){corePin("xmas")};
+document.getElementById("xpinCore2").onclick=function(){corePin("xmas")};
+/* tap-to-add from game cards / board / LAB pool + playbook */
+document.addEventListener("click",function(e){
+ var el=e.target.closest?e.target.closest("[data-add]"):null;
+ if(!el)return;
+ var kind=el.dataset.slate||"sun",name=el.dataset.add;
+ var r=addToLineup(kind,name,{});
+ if(r.ok||r.already){
+  var plus=el.querySelector(".addplus");
+  if(plus){plus.textContent="✓";plus.classList.add("in")}
+ }
+});
+var _showPage=showPage,_showX=showX;
+function hideToast(){var t=document.getElementById("toast");if(t)t.classList.remove("on");toastKind=null}
+showPage=function(id){hideToast();_showPage(id)};
+showX=function(id){hideToast();_showX(id)};
+var _closeSheet2=closeSheet;
+closeSheet=function(){hideToast();_closeSheet2()};
+document.getElementById("scrim").onclick=closeSheet;
+/* init: render builders + refresh add markers from persisted lineups */
+renderBuilder("sun");renderBuilder("xmas");labChipSync();
+renderBoard();renderXBoard();
+openGame(curGameKey);openXGame(curXGameKey);showPage("slate");
 </script>
 </body></html>
