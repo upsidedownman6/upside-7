@@ -1,11 +1,11 @@
 {
- "version": "w16-2026-12-26-sat-gates",
- "stamp": "Wed bake \u00b7 Sat gates",
+ "version": "w16-2026-12-27-sun-final",
+ "stamp": "Sun FINAL · 11 AM inactives",
  "sun": {
   "games": [
    {
     "game": "TB@ATL",
-    "total": 42.5,
+    "total": 41,
     "sides": {
      "TB": [
       {
@@ -53,11 +53,11 @@
      ],
      "ATL": [
       {
-       "Player": "Andy Dalton",
-       "Position": "QB",
-       "Salary": 4600,
-       "ProjPoints": 13.15,
-       "value": 2.86
+       "Player": "Brian Robinson Jr.",
+       "Position": "RB",
+       "Salary": 5500,
+       "ProjPoints": 15.04,
+       "value": 2.73
       },
       {
        "Player": "Kyle Pitts Sr.",
@@ -65,20 +65,6 @@
        "Salary": 4300,
        "ProjPoints": 8.96,
        "value": 2.08
-      },
-      {
-       "Player": "Drake London",
-       "Position": "WR",
-       "Salary": 6400,
-       "ProjPoints": 8.3,
-       "value": 1.3
-      },
-      {
-       "Player": "Brian Robinson Jr.",
-       "Position": "RB",
-       "Salary": 5500,
-       "ProjPoints": 7.68,
-       "value": 1.4
       },
       {
        "Player": "Jahan Dotson",
@@ -93,6 +79,20 @@
        "Salary": 2500,
        "ProjPoints": 7.44,
        "value": 2.98
+      },
+      {
+       "Player": "Zachariah Branch",
+       "Position": "WR",
+       "Salary": 3400,
+       "ProjPoints": 7.25,
+       "value": 2.13
+      },
+      {
+       "Player": "Charlie Woerner",
+       "Position": "TE",
+       "Salary": 2500,
+       "ProjPoints": 5.86,
+       "value": 2.34
       }
      ]
     },
@@ -165,7 +165,7 @@
    },
    {
     "game": "CLE@BAL",
-    "total": 40.5,
+    "total": 42,
     "sides": {
      "CLE": [
       {
@@ -325,7 +325,7 @@
    },
    {
     "game": "LAC@MIA",
-    "total": 41.5,
+    "total": 42.5,
     "sides": {
      "LAC": [
       {
@@ -645,7 +645,7 @@
    },
    {
     "game": "NE@NYJ",
-    "total": 40.5,
+    "total": 41,
     "sides": {
      "NE": [
       {
@@ -853,6 +853,13 @@
      ],
      "PIT": [
       {
+       "Player": "Darnell Washington",
+       "Position": "TE",
+       "Salary": 3000,
+       "ProjPoints": 14.73,
+       "value": 4.91
+      },
+      {
        "Player": "DK Metcalf",
        "Position": "WR",
        "Salary": 5700,
@@ -865,13 +872,6 @@
        "Salary": 4000,
        "ProjPoints": 9.64,
        "value": 2.41
-      },
-      {
-       "Player": "Pat Freiermuth",
-       "Position": "TE",
-       "Salary": 3500,
-       "ProjPoints": 8.3,
-       "value": 2.37
       },
       {
        "Player": "Jaylen Warren",
@@ -969,6 +969,13 @@
     "sides": {
      "TEN": [
       {
+       "Player": "Elic Ayomanor",
+       "Position": "WR",
+       "Salary": 5100,
+       "ProjPoints": 24.43,
+       "value": 4.79
+      },
+      {
        "Player": "Cam Ward",
        "Position": "QB",
        "Salary": 6100,
@@ -981,13 +988,6 @@
        "Salary": 7200,
        "ProjPoints": 17.9,
        "value": 2.49
-      },
-      {
-       "Player": "Elic Ayomanor",
-       "Position": "WR",
-       "Salary": 5100,
-       "ProjPoints": 12.2,
-       "value": 2.39
       },
       {
        "Player": "Calvin Ridley",
@@ -1048,11 +1048,11 @@
        "value": 2.38
       },
       {
-       "Player": "Michael Mayer",
-       "Position": "TE",
+       "Player": "Raiders",
+       "Position": "DST",
        "Salary": 2800,
-       "ProjPoints": 6.77,
-       "value": 2.42
+       "ProjPoints": 6.48,
+       "value": 2.31
       }
      ]
     },
@@ -1125,7 +1125,7 @@
    },
    {
     "game": "SF@KC",
-    "total": 46.5,
+    "total": 47.5,
     "sides": {
      "SF": [
       {
@@ -1160,8 +1160,8 @@
        "Player": "Keenan Allen",
        "Position": "WR",
        "Salary": 4800,
-       "ProjPoints": 7.71,
-       "value": 1.61
+       "ProjPoints": 10.04,
+       "value": 2.09
       },
       {
        "Player": "Kaelon Black",
@@ -1286,6 +1286,15 @@
   ],
   "top_board": [
    {
+    "Player": "Elic Ayomanor",
+    "Position": "WR",
+    "Salary": 5100,
+    "ProjPoints": 24.43,
+    "value": 4.79,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
     "Player": "Cam Ward",
     "Position": "QB",
     "Salary": 6100,
@@ -1385,6 +1394,15 @@
     "Opponent": "ARI"
    },
    {
+    "Player": "Brian Robinson Jr.",
+    "Position": "RB",
+    "Salary": 5500,
+    "ProjPoints": 15.04,
+    "value": 2.73,
+    "Team": "ATL",
+    "Opponent": "TB"
+   },
+   {
     "Player": "Kenneth Walker III",
     "Position": "RB",
     "Salary": 7700,
@@ -1401,6 +1419,15 @@
     "value": 2.07,
     "Team": "BAL",
     "Opponent": "CLE"
+   },
+   {
+    "Player": "Darnell Washington",
+    "Position": "TE",
+    "Salary": 3000,
+    "ProjPoints": 14.73,
+    "value": 4.91,
+    "Team": "PIT",
+    "Opponent": "CAR"
    },
    {
     "Player": "Tetairoa McMillan",
@@ -1437,36 +1464,18 @@
     "value": 2.59,
     "Team": "CLE",
     "Opponent": "BAL"
-   },
-   {
-    "Player": "Andy Dalton",
-    "Position": "QB",
-    "Salary": 4600,
-    "ProjPoints": 13.15,
-    "value": 2.86,
-    "Team": "ATL",
-    "Opponent": "TB"
-   },
-   {
-    "Player": "Patrick Mahomes",
-    "Position": "QB",
-    "Salary": 6000,
-    "ProjPoints": 13.0,
-    "value": 2.17,
-    "Team": "KC",
-    "Opponent": "SF"
-   },
-   {
-    "Player": "Rhamondre Stevenson",
-    "Position": "RB",
-    "Salary": 6300,
-    "ProjPoints": 12.99,
-    "value": 2.06,
-    "Team": "NE",
-    "Opponent": "NYJ"
    }
   ],
   "cheap_value": [
+   {
+    "Player": "Darnell Washington",
+    "Position": "TE",
+    "Salary": 3000,
+    "ProjPoints": 14.73,
+    "value": 4.91,
+    "Team": "PIT",
+    "Opponent": "CAR"
+   },
    {
     "Player": "Charlie Kolar",
     "Position": "TE",
@@ -1502,15 +1511,6 @@
     "value": 2.91,
     "Team": "BAL",
     "Opponent": "CLE"
-   },
-   {
-    "Player": "Andy Dalton",
-    "Position": "QB",
-    "Salary": 4600,
-    "ProjPoints": 13.15,
-    "value": 2.86,
-    "Team": "ATL",
-    "Opponent": "TB"
    },
    {
     "Player": "Kyle McCord",
@@ -1558,19 +1558,19 @@
     "Opponent": "NO"
    },
    {
-    "Player": "Zach Wilson",
-    "Position": "QB",
-    "Salary": 4000,
-    "ProjPoints": 10.47,
+    "Player": "Juwan Johnson",
+    "Position": "TE",
+    "Salary": 3600,
+    "ProjPoints": 9.44,
     "value": 2.62,
     "Team": "NO",
     "Opponent": "ARI"
    },
    {
-    "Player": "Juwan Johnson",
-    "Position": "TE",
-    "Salary": 3600,
-    "ProjPoints": 9.44,
+    "Player": "Zach Wilson",
+    "Position": "QB",
+    "Salary": 4000,
+    "ProjPoints": 10.47,
     "value": 2.62,
     "Team": "NO",
     "Opponent": "ARI"
@@ -1945,7 +1945,7 @@
     5100,
     "TEN",
     "LV",
-    12.2
+    24.43
    ],
    [
     "Jacoby Brissett",
@@ -2521,7 +2521,7 @@
     4800,
     "SF",
     "KC",
-    7.71
+    10.04
    ],
    [
     "Jalen McMillan",
@@ -2537,7 +2537,7 @@
     5500,
     "ATL",
     "TB",
-    7.68
+    15.04
    ],
    [
     "Jonathon Brooks",
@@ -2873,7 +2873,7 @@
     3000,
     "PIT",
     "CAR",
-    6.02
+    14.73
    ],
    [
     "Xavier Worthy",
@@ -3601,13 +3601,27 @@
    "Drake London": 1,
    "Mike Evans": 1,
    "Deebo Samuel Sr.": 1,
-   "Carnell Tate": 1
+   "Carnell Tate": 1,
+   "Pat Freiermuth": 1,
+   "Michael Mayer": 1,
+   "Jalen Reagor": 1,
+   "Kedon Slovis": 1,
+   "Austin Hooper": 1,
+   "Evan Hull": 1,
+   "Carlos Washington Jr.": 1,
+   "Gregory Desrosiers": 1,
+   "Darren Waller": 1,
+   "Bucky Irving": 1
   },
   "flags": {
    "TEN@LV": [
     [
      "red",
-     "TATE OUT"
+     "TATE + MAYER OUT"
+    ],
+    [
+     "green",
+     "AYOMANOR 24.43"
     ],
     [
      "green",
@@ -3621,23 +3635,31 @@
     ],
     [
      "green",
-     "SF FUNNELS CMC / KITTLE"
+     "ALLEN 10.04 · CMC/KITTLE FUNNEL"
     ]
    ],
    "CAR@PIT": [
     [
+     "red",
+     "FREIERMUTH OUT"
+    ],
+    [
      "green",
-     "HUBBARD + YOUNG Q-FREE"
+     "WASHINGTON 14.73 TE1"
+    ],
+    [
+     "green",
+     "COKER ACTIVE"
     ]
    ],
    "ARI@NO": [
     [
      "red",
-     "SHOUGH OUT"
+     "SHOUGH + SLOVIS OUT"
     ],
     [
-     "amber",
-     "SLOVIS Q \u00b7 WON'T START"
+     "green",
+     "BECK CONFIRMED QB"
     ]
    ],
    "TB@ATL": [
@@ -3646,18 +3668,30 @@
      "BIJAN / LONDON / BUCKY OUT"
     ],
     [
-     "green",
-     "TUCKER TB LEAD"
+     "amber",
+     "DALTON BENCHED · JONES STARTS"
     ],
     [
      "green",
-     "PITTS CLEARED"
+     "B. ROBINSON 15.04 LEAD"
+    ],
+    [
+     "red",
+     "HOOPER INACTIVE"
     ]
    ],
    "LAC@MIA": [
     [
+     "green",
+     "NJOKU ACTIVE"
+    ],
+    [
+     "red",
+     "WALLER INACTIVE"
+    ],
+    [
      "amber",
-     "MIA QB ROLE CHECK SUN"
+     "VIDAL ACTIVE · NO NUMBER"
     ]
    ],
    "CLE@BAL": [
@@ -3672,27 +3706,43 @@
      "MAYE OUT"
     ],
     [
-     "amber",
-     "STEVENSON NEW Q \u00b7 UNDISCOUNTED"
+     "green",
+     "STEVENSON + DEVITO ACTIVE"
     ]
    ]
   },
   "ptag": {
+   "Elic Ayomanor": [
+    "green",
+    "24.43 · TATE OUT"
+   ],
+   "Darnell Washington": [
+    "green",
+    "14.73 · TE1"
+   ],
+   "Brian Robinson Jr.": [
+    "green",
+    "15.04 · ATL LEAD"
+   ],
+   "Keenan Allen": [
+    "green",
+    "10.04 · SF WR1"
+   ],
+   "Andy Dalton": [
+    "red",
+    "BENCHED · JONES STARTS"
+   ],
+   "Rhamondre Stevenson": [
+    "green",
+    "ACTIVE SUN"
+   ],
    "Brock Bowers": [
     "green",
     "CLEARED SAT"
    ],
-   "Rhamondre Stevenson": [
-    "amber",
-    "Q \u00b7 UNDISCOUNTED"
-   ],
    "Kyle Pitts Sr.": [
     "green",
     "CLEARED SAT"
-   ],
-   "Drake London": [
-    "red",
-    "OUT"
    ],
    "Sean Tucker": [
     "green",
@@ -3716,110 +3766,110 @@
     "RETRACTABLE"
    ],
    "CLE@BAL": [
-    "49\u00b0 \u00b7 6 mph"
+    "43° · 4 mph"
    ],
    "LAC@MIA": [
-    "78\u00b0 \u00b7 8 mph"
+    "80° · 7 mph"
    ],
    "ARI@NO": [
     "DOME"
    ],
    "NE@NYJ": [
-    "49\u00b0 \u00b7 4 mph"
+    "46° · 2 mph"
    ],
    "CAR@PIT": [
-    "43\u00b0 \u00b7 6 mph"
+    "47° · 6 mph"
    ],
    "TEN@LV": [
     "DOME"
    ],
    "SF@KC": [
-    "42\u00b0 \u00b7 5 mph"
+    "45° · 3 mph"
    ]
   },
   "move": {
-   "TEN@LV": "LV 27.0",
-   "SF@KC": "SF 24.8",
+   "TEN@LV": "LV 27.3",
+   "SF@KC": "SF 25.0",
    "CAR@PIT": "CAR 22.8",
-   "ARI@NO": "NO 25.3",
-   "TB@ATL": "TB 22.8",
-   "LAC@MIA": "LAC 23.0",
-   "CLE@BAL": "BAL 21.8",
-   "NE@NYJ": "NYJ 21.0"
+   "ARI@NO": "NO 26.0",
+   "TB@ATL": "TB 22.0",
+   "LAC@MIA": "LAC 23.5",
+   "CLE@BAL": "BAL 22.5",
+   "NE@NYJ": "NYJ 21.8"
   },
   "gc": {
    "TEN@LV": {
     "tier": "yes",
-    "tl": "YES \u00b7 TARGET \u00b7 51.5 WED \u00b7 LV IMPLIED 27.0",
+    "tl": "YES · TARGET · 51.5 SUN · LV IMPLIED 27.3",
     "v": [
-     "Ward 20.69 tops the slate. ",
-     "Pollard with him, dome."
+     "Ayomanor 24.43 tops the slate. ",
+     "Ward + Pollard with him, dome."
     ],
     "stack": "TEN",
-    "trap": "Tate OUT Saturday; Bowers cleared at 11.68. WR leak vs TEN +27.2 is stale Nov 22.",
-    "cheap": "Ridley $3,600 / 11.11 \u00b7 3.09/1k \u2014 EMERGING, snap-confirmed."
+    "trap": "Tate + Mayer OUT Sunday; Bowers cleared at 11.68. Late inactive lists ~2:05 PM CT. WR leak vs TEN stale Nov 22.",
+    "cheap": "Ridley $3,600 / 11.11 · 3.09/1k — EMERGING, snap-confirmed."
    },
    "SF@KC": {
     "tier": "yes",
-    "tl": "YES \u00b7 TARGET \u00b7 46.5 WED \u00b7 SF IMPLIED 24.8",
+    "tl": "YES · TARGET · 47.5 SUN · SF IMPLIED 25.0",
     "v": [
      "Purdy + CMC. ",
      "Kittle the catcher."
     ],
     "stack": "SF",
-    "trap": "Deebo + Evans OUT Saturday \u2014 SF funnels to CMC + Kittle. Walker 14.92 bring-back, Mahomes only 13.00.",
-    "cheap": "No cheap ceiling here \u2014 Allen $4,800 / 7.71 is the thinnest door."
+    "trap": "Deebo + Evans OUT — SF funnels to CMC + Kittle, Allen 10.04 WR1. Walker 14.92 bring-back, Mahomes only 13.00. Late lists ~2:25 PM CT.",
+    "cheap": "Allen $4,800 / 10.04 · 2.09/1k — the cheap door now."
    },
    "CAR@PIT": {
     "tier": "yes",
-    "tl": "YES \u00b7 TARGET \u00b7 42.5 WED \u00b7 CAR IMPLIED 22.8",
+    "tl": "YES · TARGET · 42.5 SUN · CAR IMPLIED 22.8",
     "v": [
      "Young + Hubbard + McMillan. ",
      "PIT implied 19.8."
     ],
     "stack": "CAR",
-    "trap": "Trap: Metcalf 11.57 is the only PIT door \u2014 Howard 9.64 at QB caps the bring-back. PIT leaks stale Nov 22.",
-    "cheap": "Tremble $4,400 / 11.46 \u00b7 2.60/1k."
+    "trap": "Freiermuth OUT Sunday — Washington 14.73 is PIT's door; Howard 9.64 confirmed QB caps the bring-back. Coker active. PIT leaks stale Nov 22.",
+    "cheap": "Washington $3,000 / 14.73 · 4.91/1k — slate-best value."
    },
    "ARI@NO": {
     "tier": "play",
-    "tl": "PLAYABLE \u00b7 44.5 WED \u00b7 NO IMPLIED 25.3 \u00b7 DOME",
+    "tl": "PLAYABLE · 44.5 SUN · NO IMPLIED 26.0 · DOME",
     "v": [
      "Rattler + Olave. ",
      "Etienne with them."
     ],
     "stack": "NO",
-    "trap": "Trap: Slovis Q won't start \u2014 Beck 11.87 is the ARI QB. Shough out for NO, Rattler's job is clean.",
-    "cheap": "Virgil $4,300 / 11.39 \u00b7 Juwan Johnson $3,600 / 9.44."
+    "trap": "Slovis OUT, Beck 11.87 confirmed ARI QB. Shough out for NO, Rattler's job is clean.",
+    "cheap": "Virgil $4,300 / 11.39 · Juwan Johnson $3,600 / 9.44."
    },
    "TB@ATL": {
     "tier": "play",
-    "tl": "PLAYABLE \u00b7 GATE-HEAVY \u00b7 42.5 WED",
+    "tl": "PLAYABLE · GATE-HEAVY · 41 SUN · TB IMPLIED 22.0",
     "v": [
      "Mayfield + Tucker. ",
      "ATL gutted."
     ],
     "stack": "TB",
-    "trap": "Bijan/London/Bucky OUT Saturday. Tucker is TB's lead back; Pitts cleared is ATL's door.",
-    "cheap": "Hurst $4,400 / 11.91 \u00b7 2.71/1k."
+    "trap": "Bijan/London/Bucky OUT, Hooper inactive scratch. Dalton BENCHED — Daniel Jones starts, no number; do not play Dalton 13.15. B. Robinson 15.04 lead, Pitts cleared.",
+    "cheap": "Hurst $4,400 / 11.91 · 2.71/1k."
    },
    "LAC@MIA": {
     "tier": "play",
-    "tl": "PLAYABLE \u00b7 ONE ANGLE \u00b7 41.5 WED \u00b7 MIA IMPLIED 18.5",
+    "tl": "PLAYABLE · ONE ANGLE · 42.5 SUN · LAC IMPLIED 23.5",
     "v": [
      "Herbert alone. ",
      "MIA implied slate-low."
     ],
     "stack": "LAC",
-    "trap": "Trap: Willis 11.59 with McCord 11.13 right behind him \u2014 MIA QB role check Sunday before any MIA piece.",
-    "cheap": "Kolar $2,800 / 9.20 \u00b7 3.29/1k \u2014 best sub-$5K value, PROVEN."
+    "trap": "Njoku active, Waller inactive, Vidal active with no number. Willis 11.59 with McCord 11.13 behind him — MIA QB role check before any MIA piece.",
+    "cheap": "Kolar $2,800 / 9.20 · 3.29/1k — best sub-$5K value, PROVEN."
    },
    "CLE@BAL": {
     "tier": "fade",
-    "tl": "FADE / GATE \u00b7 40.5 WED \u00b7 LAMAR IR",
+    "tl": "FADE / GATE · 42 SUN · LAMAR IR",
     "v": [
      "Flowers or pass. ",
-     "40.5 floor."
+     "42 floor."
     ],
     "stack": "BAL",
     "trap": "Trap: Lamar IR, Brissett 12.13 caps BAL; Sanders 13.49 + Fannin 11.87 is the whole CLE door.",
@@ -3827,14 +3877,14 @@
    },
    "NE@NYJ": {
     "tier": "fade",
-    "tl": "FADE / GATE \u00b7 40.5 WED \u00b7 MAYE OUT",
+    "tl": "FADE / GATE · 41 SUN · MAYE OUT",
     "v": [
-     "40.5 floor. ",
-     "Stevenson gate on top."
+     "41 floor. ",
+     "Stevenson cleared."
     ],
     "stack": "NYJ",
-    "trap": "Trap: Maye out, DeVito 12.59; Stevenson 12.99 is a new Q the bake never discounted \u2014 do not build on it blind.",
-    "cheap": "Raridon $3,000 / 8.91 \u00b7 Jets DST $2,600 / 9.45."
+    "trap": "Maye out, DeVito 12.59 confirmed starter; Stevenson 12.99 ACTIVE Sunday — gate cleared, number stands.",
+    "cheap": "Raridon $3,000 / 8.91 · Jets DST $2,600 / 9.45."
    }
   },
   "core_slots": [
@@ -3842,84 +3892,133 @@
    "Tony Pollard",
    "Christian McCaffrey",
    "Chris Olave",
+   "Elic Ayomanor",
    null,
    null,
    null,
-   "Chuba Hubbard",
    null
   ],
   "gates": {
    "cleared": [
+    "Ayomanor 24.43",
     "Ward 20.69",
     "Pollard 17.90",
     "CMC 18.08",
-    "Hubbard 17.60",
     "Olave 15.07",
-    "Bowers \u2713 cleared",
-    "Pitts \u2713 cleared",
-    "Tucker TB lead",
-    "Kittle funnel"
+    "Washington 14.73",
+    "B. Robinson 15.04",
+    "Stevenson ✓ active",
+    "Coker ✓ active",
+    "DeVito ✓ starts",
+    "Njoku ✓ active",
+    "Bowers ✓ cleared",
+    "Pitts ✓ cleared"
    ],
    "rows": [
     [
      "Bijan Robinson",
-     "OUT SAT \u00b7 ATL GUTTED",
+     "OUT · B. ROBINSON 15.04 LEAD",
      "red"
     ],
     [
      "Drake London",
-     "OUT SAT \u00b7 PITTS CLEARED",
+     "OUT · PITTS CLEARED",
      "red"
     ],
     [
      "Bucky Irving",
-     "OUT SAT \u00b7 TUCKER TB LEAD",
+     "OUT · TUCKER TB LEAD",
      "red"
     ],
     [
      "Mike Evans",
-     "OUT SAT \u00b7 SF FUNNEL",
+     "OUT · ALLEN 10.04 SF WR1",
      "red"
     ],
     [
      "Deebo Samuel Sr.",
-     "OUT SAT \u00b7 CMC/KITTLE",
+     "OUT · CMC/KITTLE FUNNEL",
      "red"
     ],
     [
      "Carnell Tate",
-     "OUT SAT \u00b7 AYOMANOR/RIDLEY",
+     "OUT · AYOMANOR 24.43",
      "red"
     ],
     [
-     "Brock Bowers",
-     "CLEARED SAT \u00b7 11.68 FULL-GO",
-     "green"
+     "Pat Freiermuth",
+     "OUT SUN · WASHINGTON 14.73 TE1",
+     "red"
     ],
     [
-     "Kyle Pitts Sr.",
-     "CLEARED SAT \u00b7 8.96",
-     "green"
+     "Michael Mayer",
+     "OUT SUN · LV TE VACATED",
+     "red"
+    ],
+    [
+     "Austin Hooper",
+     "INACTIVE 11 AM · HEALTHY SCRATCH",
+     "red"
+    ],
+    [
+     "Darren Waller",
+     "INACTIVE 11 AM",
+     "red"
+    ],
+    [
+     "Kedon Slovis",
+     "OUT · BECK 11.87 CONFIRMED",
+     "red"
+    ],
+    [
+     "Andy Dalton",
+     "BENCHED · DANIEL JONES STARTS (NO NUMBER)",
+     "amber"
     ],
     [
      "Rhamondre Stevenson",
-     "Q \u00b7 12.99 UNDISCOUNTED",
+     "ACTIVE SUN · 12.99 STANDS",
+     "green"
+    ],
+    [
+     "Jalen Coker",
+     "ACTIVE SUN · 9.32 STANDS",
+     "green"
+    ],
+    [
+     "Tommy DeVito",
+     "ACTIVE SUN · NE STARTER 12.59",
+     "green"
+    ],
+    [
+     "David Njoku",
+     "ACTIVE SUN · 7.55 STANDS",
+     "green"
+    ],
+    [
+     "Kimani Vidal",
+     "ACTIVE · NEEDS-BUILD, NO NUMBER",
      "amber"
     ],
     [
      "Lamar Jackson",
-     "IR \u00b7 Brissett 12.13 BAL",
+     "IR · Brissett 12.13 BAL",
      "red"
     ],
     [
      "Drake Maye",
-     "OUT \u00b7 DeVito 12.59 NE",
+     "OUT · DeVito 12.59 NE",
      "red"
     ],
     [
      "Tyler Shough",
-     "OUT \u00b7 Rattler 17.43 NO",
+     "OUT · Rattler 17.43 NO",
      "red"
+    ],
+    [
+     "Late games TEN@LV · SF@KC",
+     "INACTIVE LISTS ~2:05-2:25 PM CT · OUTS ALREADY EXCLUDED, NO LATE Q GATES",
+     "amber"
     ]
    ]
   }
@@ -5446,7 +5545,7 @@
    "GB@CHI": [
     [
      "amber",
-     "WIND 20 MPH \u00b7 PASSING DISCOUNTED"
+     "WIND 20 MPH · PASSING DISCOUNTED"
     ],
     [
      "amber",
@@ -5470,7 +5569,7 @@
    "LAR@SEA": [
     [
      "red",
-     "ADAMS + PUKA IR \u00b7 EXCLUDED"
+     "ADAMS + PUKA IR · EXCLUDED"
     ],
     [
      "amber",
@@ -5485,15 +5584,15 @@
   "ptag": {
    "Christian Watson": [
     "amber",
-    "Q \u00b7 HALVED"
+    "Q · HALVED"
    ],
    "Josh Jacobs": [
     "amber",
-    "Q \u00b7 HALVED"
+    "Q · HALVED"
    ],
    "Zach Charbonnet": [
     "amber",
-    "Q \u00b7 HALVED"
+    "Q · HALVED"
    ],
    "Matthew Stafford": [
     "red",
@@ -5505,7 +5604,7 @@
    ],
    "Jackson Hawes": [
     "amber",
-    "PRAYER \u00b7 THIN ROLE"
+    "PRAYER · THIN ROLE"
    ]
   },
   "wx": {
@@ -5520,42 +5619,42 @@
   },
   "short": {
    "BUF@DEN": "ALLEN + COOK + BRYANT Q-FREE",
-   "GB@CHI": "WIND 20 MPH \u00b7 WATSON/JACOBS Q HALVED",
-   "LAR@SEA": "ADAMS + PUKA IR \u00b7 STAFFORD TRAP"
+   "GB@CHI": "WIND 20 MPH · WATSON/JACOBS Q HALVED",
+   "LAR@SEA": "ADAMS + PUKA IR · STAFFORD TRAP"
   },
   "gc": {
    "BUF@DEN": {
     "tier": "yes",
-    "tl": "YES \u00b7 TARGET \u00b7 52.5 THU \u00b7 BUF IMPLIED 27.75",
+    "tl": "YES · TARGET · 52.5 THU · BUF IMPLIED 27.75",
     "v": [
      "Allen + Cook. ",
      "Bryant bring-back."
     ],
     "stack": "BUF",
     "trap": "Trap: QB/TE leaks vs DEN (+6.7/+11.4) stale Nov 22. Nix 17.07 is the other QB door, not both.",
-    "cheap": "Waddle $4,900 / 10.88 \u00b7 Hawes $2,500 TE dart vs DEN leak \u2014 PRAYER role, flagged."
+    "cheap": "Waddle $4,900 / 10.88 · Hawes $2,500 TE dart vs DEN leak — PRAYER role, flagged."
    },
    "GB@CHI": {
     "tier": "play",
-    "tl": "PLAYABLE \u00b7 48.5 THU \u00b7 CHI IMPLIED 26.0 \u00b7 WIND 20",
+    "tl": "PLAYABLE · 48.5 THU · CHI IMPLIED 26.0 · WIND 20",
     "v": [
      "Love + Golden. ",
      "Wind caps it."
     ],
     "stack": "GB",
-    "trap": "Trap: 20 mph wind already discounts passing \u2014 recheck Fri AM. Watson/Jacobs sit \u2192 Golden + Brooks absorb.",
-    "cheap": "Raymond $3,600 / 8.51 \u00b7 2.36/1k \u00b7 Loveland TE vs GB leak +2.6 stale."
+    "trap": "Trap: 20 mph wind already discounts passing — recheck Fri AM. Watson/Jacobs sit → Golden + Brooks absorb.",
+    "cheap": "Raymond $3,600 / 8.51 · 2.36/1k · Loveland TE vs GB leak +2.6 stale."
    },
    "LAR@SEA": {
     "tier": "fade",
-    "tl": "FADE / GATE \u00b7 38.5 THU \u00b7 LAR IMPLIED 17.5",
+    "tl": "FADE / GATE · 38.5 THU · LAR IMPLIED 17.5",
     "v": [
      "Corum or JSN. ",
      "38.5 floor."
     ],
     "stack": "SEA",
-    "trap": "Trap: Adams + Puka IR \u2014 Stafford 8.87 is a trap. Charbonnet Q halved; Wilson 8.63 absorbs.",
-    "cheap": "Parkinson $3,500 / 7.30 \u2014 cheap ceiling: proven touches, TE leak vs SEA +2.3 stale."
+    "trap": "Trap: Adams + Puka IR — Stafford 8.87 is a trap. Charbonnet Q halved; Wilson 8.63 absorbs.",
+    "cheap": "Parkinson $3,500 / 7.30 — cheap ceiling: proven touches, TE leak vs SEA +2.3 stale."
    }
   },
   "core_slots": [
@@ -5585,56 +5684,56 @@
    "rows": [
     [
      "Davante Adams",
-     "IR \u00b7 EXCLUDED FROM BAKE",
+     "IR · EXCLUDED FROM BAKE",
      "red"
     ],
     [
      "Puka Nacua",
-     "IR \u00b7 EXCLUDED FROM BAKE",
+     "IR · EXCLUDED FROM BAKE",
      "red"
     ],
     [
      "Cole Kmet",
-     "IR \u00b7 EXCLUDED",
+     "IR · EXCLUDED",
      "red"
     ],
     [
      "Tucker Kraft",
-     "IR \u00b7 EXCLUDED",
+     "IR · EXCLUDED",
      "red"
     ],
     [
      "Luke Musgrave",
-     "OUT \u00b7 EXCLUDED",
+     "OUT · EXCLUDED",
      "red"
     ],
     [
      "Christian Watson",
-     "Q \u00b7 HALVED 8.01 \u00b7 GOLDEN ABSORBS",
+     "Q · HALVED 8.01 · GOLDEN ABSORBS",
      "amber"
     ],
     [
      "Josh Jacobs",
-     "Q \u00b7 HALVED 6.20 \u00b7 BROOKS ABSORBS",
+     "Q · HALVED 6.20 · BROOKS ABSORBS",
      "amber"
     ],
     [
      "Zach Charbonnet",
-     "Q \u00b7 HALVED 6.08 \u00b7 WILSON ABSORBS",
+     "Q · HALVED 6.08 · WILSON ABSORBS",
      "amber"
     ],
     [
      "Chicago wind",
-     "20 MPH AT KICKOFF \u00b7 RECHECK FRI AM",
+     "20 MPH AT KICKOFF · RECHECK FRI AM",
      "amber"
     ],
     [
      "Matthew Stafford",
-     "TRAP \u00b7 8.87 \u00b7 LAR IMPLIED 17.5",
+     "TRAP · 8.87 · LAR IMPLIED 17.5",
      "amber"
     ]
    ]
   },
-  "stamp": "Thu bake \u00b7 Fri 25"
+  "stamp": "Thu bake · Fri 25"
  }
 }
