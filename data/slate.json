@@ -1,0 +1,5640 @@
+{
+ "version": "w16-2026-12-26-sat-gates",
+ "stamp": "Wed bake \u00b7 Sat gates",
+ "sun": {
+  "games": [
+   {
+    "game": "TB@ATL",
+    "total": 42.5,
+    "sides": {
+     "TB": [
+      {
+       "Player": "Baker Mayfield",
+       "Position": "QB",
+       "Salary": 5500,
+       "ProjPoints": 16.48,
+       "value": 3.0
+      },
+      {
+       "Player": "Ted Hurst III",
+       "Position": "WR",
+       "Salary": 4400,
+       "ProjPoints": 11.91,
+       "value": 2.71
+      },
+      {
+       "Player": "Sean Tucker",
+       "Position": "RB",
+       "Salary": 5900,
+       "ProjPoints": 11.59,
+       "value": 1.96
+      },
+      {
+       "Player": "Jalon Daniels",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.56,
+       "value": 2.39
+      },
+      {
+       "Player": "Emeka Egbuka",
+       "Position": "WR",
+       "Salary": 4900,
+       "ProjPoints": 8.99,
+       "value": 1.83
+      },
+      {
+       "Player": "Cade Otton",
+       "Position": "TE",
+       "Salary": 3800,
+       "ProjPoints": 8.9,
+       "value": 2.34
+      }
+     ],
+     "ATL": [
+      {
+       "Player": "Andy Dalton",
+       "Position": "QB",
+       "Salary": 4600,
+       "ProjPoints": 13.15,
+       "value": 2.86
+      },
+      {
+       "Player": "Kyle Pitts Sr.",
+       "Position": "TE",
+       "Salary": 4300,
+       "ProjPoints": 8.96,
+       "value": 2.08
+      },
+      {
+       "Player": "Drake London",
+       "Position": "WR",
+       "Salary": 6400,
+       "ProjPoints": 8.3,
+       "value": 1.3
+      },
+      {
+       "Player": "Brian Robinson Jr.",
+       "Position": "RB",
+       "Salary": 5500,
+       "ProjPoints": 7.68,
+       "value": 1.4
+      },
+      {
+       "Player": "Jahan Dotson",
+       "Position": "WR",
+       "Salary": 3900,
+       "ProjPoints": 7.52,
+       "value": 1.93
+      },
+      {
+       "Player": "Falcons",
+       "Position": "DST",
+       "Salary": 2500,
+       "ProjPoints": 7.44,
+       "value": 2.98
+      }
+     ]
+    },
+    "leaks_against": {
+     "TB": {
+      "QB": {
+       "season": 14.0,
+       "recent": 9.4,
+       "delta": -4.5,
+       "trend": "SHRINKING"
+      },
+      "RB": {
+       "season": 15.8,
+       "recent": 7.8,
+       "delta": -7.9,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 30.0,
+       "recent": 30.9,
+       "delta": 0.9,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 14.7,
+       "recent": 9.1,
+       "delta": -5.6,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 74.4,
+       "recent": 57.3,
+       "delta": -17.1,
+       "trend": "SHRINKING"
+      }
+     },
+     "ATL": {
+      "QB": {
+       "season": 20.2,
+       "recent": 23.1,
+       "delta": 3.0,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 28.4,
+       "recent": 31.8,
+       "delta": 3.4,
+       "trend": "GROWING"
+      },
+      "WR": {
+       "season": 36.6,
+       "recent": 38.9,
+       "delta": 2.2,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 12.7,
+       "recent": 4.7,
+       "delta": -8.0,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 97.9,
+       "recent": 98.5,
+       "delta": 0.6,
+       "trend": "stable"
+      }
+     }
+    }
+   },
+   {
+    "game": "CLE@BAL",
+    "total": 40.5,
+    "sides": {
+     "CLE": [
+      {
+       "Player": "Shedeur Sanders",
+       "Position": "QB",
+       "Salary": 5200,
+       "ProjPoints": 13.49,
+       "value": 2.59
+      },
+      {
+       "Player": "Harold Fannin Jr.",
+       "Position": "TE",
+       "Salary": 5600,
+       "ProjPoints": 11.87,
+       "value": 2.12
+      },
+      {
+       "Player": "KC Concepcion Jr.",
+       "Position": "WR",
+       "Salary": 5300,
+       "ProjPoints": 11.83,
+       "value": 2.23
+      },
+      {
+       "Player": "Raheim Sanders",
+       "Position": "RB",
+       "Salary": 5000,
+       "ProjPoints": 9.65,
+       "value": 1.93
+      },
+      {
+       "Player": "Dillon Gabriel",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.31,
+       "value": 2.33
+      },
+      {
+       "Player": "Dylan Sampson",
+       "Position": "RB",
+       "Salary": 5400,
+       "ProjPoints": 8.91,
+       "value": 1.65
+      }
+     ],
+     "BAL": [
+      {
+       "Player": "Zay Flowers",
+       "Position": "WR",
+       "Salary": 7200,
+       "ProjPoints": 14.89,
+       "value": 2.07
+      },
+      {
+       "Player": "Jacoby Brissett",
+       "Position": "QB",
+       "Salary": 4800,
+       "ProjPoints": 12.13,
+       "value": 2.53
+      },
+      {
+       "Player": "Justice Hill",
+       "Position": "RB",
+       "Salary": 5200,
+       "ProjPoints": 10.68,
+       "value": 2.05
+      },
+      {
+       "Player": "Derrick Henry",
+       "Position": "RB",
+       "Salary": 6200,
+       "ProjPoints": 10.59,
+       "value": 1.71
+      },
+      {
+       "Player": "Ravens",
+       "Position": "DST",
+       "Salary": 2900,
+       "ProjPoints": 9.21,
+       "value": 3.18
+      },
+      {
+       "Player": "Joe Fagnano",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.41,
+       "value": 2.1
+      }
+     ]
+    },
+    "leaks_against": {
+     "CLE": {
+      "QB": {
+       "season": 15.6,
+       "recent": 15.7,
+       "delta": 0.1,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 21.4,
+       "recent": 23.8,
+       "delta": 2.4,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 32.0,
+       "recent": 29.4,
+       "delta": -2.6,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 14.2,
+       "recent": 15.2,
+       "delta": 1.0,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 83.2,
+       "recent": 84.2,
+       "delta": 0.9,
+       "trend": "stable"
+      }
+     },
+     "BAL": {
+      "QB": {
+       "season": 17.8,
+       "recent": 19.1,
+       "delta": 1.2,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 20.4,
+       "recent": 24.6,
+       "delta": 4.2,
+       "trend": "GROWING"
+      },
+      "WR": {
+       "season": 33.5,
+       "recent": 23.9,
+       "delta": -9.6,
+       "trend": "SHRINKING"
+      },
+      "TE": {
+       "season": 13.0,
+       "recent": 14.3,
+       "delta": 1.3,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 84.8,
+       "recent": 81.9,
+       "delta": -2.9,
+       "trend": "stable"
+      }
+     }
+    }
+   },
+   {
+    "game": "LAC@MIA",
+    "total": 41.5,
+    "sides": {
+     "LAC": [
+      {
+       "Player": "Justin Herbert",
+       "Position": "QB",
+       "Salary": 5600,
+       "ProjPoints": 16.38,
+       "value": 2.92
+      },
+      {
+       "Player": "Omarion Hampton",
+       "Position": "RB",
+       "Salary": 6100,
+       "ProjPoints": 11.47,
+       "value": 1.88
+      },
+      {
+       "Player": "Ladd McConkey",
+       "Position": "WR",
+       "Salary": 6100,
+       "ProjPoints": 10.91,
+       "value": 1.79
+      },
+      {
+       "Player": "Quentin Johnston",
+       "Position": "WR",
+       "Salary": 4600,
+       "ProjPoints": 10.8,
+       "value": 2.35
+      },
+      {
+       "Player": "Charlie Kolar",
+       "Position": "TE",
+       "Salary": 2800,
+       "ProjPoints": 9.2,
+       "value": 3.29
+      },
+      {
+       "Player": "Chargers",
+       "Position": "DST",
+       "Salary": 3000,
+       "ProjPoints": 8.82,
+       "value": 2.94
+      }
+     ],
+     "MIA": [
+      {
+       "Player": "Malik Willis",
+       "Position": "QB",
+       "Salary": 5000,
+       "ProjPoints": 11.59,
+       "value": 2.32
+      },
+      {
+       "Player": "Kyle McCord",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 11.13,
+       "value": 2.78
+      },
+      {
+       "Player": "Caleb Douglas",
+       "Position": "WR",
+       "Salary": 4400,
+       "ProjPoints": 8.17,
+       "value": 1.86
+      },
+      {
+       "Player": "Dolphins",
+       "Position": "DST",
+       "Salary": 2200,
+       "ProjPoints": 7.78,
+       "value": 3.54
+      },
+      {
+       "Player": "Greg Dulcich",
+       "Position": "TE",
+       "Salary": 3200,
+       "ProjPoints": 6.81,
+       "value": 2.13
+      },
+      {
+       "Player": "Jalen Tolbert",
+       "Position": "WR",
+       "Salary": 3000,
+       "ProjPoints": 6.01,
+       "value": 2.0
+      }
+     ]
+    },
+    "leaks_against": {
+     "LAC": {
+      "QB": {
+       "season": 17.5,
+       "recent": 21.5,
+       "delta": 4.0,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 23.9,
+       "recent": 22.4,
+       "delta": -1.6,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 36.8,
+       "recent": 49.1,
+       "delta": 12.3,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 11.3,
+       "recent": 11.4,
+       "delta": 0.1,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 89.6,
+       "recent": 104.4,
+       "delta": 14.8,
+       "trend": "GROWING"
+      }
+     },
+     "MIA": {
+      "QB": {
+       "season": 17.5,
+       "recent": 12.0,
+       "delta": -5.5,
+       "trend": "SHRINKING"
+      },
+      "RB": {
+       "season": 26.2,
+       "recent": 20.0,
+       "delta": -6.3,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 25.4,
+       "recent": 27.6,
+       "delta": 2.2,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 16.5,
+       "recent": 6.2,
+       "delta": -10.3,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 85.7,
+       "recent": 65.8,
+       "delta": -19.9,
+       "trend": "SHRINKING"
+      }
+     }
+    }
+   },
+   {
+    "game": "ARI@NO",
+    "total": 44.5,
+    "sides": {
+     "ARI": [
+      {
+       "Player": "Trey McBride",
+       "Position": "TE",
+       "Salary": 6500,
+       "ProjPoints": 12.49,
+       "value": 1.92
+      },
+      {
+       "Player": "Carson Beck",
+       "Position": "QB",
+       "Salary": 4700,
+       "ProjPoints": 11.87,
+       "value": 2.53
+      },
+      {
+       "Player": "Harrison Wallace III",
+       "Position": "WR",
+       "Salary": 4700,
+       "ProjPoints": 11.51,
+       "value": 2.45
+      },
+      {
+       "Player": "Reggie Virgil",
+       "Position": "WR",
+       "Salary": 4300,
+       "ProjPoints": 11.39,
+       "value": 2.65
+      },
+      {
+       "Player": "Tyler Allgeier",
+       "Position": "RB",
+       "Salary": 5100,
+       "ProjPoints": 11.36,
+       "value": 2.23
+      },
+      {
+       "Player": "Cardinals",
+       "Position": "DST",
+       "Salary": 2400,
+       "ProjPoints": 7.17,
+       "value": 2.99
+      }
+     ],
+     "NO": [
+      {
+       "Player": "Spencer Rattler",
+       "Position": "QB",
+       "Salary": 5300,
+       "ProjPoints": 17.43,
+       "value": 3.29
+      },
+      {
+       "Player": "Chris Olave",
+       "Position": "WR",
+       "Salary": 6900,
+       "ProjPoints": 15.07,
+       "value": 2.18
+      },
+      {
+       "Player": "Travis Etienne Jr.",
+       "Position": "RB",
+       "Salary": 5800,
+       "ProjPoints": 13.72,
+       "value": 2.37
+      },
+      {
+       "Player": "Zach Wilson",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 10.47,
+       "value": 2.62
+      },
+      {
+       "Player": "Juwan Johnson",
+       "Position": "TE",
+       "Salary": 3600,
+       "ProjPoints": 9.44,
+       "value": 2.62
+      },
+      {
+       "Player": "Devaughn Vele",
+       "Position": "WR",
+       "Salary": 4200,
+       "ProjPoints": 9.31,
+       "value": 2.22
+      }
+     ]
+    },
+    "leaks_against": {
+     "ARI": {
+      "QB": {
+       "season": 21.2,
+       "recent": 17.7,
+       "delta": -3.5,
+       "trend": "SHRINKING"
+      },
+      "RB": {
+       "season": 23.1,
+       "recent": 23.5,
+       "delta": 0.4,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 32.7,
+       "recent": 28.5,
+       "delta": -4.1,
+       "trend": "SHRINKING"
+      },
+      "TE": {
+       "season": 16.2,
+       "recent": 14.9,
+       "delta": -1.2,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 93.1,
+       "recent": 84.7,
+       "delta": -8.4,
+       "trend": "SHRINKING"
+      }
+     },
+     "NO": {
+      "QB": {
+       "season": 17.2,
+       "recent": 15.4,
+       "delta": -1.8,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 30.6,
+       "recent": 25.2,
+       "delta": -5.3,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 29.2,
+       "recent": 25.1,
+       "delta": -4.1,
+       "trend": "SHRINKING"
+      },
+      "TE": {
+       "season": 16.4,
+       "recent": 12.7,
+       "delta": -3.7,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 93.3,
+       "recent": 78.4,
+       "delta": -15.0,
+       "trend": "SHRINKING"
+      }
+     }
+    }
+   },
+   {
+    "game": "NE@NYJ",
+    "total": 40.5,
+    "sides": {
+     "NE": [
+      {
+       "Player": "Rhamondre Stevenson",
+       "Position": "RB",
+       "Salary": 6300,
+       "ProjPoints": 12.99,
+       "value": 2.06
+      },
+      {
+       "Player": "Tommy DeVito",
+       "Position": "QB",
+       "Salary": 5100,
+       "ProjPoints": 12.59,
+       "value": 2.47
+      },
+      {
+       "Player": "Behren Morton",
+       "Position": "QB",
+       "Salary": 4600,
+       "ProjPoints": 11.02,
+       "value": 2.4
+      },
+      {
+       "Player": "Eli Raridon",
+       "Position": "TE",
+       "Salary": 3000,
+       "ProjPoints": 8.91,
+       "value": 2.97
+      },
+      {
+       "Player": "Hunter Henry",
+       "Position": "TE",
+       "Salary": 4000,
+       "ProjPoints": 8.67,
+       "value": 2.17
+      },
+      {
+       "Player": "DeMario Douglas",
+       "Position": "WR",
+       "Salary": 4800,
+       "ProjPoints": 7.89,
+       "value": 1.64
+      }
+     ],
+     "NYJ": [
+      {
+       "Player": "Geno Smith",
+       "Position": "QB",
+       "Salary": 5400,
+       "ProjPoints": 12.47,
+       "value": 2.31
+      },
+      {
+       "Player": "Garrett Wilson",
+       "Position": "WR",
+       "Salary": 6000,
+       "ProjPoints": 12.09,
+       "value": 2.02
+      },
+      {
+       "Player": "Braelon Allen",
+       "Position": "RB",
+       "Salary": 5600,
+       "ProjPoints": 10.62,
+       "value": 1.9
+      },
+      {
+       "Player": "Cade Klubnik",
+       "Position": "QB",
+       "Salary": 4400,
+       "ProjPoints": 9.86,
+       "value": 2.24
+      },
+      {
+       "Player": "Jets",
+       "Position": "DST",
+       "Salary": 2600,
+       "ProjPoints": 9.45,
+       "value": 3.63
+      },
+      {
+       "Player": "Adonai Mitchell",
+       "Position": "WR",
+       "Salary": 4500,
+       "ProjPoints": 9.1,
+       "value": 2.02
+      }
+     ]
+    },
+    "leaks_against": {
+     "NE": {
+      "QB": {
+       "season": 19.4,
+       "recent": 26.8,
+       "delta": 7.3,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 22.4,
+       "recent": 26.5,
+       "delta": 4.2,
+       "trend": "GROWING"
+      },
+      "WR": {
+       "season": 41.0,
+       "recent": 57.2,
+       "delta": 16.2,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 10.7,
+       "recent": 5.3,
+       "delta": -5.4,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 93.4,
+       "recent": 115.8,
+       "delta": 22.4,
+       "trend": "GROWING"
+      }
+     },
+     "NYJ": {
+      "QB": {
+       "season": 18.5,
+       "recent": 22.6,
+       "delta": 4.0,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 25.5,
+       "recent": 32.0,
+       "delta": 6.6,
+       "trend": "GROWING"
+      },
+      "WR": {
+       "season": 28.4,
+       "recent": 22.4,
+       "delta": -5.9,
+       "trend": "SHRINKING"
+      },
+      "TE": {
+       "season": 14.1,
+       "recent": 22.9,
+       "delta": 8.8,
+       "trend": "GROWING"
+      },
+      "TOT": {
+       "season": 86.5,
+       "recent": 99.9,
+       "delta": 13.4,
+       "trend": "GROWING"
+      }
+     }
+    }
+   },
+   {
+    "game": "CAR@PIT",
+    "total": 42.5,
+    "sides": {
+     "CAR": [
+      {
+       "Player": "Chuba Hubbard",
+       "Position": "RB",
+       "Salary": 8200,
+       "ProjPoints": 17.6,
+       "value": 2.15
+      },
+      {
+       "Player": "Bryce Young",
+       "Position": "QB",
+       "Salary": 6500,
+       "ProjPoints": 17.52,
+       "value": 2.7
+      },
+      {
+       "Player": "Tetairoa McMillan",
+       "Position": "WR",
+       "Salary": 7400,
+       "ProjPoints": 14.67,
+       "value": 1.98
+      },
+      {
+       "Player": "Tommy Tremble",
+       "Position": "TE",
+       "Salary": 4400,
+       "ProjPoints": 11.46,
+       "value": 2.6
+      },
+      {
+       "Player": "Jalen Coker",
+       "Position": "WR",
+       "Salary": 5400,
+       "ProjPoints": 9.32,
+       "value": 1.73
+      },
+      {
+       "Player": "Kenny Pickett",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.55,
+       "value": 2.14
+      }
+     ],
+     "PIT": [
+      {
+       "Player": "DK Metcalf",
+       "Position": "WR",
+       "Salary": 5700,
+       "ProjPoints": 11.57,
+       "value": 2.03
+      },
+      {
+       "Player": "Will Howard",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.64,
+       "value": 2.41
+      },
+      {
+       "Player": "Pat Freiermuth",
+       "Position": "TE",
+       "Salary": 3500,
+       "ProjPoints": 8.3,
+       "value": 2.37
+      },
+      {
+       "Player": "Jaylen Warren",
+       "Position": "RB",
+       "Salary": 6000,
+       "ProjPoints": 7.94,
+       "value": 1.32
+      },
+      {
+       "Player": "Germie Bernard",
+       "Position": "WR",
+       "Salary": 4200,
+       "ProjPoints": 7.9,
+       "value": 1.88
+      },
+      {
+       "Player": "Steelers",
+       "Position": "DST",
+       "Salary": 2500,
+       "ProjPoints": 6.99,
+       "value": 2.8
+      }
+     ]
+    },
+    "leaks_against": {
+     "CAR": {
+      "QB": {
+       "season": 17.3,
+       "recent": 17.1,
+       "delta": -0.2,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 28.3,
+       "recent": 24.3,
+       "delta": -4.0,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 32.0,
+       "recent": 39.1,
+       "delta": 7.2,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 12.5,
+       "recent": 11.0,
+       "delta": -1.6,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 90.0,
+       "recent": 91.5,
+       "delta": 1.4,
+       "trend": "stable"
+      }
+     },
+     "PIT": {
+      "QB": {
+       "season": 16.2,
+       "recent": 25.7,
+       "delta": 9.5,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 22.9,
+       "recent": 31.6,
+       "delta": 8.7,
+       "trend": "GROWING"
+      },
+      "WR": {
+       "season": 32.1,
+       "recent": 38.2,
+       "delta": 6.1,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 13.3,
+       "recent": 21.5,
+       "delta": 8.3,
+       "trend": "GROWING"
+      },
+      "TOT": {
+       "season": 84.5,
+       "recent": 117.0,
+       "delta": 32.6,
+       "trend": "GROWING"
+      }
+     }
+    }
+   },
+   {
+    "game": "TEN@LV",
+    "total": 51.5,
+    "sides": {
+     "TEN": [
+      {
+       "Player": "Cam Ward",
+       "Position": "QB",
+       "Salary": 6100,
+       "ProjPoints": 20.69,
+       "value": 3.39
+      },
+      {
+       "Player": "Tony Pollard",
+       "Position": "RB",
+       "Salary": 7200,
+       "ProjPoints": 17.9,
+       "value": 2.49
+      },
+      {
+       "Player": "Elic Ayomanor",
+       "Position": "WR",
+       "Salary": 5100,
+       "ProjPoints": 12.2,
+       "value": 2.39
+      },
+      {
+       "Player": "Calvin Ridley",
+       "Position": "WR",
+       "Salary": 3600,
+       "ProjPoints": 11.11,
+       "value": 3.09
+      },
+      {
+       "Player": "Xavier Restrepo",
+       "Position": "WR",
+       "Salary": 4100,
+       "ProjPoints": 10.48,
+       "value": 2.56
+      },
+      {
+       "Player": "Mitchell Trubisky",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 10.14,
+       "value": 2.54
+      }
+     ],
+     "LV": [
+      {
+       "Player": "Fernando Mendoza",
+       "Position": "QB",
+       "Salary": 5700,
+       "ProjPoints": 16.67,
+       "value": 2.92
+      },
+      {
+       "Player": "Ashton Jeanty",
+       "Position": "RB",
+       "Salary": 6400,
+       "ProjPoints": 14.15,
+       "value": 2.21
+      },
+      {
+       "Player": "Brock Bowers",
+       "Position": "TE",
+       "Salary": 6800,
+       "ProjPoints": 11.68,
+       "value": 1.72
+      },
+      {
+       "Player": "Tre Tucker",
+       "Position": "WR",
+       "Salary": 4500,
+       "ProjPoints": 11.66,
+       "value": 2.59
+      },
+      {
+       "Player": "Aidan O'Connell",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.54,
+       "value": 2.38
+      },
+      {
+       "Player": "Michael Mayer",
+       "Position": "TE",
+       "Salary": 2800,
+       "ProjPoints": 6.77,
+       "value": 2.42
+      }
+     ]
+    },
+    "leaks_against": {
+     "TEN": {
+      "QB": {
+       "season": 21.3,
+       "recent": 38.1,
+       "delta": 16.8,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 22.1,
+       "recent": 20.4,
+       "delta": -1.7,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 44.8,
+       "recent": 72.0,
+       "delta": 27.2,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 12.7,
+       "recent": 18.8,
+       "delta": 6.1,
+       "trend": "GROWING"
+      },
+      "TOT": {
+       "season": 100.9,
+       "recent": 149.4,
+       "delta": 48.5,
+       "trend": "GROWING"
+      }
+     },
+     "LV": {
+      "QB": {
+       "season": 21.3,
+       "recent": 20.9,
+       "delta": -0.5,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 26.3,
+       "recent": 26.6,
+       "delta": 0.3,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 35.9,
+       "recent": 44.0,
+       "delta": 8.1,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 16.1,
+       "recent": 7.6,
+       "delta": -8.5,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 99.7,
+       "recent": 99.1,
+       "delta": -0.6,
+       "trend": "stable"
+      }
+     }
+    }
+   },
+   {
+    "game": "SF@KC",
+    "total": 46.5,
+    "sides": {
+     "SF": [
+      {
+       "Player": "Brock Purdy",
+       "Position": "QB",
+       "Salary": 7000,
+       "ProjPoints": 18.4,
+       "value": 2.63
+      },
+      {
+       "Player": "Christian McCaffrey",
+       "Position": "RB",
+       "Salary": 8500,
+       "ProjPoints": 18.08,
+       "value": 2.13
+      },
+      {
+       "Player": "George Kittle",
+       "Position": "TE",
+       "Salary": 6300,
+       "ProjPoints": 12.88,
+       "value": 2.04
+      },
+      {
+       "Player": "Mac Jones",
+       "Position": "QB",
+       "Salary": 4500,
+       "ProjPoints": 12.33,
+       "value": 2.74
+      },
+      {
+       "Player": "Keenan Allen",
+       "Position": "WR",
+       "Salary": 4800,
+       "ProjPoints": 7.71,
+       "value": 1.61
+      },
+      {
+       "Player": "Kaelon Black",
+       "Position": "RB",
+       "Salary": 4500,
+       "ProjPoints": 7.42,
+       "value": 1.65
+      }
+     ],
+     "KC": [
+      {
+       "Player": "Kenneth Walker III",
+       "Position": "RB",
+       "Salary": 7700,
+       "ProjPoints": 14.92,
+       "value": 1.94
+      },
+      {
+       "Player": "Patrick Mahomes",
+       "Position": "QB",
+       "Salary": 6000,
+       "ProjPoints": 13.0,
+       "value": 2.17
+      },
+      {
+       "Player": "Travis Kelce",
+       "Position": "TE",
+       "Salary": 5400,
+       "ProjPoints": 12.75,
+       "value": 2.36
+      },
+      {
+       "Player": "Justin Fields",
+       "Position": "QB",
+       "Salary": 4500,
+       "ProjPoints": 10.83,
+       "value": 2.41
+      },
+      {
+       "Player": "Emmett Johnson",
+       "Position": "RB",
+       "Salary": 5700,
+       "ProjPoints": 8.82,
+       "value": 1.55
+      },
+      {
+       "Player": "Josh Downs",
+       "Position": "WR",
+       "Salary": 5200,
+       "ProjPoints": 8.4,
+       "value": 1.62
+      }
+     ]
+    },
+    "leaks_against": {
+     "SF": {
+      "QB": {
+       "season": 18.5,
+       "recent": 27.0,
+       "delta": 8.5,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 20.3,
+       "recent": 9.4,
+       "delta": -10.8,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 34.4,
+       "recent": 51.5,
+       "delta": 17.1,
+       "trend": "GROWING"
+      },
+      "TE": {
+       "season": 13.5,
+       "recent": 18.9,
+       "delta": 5.4,
+       "trend": "GROWING"
+      },
+      "TOT": {
+       "season": 86.7,
+       "recent": 106.9,
+       "delta": 20.2,
+       "trend": "GROWING"
+      }
+     },
+     "KC": {
+      "QB": {
+       "season": 13.7,
+       "recent": 13.3,
+       "delta": -0.3,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 20.3,
+       "recent": 20.7,
+       "delta": 0.4,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 25.5,
+       "recent": 27.7,
+       "delta": 2.2,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 16.2,
+       "recent": 11.4,
+       "delta": -4.8,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 75.7,
+       "recent": 73.2,
+       "delta": -2.5,
+       "trend": "stable"
+      }
+     }
+    }
+   }
+  ],
+  "top_board": [
+   {
+    "Player": "Cam Ward",
+    "Position": "QB",
+    "Salary": 6100,
+    "ProjPoints": 20.69,
+    "value": 3.39,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
+    "Player": "Brock Purdy",
+    "Position": "QB",
+    "Salary": 7000,
+    "ProjPoints": 18.4,
+    "value": 2.63,
+    "Team": "SF",
+    "Opponent": "KC"
+   },
+   {
+    "Player": "Christian McCaffrey",
+    "Position": "RB",
+    "Salary": 8500,
+    "ProjPoints": 18.08,
+    "value": 2.13,
+    "Team": "SF",
+    "Opponent": "KC"
+   },
+   {
+    "Player": "Tony Pollard",
+    "Position": "RB",
+    "Salary": 7200,
+    "ProjPoints": 17.9,
+    "value": 2.49,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
+    "Player": "Chuba Hubbard",
+    "Position": "RB",
+    "Salary": 8200,
+    "ProjPoints": 17.6,
+    "value": 2.15,
+    "Team": "CAR",
+    "Opponent": "PIT"
+   },
+   {
+    "Player": "Bryce Young",
+    "Position": "QB",
+    "Salary": 6500,
+    "ProjPoints": 17.52,
+    "value": 2.7,
+    "Team": "CAR",
+    "Opponent": "PIT"
+   },
+   {
+    "Player": "Spencer Rattler",
+    "Position": "QB",
+    "Salary": 5300,
+    "ProjPoints": 17.43,
+    "value": 3.29,
+    "Team": "NO",
+    "Opponent": "ARI"
+   },
+   {
+    "Player": "Fernando Mendoza",
+    "Position": "QB",
+    "Salary": 5700,
+    "ProjPoints": 16.67,
+    "value": 2.92,
+    "Team": "LV",
+    "Opponent": "TEN"
+   },
+   {
+    "Player": "Baker Mayfield",
+    "Position": "QB",
+    "Salary": 5500,
+    "ProjPoints": 16.48,
+    "value": 3.0,
+    "Team": "TB",
+    "Opponent": "ATL"
+   },
+   {
+    "Player": "Justin Herbert",
+    "Position": "QB",
+    "Salary": 5600,
+    "ProjPoints": 16.38,
+    "value": 2.92,
+    "Team": "LAC",
+    "Opponent": "MIA"
+   },
+   {
+    "Player": "Chris Olave",
+    "Position": "WR",
+    "Salary": 6900,
+    "ProjPoints": 15.07,
+    "value": 2.18,
+    "Team": "NO",
+    "Opponent": "ARI"
+   },
+   {
+    "Player": "Kenneth Walker III",
+    "Position": "RB",
+    "Salary": 7700,
+    "ProjPoints": 14.92,
+    "value": 1.94,
+    "Team": "KC",
+    "Opponent": "SF"
+   },
+   {
+    "Player": "Zay Flowers",
+    "Position": "WR",
+    "Salary": 7200,
+    "ProjPoints": 14.89,
+    "value": 2.07,
+    "Team": "BAL",
+    "Opponent": "CLE"
+   },
+   {
+    "Player": "Tetairoa McMillan",
+    "Position": "WR",
+    "Salary": 7400,
+    "ProjPoints": 14.67,
+    "value": 1.98,
+    "Team": "CAR",
+    "Opponent": "PIT"
+   },
+   {
+    "Player": "Ashton Jeanty",
+    "Position": "RB",
+    "Salary": 6400,
+    "ProjPoints": 14.15,
+    "value": 2.21,
+    "Team": "LV",
+    "Opponent": "TEN"
+   },
+   {
+    "Player": "Travis Etienne Jr.",
+    "Position": "RB",
+    "Salary": 5800,
+    "ProjPoints": 13.72,
+    "value": 2.37,
+    "Team": "NO",
+    "Opponent": "ARI"
+   },
+   {
+    "Player": "Shedeur Sanders",
+    "Position": "QB",
+    "Salary": 5200,
+    "ProjPoints": 13.49,
+    "value": 2.59,
+    "Team": "CLE",
+    "Opponent": "BAL"
+   },
+   {
+    "Player": "Andy Dalton",
+    "Position": "QB",
+    "Salary": 4600,
+    "ProjPoints": 13.15,
+    "value": 2.86,
+    "Team": "ATL",
+    "Opponent": "TB"
+   },
+   {
+    "Player": "Patrick Mahomes",
+    "Position": "QB",
+    "Salary": 6000,
+    "ProjPoints": 13.0,
+    "value": 2.17,
+    "Team": "KC",
+    "Opponent": "SF"
+   },
+   {
+    "Player": "Rhamondre Stevenson",
+    "Position": "RB",
+    "Salary": 6300,
+    "ProjPoints": 12.99,
+    "value": 2.06,
+    "Team": "NE",
+    "Opponent": "NYJ"
+   }
+  ],
+  "cheap_value": [
+   {
+    "Player": "Charlie Kolar",
+    "Position": "TE",
+    "Salary": 2800,
+    "ProjPoints": 9.2,
+    "value": 3.29,
+    "Team": "LAC",
+    "Opponent": "MIA"
+   },
+   {
+    "Player": "Calvin Ridley",
+    "Position": "WR",
+    "Salary": 3600,
+    "ProjPoints": 11.11,
+    "value": 3.09,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
+    "Player": "Eli Raridon",
+    "Position": "TE",
+    "Salary": 3000,
+    "ProjPoints": 8.91,
+    "value": 2.97,
+    "Team": "NE",
+    "Opponent": "NYJ"
+   },
+   {
+    "Player": "Josh Cuevas",
+    "Position": "TE",
+    "Salary": 2500,
+    "ProjPoints": 7.27,
+    "value": 2.91,
+    "Team": "BAL",
+    "Opponent": "CLE"
+   },
+   {
+    "Player": "Andy Dalton",
+    "Position": "QB",
+    "Salary": 4600,
+    "ProjPoints": 13.15,
+    "value": 2.86,
+    "Team": "ATL",
+    "Opponent": "TB"
+   },
+   {
+    "Player": "Kyle McCord",
+    "Position": "QB",
+    "Salary": 4000,
+    "ProjPoints": 11.13,
+    "value": 2.78,
+    "Team": "MIA",
+    "Opponent": "LAC"
+   },
+   {
+    "Player": "Mac Jones",
+    "Position": "QB",
+    "Salary": 4500,
+    "ProjPoints": 12.33,
+    "value": 2.74,
+    "Team": "SF",
+    "Opponent": "KC"
+   },
+   {
+    "Player": "Gunnar Helm",
+    "Position": "TE",
+    "Salary": 3700,
+    "ProjPoints": 10.05,
+    "value": 2.72,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
+    "Player": "Ted Hurst III",
+    "Position": "WR",
+    "Salary": 4400,
+    "ProjPoints": 11.91,
+    "value": 2.71,
+    "Team": "TB",
+    "Opponent": "ATL"
+   },
+   {
+    "Player": "Reggie Virgil",
+    "Position": "WR",
+    "Salary": 4300,
+    "ProjPoints": 11.39,
+    "value": 2.65,
+    "Team": "ARI",
+    "Opponent": "NO"
+   },
+   {
+    "Player": "Zach Wilson",
+    "Position": "QB",
+    "Salary": 4000,
+    "ProjPoints": 10.47,
+    "value": 2.62,
+    "Team": "NO",
+    "Opponent": "ARI"
+   },
+   {
+    "Player": "Juwan Johnson",
+    "Position": "TE",
+    "Salary": 3600,
+    "ProjPoints": 9.44,
+    "value": 2.62,
+    "Team": "NO",
+    "Opponent": "ARI"
+   },
+   {
+    "Player": "Tommy Tremble",
+    "Position": "TE",
+    "Salary": 4400,
+    "ProjPoints": 11.46,
+    "value": 2.6,
+    "Team": "CAR",
+    "Opponent": "PIT"
+   },
+   {
+    "Player": "Tre Tucker",
+    "Position": "WR",
+    "Salary": 4500,
+    "ProjPoints": 11.66,
+    "value": 2.59,
+    "Team": "LV",
+    "Opponent": "TEN"
+   },
+   {
+    "Player": "Noah Fant",
+    "Position": "TE",
+    "Salary": 2600,
+    "ProjPoints": 6.73,
+    "value": 2.59,
+    "Team": "NO",
+    "Opponent": "ARI"
+   },
+   {
+    "Player": "Derius Davis",
+    "Position": "WR",
+    "Salary": 3100,
+    "ProjPoints": 8.01,
+    "value": 2.58,
+    "Team": "LAC",
+    "Opponent": "MIA"
+   },
+   {
+    "Player": "Xavier Restrepo",
+    "Position": "WR",
+    "Salary": 4100,
+    "ProjPoints": 10.48,
+    "value": 2.56,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
+    "Player": "Mitchell Trubisky",
+    "Position": "QB",
+    "Salary": 4000,
+    "ProjPoints": 10.14,
+    "value": 2.54,
+    "Team": "TEN",
+    "Opponent": "LV"
+   },
+   {
+    "Player": "Jacoby Brissett",
+    "Position": "QB",
+    "Salary": 4800,
+    "ProjPoints": 12.13,
+    "value": 2.53,
+    "Team": "BAL",
+    "Opponent": "CLE"
+   },
+   {
+    "Player": "Carson Beck",
+    "Position": "QB",
+    "Salary": 4700,
+    "ProjPoints": 11.87,
+    "value": 2.53,
+    "Team": "ARI",
+    "Opponent": "NO"
+   }
+  ],
+  "dst": [
+   {
+    "Player": "Jets",
+    "Salary": 2600,
+    "Team": "NYJ",
+    "Opponent": "NE",
+    "ProjPoints": 9.45,
+    "value": 3.63
+   },
+   {
+    "Player": "Ravens",
+    "Salary": 2900,
+    "Team": "BAL",
+    "Opponent": "CLE",
+    "ProjPoints": 9.21,
+    "value": 3.18
+   },
+   {
+    "Player": "Saints",
+    "Salary": 3200,
+    "Team": "NO",
+    "Opponent": "ARI",
+    "ProjPoints": 8.98,
+    "value": 2.81
+   },
+   {
+    "Player": "Chargers",
+    "Salary": 3000,
+    "Team": "LAC",
+    "Opponent": "MIA",
+    "ProjPoints": 8.82,
+    "value": 2.94
+   },
+   {
+    "Player": "Buccaneers",
+    "Salary": 3100,
+    "Team": "TB",
+    "Opponent": "ATL",
+    "ProjPoints": 8.23,
+    "value": 2.65
+   },
+   {
+    "Player": "Panthers",
+    "Salary": 2600,
+    "Team": "CAR",
+    "Opponent": "PIT",
+    "ProjPoints": 8.0,
+    "value": 3.08
+   },
+   {
+    "Player": "Dolphins",
+    "Salary": 2200,
+    "Team": "MIA",
+    "Opponent": "LAC",
+    "ProjPoints": 7.78,
+    "value": 3.54
+   },
+   {
+    "Player": "Falcons",
+    "Salary": 2500,
+    "Team": "ATL",
+    "Opponent": "TB",
+    "ProjPoints": 7.44,
+    "value": 2.98
+   },
+   {
+    "Player": "Browns",
+    "Salary": 2700,
+    "Team": "CLE",
+    "Opponent": "BAL",
+    "ProjPoints": 7.31,
+    "value": 2.71
+   },
+   {
+    "Player": "Patriots",
+    "Salary": 3400,
+    "Team": "NE",
+    "Opponent": "NYJ",
+    "ProjPoints": 7.2,
+    "value": 2.12
+   }
+  ],
+  "labpool": [
+   [
+    "Cam Ward",
+    "QB",
+    6100,
+    "TEN",
+    "LV",
+    20.69
+   ],
+   [
+    "Brock Purdy",
+    "QB",
+    7000,
+    "SF",
+    "KC",
+    18.4
+   ],
+   [
+    "Christian McCaffrey",
+    "RB",
+    8500,
+    "SF",
+    "KC",
+    18.08
+   ],
+   [
+    "Tony Pollard",
+    "RB",
+    7200,
+    "TEN",
+    "LV",
+    17.9
+   ],
+   [
+    "Chuba Hubbard",
+    "RB",
+    8200,
+    "CAR",
+    "PIT",
+    17.6
+   ],
+   [
+    "Bryce Young",
+    "QB",
+    6500,
+    "CAR",
+    "PIT",
+    17.52
+   ],
+   [
+    "Spencer Rattler",
+    "QB",
+    5300,
+    "NO",
+    "ARI",
+    17.43
+   ],
+   [
+    "Fernando Mendoza",
+    "QB",
+    5700,
+    "LV",
+    "TEN",
+    16.67
+   ],
+   [
+    "Baker Mayfield",
+    "QB",
+    5500,
+    "TB",
+    "ATL",
+    16.48
+   ],
+   [
+    "Justin Herbert",
+    "QB",
+    5600,
+    "LAC",
+    "MIA",
+    16.38
+   ],
+   [
+    "Chris Olave",
+    "WR",
+    6900,
+    "NO",
+    "ARI",
+    15.07
+   ],
+   [
+    "Kenneth Walker III",
+    "RB",
+    7700,
+    "KC",
+    "SF",
+    14.92
+   ],
+   [
+    "Zay Flowers",
+    "WR",
+    7200,
+    "BAL",
+    "CLE",
+    14.89
+   ],
+   [
+    "Tetairoa McMillan",
+    "WR",
+    7400,
+    "CAR",
+    "PIT",
+    14.67
+   ],
+   [
+    "Ashton Jeanty",
+    "RB",
+    6400,
+    "LV",
+    "TEN",
+    14.15
+   ],
+   [
+    "Travis Etienne Jr.",
+    "RB",
+    5800,
+    "NO",
+    "ARI",
+    13.72
+   ],
+   [
+    "Shedeur Sanders",
+    "QB",
+    5200,
+    "CLE",
+    "BAL",
+    13.49
+   ],
+   [
+    "Andy Dalton",
+    "QB",
+    4600,
+    "ATL",
+    "TB",
+    13.15
+   ],
+   [
+    "Patrick Mahomes",
+    "QB",
+    6000,
+    "KC",
+    "SF",
+    13.0
+   ],
+   [
+    "Rhamondre Stevenson",
+    "RB",
+    6300,
+    "NE",
+    "NYJ",
+    12.99
+   ],
+   [
+    "George Kittle",
+    "TE",
+    6300,
+    "SF",
+    "KC",
+    12.88
+   ],
+   [
+    "Travis Kelce",
+    "TE",
+    5400,
+    "KC",
+    "SF",
+    12.75
+   ],
+   [
+    "Tommy DeVito",
+    "QB",
+    5100,
+    "NE",
+    "NYJ",
+    12.59
+   ],
+   [
+    "Trey McBride",
+    "TE",
+    6500,
+    "ARI",
+    "NO",
+    12.49
+   ],
+   [
+    "Geno Smith",
+    "QB",
+    5400,
+    "NYJ",
+    "NE",
+    12.47
+   ],
+   [
+    "Mac Jones",
+    "QB",
+    4500,
+    "SF",
+    "KC",
+    12.33
+   ],
+   [
+    "Elic Ayomanor",
+    "WR",
+    5100,
+    "TEN",
+    "LV",
+    12.2
+   ],
+   [
+    "Jacoby Brissett",
+    "QB",
+    4800,
+    "BAL",
+    "CLE",
+    12.13
+   ],
+   [
+    "Garrett Wilson",
+    "WR",
+    6000,
+    "NYJ",
+    "NE",
+    12.09
+   ],
+   [
+    "Ted Hurst III",
+    "WR",
+    4400,
+    "TB",
+    "ATL",
+    11.91
+   ],
+   [
+    "Harold Fannin Jr.",
+    "TE",
+    5600,
+    "CLE",
+    "BAL",
+    11.87
+   ],
+   [
+    "Carson Beck",
+    "QB",
+    4700,
+    "ARI",
+    "NO",
+    11.87
+   ],
+   [
+    "KC Concepcion Jr.",
+    "WR",
+    5300,
+    "CLE",
+    "BAL",
+    11.83
+   ],
+   [
+    "Brock Bowers",
+    "TE",
+    6800,
+    "LV",
+    "TEN",
+    11.68
+   ],
+   [
+    "Tre Tucker",
+    "WR",
+    4500,
+    "LV",
+    "TEN",
+    11.66
+   ],
+   [
+    "Sean Tucker",
+    "RB",
+    5900,
+    "TB",
+    "ATL",
+    11.59
+   ],
+   [
+    "Malik Willis",
+    "QB",
+    5000,
+    "MIA",
+    "LAC",
+    11.59
+   ],
+   [
+    "DK Metcalf",
+    "WR",
+    5700,
+    "PIT",
+    "CAR",
+    11.57
+   ],
+   [
+    "Harrison Wallace III",
+    "WR",
+    4700,
+    "ARI",
+    "NO",
+    11.51
+   ],
+   [
+    "Omarion Hampton",
+    "RB",
+    6100,
+    "LAC",
+    "MIA",
+    11.47
+   ],
+   [
+    "Tommy Tremble",
+    "TE",
+    4400,
+    "CAR",
+    "PIT",
+    11.46
+   ],
+   [
+    "Reggie Virgil",
+    "WR",
+    4300,
+    "ARI",
+    "NO",
+    11.39
+   ],
+   [
+    "Tyler Allgeier",
+    "RB",
+    5100,
+    "ARI",
+    "NO",
+    11.36
+   ],
+   [
+    "Kyle McCord",
+    "QB",
+    4000,
+    "MIA",
+    "LAC",
+    11.13
+   ],
+   [
+    "Calvin Ridley",
+    "WR",
+    3600,
+    "TEN",
+    "LV",
+    11.11
+   ],
+   [
+    "Behren Morton",
+    "QB",
+    4600,
+    "NE",
+    "NYJ",
+    11.02
+   ],
+   [
+    "Ladd McConkey",
+    "WR",
+    6100,
+    "LAC",
+    "MIA",
+    10.91
+   ],
+   [
+    "Justin Fields",
+    "QB",
+    4500,
+    "KC",
+    "SF",
+    10.83
+   ],
+   [
+    "Quentin Johnston",
+    "WR",
+    4600,
+    "LAC",
+    "MIA",
+    10.8
+   ],
+   [
+    "Justice Hill",
+    "RB",
+    5200,
+    "BAL",
+    "CLE",
+    10.68
+   ],
+   [
+    "Braelon Allen",
+    "RB",
+    5600,
+    "NYJ",
+    "NE",
+    10.62
+   ],
+   [
+    "Derrick Henry",
+    "RB",
+    6200,
+    "BAL",
+    "CLE",
+    10.59
+   ],
+   [
+    "Xavier Restrepo",
+    "WR",
+    4100,
+    "TEN",
+    "LV",
+    10.48
+   ],
+   [
+    "Zach Wilson",
+    "QB",
+    4000,
+    "NO",
+    "ARI",
+    10.47
+   ],
+   [
+    "Mitchell Trubisky",
+    "QB",
+    4000,
+    "TEN",
+    "LV",
+    10.14
+   ],
+   [
+    "Gunnar Helm",
+    "TE",
+    3700,
+    "TEN",
+    "LV",
+    10.05
+   ],
+   [
+    "Cade Klubnik",
+    "QB",
+    4400,
+    "NYJ",
+    "NE",
+    9.86
+   ],
+   [
+    "Raheim Sanders",
+    "RB",
+    5000,
+    "CLE",
+    "BAL",
+    9.65
+   ],
+   [
+    "Will Howard",
+    "QB",
+    4000,
+    "PIT",
+    "CAR",
+    9.64
+   ],
+   [
+    "Jalon Daniels",
+    "QB",
+    4000,
+    "TB",
+    "ATL",
+    9.56
+   ],
+   [
+    "Aidan O'Connell",
+    "QB",
+    4000,
+    "LV",
+    "TEN",
+    9.54
+   ],
+   [
+    "Jets",
+    "DST",
+    2600,
+    "NYJ",
+    "NE",
+    9.45
+   ],
+   [
+    "Juwan Johnson",
+    "TE",
+    3600,
+    "NO",
+    "ARI",
+    9.44
+   ],
+   [
+    "Jalen Coker",
+    "WR",
+    5400,
+    "CAR",
+    "PIT",
+    9.32
+   ],
+   [
+    "Devaughn Vele",
+    "WR",
+    4200,
+    "NO",
+    "ARI",
+    9.31
+   ],
+   [
+    "Dillon Gabriel",
+    "QB",
+    4000,
+    "CLE",
+    "BAL",
+    9.31
+   ],
+   [
+    "Jordyn Tyson",
+    "WR",
+    4700,
+    "NO",
+    "ARI",
+    9.24
+   ],
+   [
+    "Ravens",
+    "DST",
+    2900,
+    "BAL",
+    "CLE",
+    9.21
+   ],
+   [
+    "Charlie Kolar",
+    "TE",
+    2800,
+    "LAC",
+    "MIA",
+    9.2
+   ],
+   [
+    "Adonai Mitchell",
+    "WR",
+    4500,
+    "NYJ",
+    "NE",
+    9.1
+   ],
+   [
+    "Audric Estime",
+    "RB",
+    4300,
+    "NO",
+    "ARI",
+    9.08
+   ],
+   [
+    "Emeka Egbuka",
+    "WR",
+    4900,
+    "TB",
+    "ATL",
+    8.99
+   ],
+   [
+    "Saints",
+    "DST",
+    3200,
+    "NO",
+    "ARI",
+    8.98
+   ],
+   [
+    "Kyle Pitts Sr.",
+    "TE",
+    4300,
+    "ATL",
+    "TB",
+    8.96
+   ],
+   [
+    "Dylan Sampson",
+    "RB",
+    5400,
+    "CLE",
+    "BAL",
+    8.91
+   ],
+   [
+    "Eli Raridon",
+    "TE",
+    3000,
+    "NE",
+    "NYJ",
+    8.91
+   ],
+   [
+    "Cade Otton",
+    "TE",
+    3800,
+    "TB",
+    "ATL",
+    8.9
+   ],
+   [
+    "Emmett Johnson",
+    "RB",
+    5700,
+    "KC",
+    "SF",
+    8.82
+   ],
+   [
+    "Chargers",
+    "DST",
+    3000,
+    "LAC",
+    "MIA",
+    8.82
+   ],
+   [
+    "Hunter Henry",
+    "TE",
+    4000,
+    "NE",
+    "NYJ",
+    8.67
+   ],
+   [
+    "Kenny Pickett",
+    "QB",
+    4000,
+    "CAR",
+    "PIT",
+    8.55
+   ],
+   [
+    "Breece Hall",
+    "RB",
+    5500,
+    "NYJ",
+    "NE",
+    8.51
+   ],
+   [
+    "Joe Fagnano",
+    "QB",
+    4000,
+    "BAL",
+    "CLE",
+    8.41
+   ],
+   [
+    "DJ Uiagalelei",
+    "QB",
+    4000,
+    "LAC",
+    "MIA",
+    8.41
+   ],
+   [
+    "Josh Downs",
+    "WR",
+    5200,
+    "KC",
+    "SF",
+    8.4
+   ],
+   [
+    "Josh Williams",
+    "RB",
+    4900,
+    "TB",
+    "ATL",
+    8.37
+   ],
+   [
+    "Carnell Tate",
+    "WR",
+    7100,
+    "TEN",
+    "LV",
+    8.32
+   ],
+   [
+    "Omar Cooper Jr.",
+    "WR",
+    5000,
+    "NYJ",
+    "NE",
+    8.31
+   ],
+   [
+    "Drake London",
+    "WR",
+    6400,
+    "ATL",
+    "TB",
+    8.3
+   ],
+   [
+    "Pat Freiermuth",
+    "TE",
+    3500,
+    "PIT",
+    "CAR",
+    8.3
+   ],
+   [
+    "Buccaneers",
+    "DST",
+    3100,
+    "TB",
+    "ATL",
+    8.23
+   ],
+   [
+    "Caleb Douglas",
+    "WR",
+    4400,
+    "MIA",
+    "LAC",
+    8.17
+   ],
+   [
+    "Derius Davis",
+    "WR",
+    3100,
+    "LAC",
+    "MIA",
+    8.01
+   ],
+   [
+    "Panthers",
+    "DST",
+    2600,
+    "CAR",
+    "PIT",
+    8.0
+   ],
+   [
+    "Jaylen Warren",
+    "RB",
+    6000,
+    "PIT",
+    "CAR",
+    7.94
+   ],
+   [
+    "Germie Bernard",
+    "WR",
+    4200,
+    "PIT",
+    "CAR",
+    7.9
+   ],
+   [
+    "DeMario Douglas",
+    "WR",
+    4800,
+    "NE",
+    "NYJ",
+    7.89
+   ],
+   [
+    "Dolphins",
+    "DST",
+    2200,
+    "MIA",
+    "LAC",
+    7.78
+   ],
+   [
+    "Keenan Allen",
+    "WR",
+    4800,
+    "SF",
+    "KC",
+    7.71
+   ],
+   [
+    "Jalen McMillan",
+    "WR",
+    3800,
+    "TB",
+    "ATL",
+    7.7
+   ],
+   [
+    "Brian Robinson Jr.",
+    "RB",
+    5500,
+    "ATL",
+    "TB",
+    7.68
+   ],
+   [
+    "Jonathon Brooks",
+    "RB",
+    4700,
+    "CAR",
+    "PIT",
+    7.55
+   ],
+   [
+    "David Njoku",
+    "TE",
+    3300,
+    "LAC",
+    "MIA",
+    7.55
+   ],
+   [
+    "Mason Taylor",
+    "TE",
+    3100,
+    "NYJ",
+    "NE",
+    7.55
+   ],
+   [
+    "Ja'Kobi Lane",
+    "WR",
+    3700,
+    "BAL",
+    "CLE",
+    7.54
+   ],
+   [
+    "Jahan Dotson",
+    "WR",
+    3900,
+    "ATL",
+    "TB",
+    7.52
+   ],
+   [
+    "Falcons",
+    "DST",
+    2500,
+    "ATL",
+    "TB",
+    7.44
+   ],
+   [
+    "Kaelon Black",
+    "RB",
+    4500,
+    "SF",
+    "KC",
+    7.42
+   ],
+   [
+    "Chris Godwin Jr.",
+    "WR",
+    3900,
+    "TB",
+    "ATL",
+    7.33
+   ],
+   [
+    "Browns",
+    "DST",
+    2700,
+    "CLE",
+    "BAL",
+    7.31
+   ],
+   [
+    "Alvin Kamara",
+    "RB",
+    4800,
+    "NO",
+    "ARI",
+    7.28
+   ],
+   [
+    "Josh Cuevas",
+    "TE",
+    2500,
+    "BAL",
+    "CLE",
+    7.27
+   ],
+   [
+    "Zachariah Branch",
+    "WR",
+    3400,
+    "ATL",
+    "TB",
+    7.25
+   ],
+   [
+    "Patriots",
+    "DST",
+    3400,
+    "NE",
+    "NYJ",
+    7.2
+   ],
+   [
+    "Cardinals",
+    "DST",
+    2400,
+    "ARI",
+    "NO",
+    7.17
+   ],
+   [
+    "Steelers",
+    "DST",
+    2500,
+    "PIT",
+    "CAR",
+    6.99
+   ],
+   [
+    "John Metchie III",
+    "WR",
+    3400,
+    "CAR",
+    "PIT",
+    6.95
+   ],
+   [
+    "Jerry Jeudy",
+    "WR",
+    3300,
+    "CLE",
+    "BAL",
+    6.95
+   ],
+   [
+    "Mack Hollins",
+    "WR",
+    4000,
+    "NE",
+    "NYJ",
+    6.93
+   ],
+   [
+    "Mark Andrews",
+    "TE",
+    3900,
+    "BAL",
+    "CLE",
+    6.91
+   ],
+   [
+    "Kenyon Sadiq",
+    "TE",
+    2900,
+    "NYJ",
+    "NE",
+    6.89
+   ],
+   [
+    "Greg Dulcich",
+    "TE",
+    3200,
+    "MIA",
+    "LAC",
+    6.81
+   ],
+   [
+    "Michael Mayer",
+    "TE",
+    2800,
+    "LV",
+    "TEN",
+    6.77
+   ],
+   [
+    "Mitchell Evans",
+    "TE",
+    2700,
+    "CAR",
+    "PIT",
+    6.77
+   ],
+   [
+    "Bijan Robinson",
+    "RB",
+    7500,
+    "ATL",
+    "TB",
+    6.73
+   ],
+   [
+    "Noah Fant",
+    "TE",
+    2600,
+    "NO",
+    "ARI",
+    6.73
+   ],
+   [
+    "Rico Dowdle",
+    "RB",
+    5000,
+    "PIT",
+    "CAR",
+    6.7
+   ],
+   [
+    "Denzel Boston",
+    "WR",
+    4600,
+    "CLE",
+    "BAL",
+    6.69
+   ],
+   [
+    "Rashee Rice",
+    "WR",
+    4900,
+    "KC",
+    "SF",
+    6.67
+   ],
+   [
+    "Cyrus Allen",
+    "WR",
+    3400,
+    "KC",
+    "SF",
+    6.55
+   ],
+   [
+    "Max Hurleman",
+    "WR",
+    3000,
+    "PIT",
+    "CAR",
+    6.52
+   ],
+   [
+    "Romeo Doubs",
+    "WR",
+    3800,
+    "NE",
+    "NYJ",
+    6.49
+   ],
+   [
+    "Raiders",
+    "DST",
+    2800,
+    "LV",
+    "TEN",
+    6.48
+   ],
+   [
+    "Demarcus Robinson",
+    "WR",
+    3800,
+    "SF",
+    "KC",
+    6.37
+   ],
+   [
+    "Jordan Watkins",
+    "WR",
+    3500,
+    "SF",
+    "KC",
+    6.22
+   ],
+   [
+    "Kyle Juszczyk",
+    "RB",
+    4000,
+    "SF",
+    "KC",
+    6.18
+   ],
+   [
+    "Bam Knight",
+    "RB",
+    4600,
+    "ARI",
+    "NO",
+    6.17
+   ],
+   [
+    "Mike Washington Jr.",
+    "RB",
+    4900,
+    "LV",
+    "TEN",
+    6.14
+   ],
+   [
+    "Daniel Bellinger",
+    "TE",
+    2700,
+    "TEN",
+    "LV",
+    6.14
+   ],
+   [
+    "Chiefs",
+    "DST",
+    2700,
+    "KC",
+    "SF",
+    6.13
+   ],
+   [
+    "Noah Gray",
+    "TE",
+    2900,
+    "KC",
+    "SF",
+    6.08
+   ],
+   [
+    "Matt Hibner",
+    "TE",
+    2500,
+    "BAL",
+    "CLE",
+    6.03
+   ],
+   [
+    "Darnell Washington",
+    "TE",
+    3000,
+    "PIT",
+    "CAR",
+    6.02
+   ],
+   [
+    "Xavier Worthy",
+    "WR",
+    3700,
+    "KC",
+    "SF",
+    6.01
+   ],
+   [
+    "Roman Wilson",
+    "WR",
+    3200,
+    "PIT",
+    "CAR",
+    6.01
+   ],
+   [
+    "Jalen Tolbert",
+    "WR",
+    3000,
+    "MIA",
+    "LAC",
+    6.01
+   ],
+   [
+    "Chris Bell",
+    "WR",
+    3700,
+    "MIA",
+    "LAC",
+    5.97
+   ],
+   [
+    "Simi Fehoko",
+    "WR",
+    3500,
+    "ARI",
+    "NO",
+    5.96
+   ],
+   [
+    "Oscar Delp",
+    "TE",
+    2500,
+    "NO",
+    "ARI",
+    5.95
+   ],
+   [
+    "Zach Wood",
+    "TE",
+    2500,
+    "NO",
+    "ARI",
+    5.95
+   ],
+   [
+    "Luke Farrell",
+    "TE",
+    2500,
+    "SF",
+    "KC",
+    5.95
+   ],
+   [
+    "Brayden Willis",
+    "TE",
+    2500,
+    "SF",
+    "KC",
+    5.95
+   ],
+   [
+    "49ers",
+    "DST",
+    3300,
+    "SF",
+    "KC",
+    5.91
+   ],
+   [
+    "Tylan Wallace",
+    "WR",
+    3000,
+    "CLE",
+    "BAL",
+    5.89
+   ],
+   [
+    "Jake Briningstool",
+    "TE",
+    2500,
+    "KC",
+    "SF",
+    5.88
+   ],
+   [
+    "James Winchester",
+    "TE",
+    2500,
+    "KC",
+    "SF",
+    5.88
+   ],
+   [
+    "Kevin Coleman Jr.",
+    "WR",
+    3600,
+    "MIA",
+    "LAC",
+    5.86
+   ],
+   [
+    "Charlie Woerner",
+    "TE",
+    2500,
+    "ATL",
+    "TB",
+    5.86
+   ],
+   [
+    "Kedon Slovis",
+    "QB",
+    4700,
+    "ARI",
+    "NO",
+    5.84
+   ],
+   [
+    "David Martin-Robinson",
+    "TE",
+    2500,
+    "TEN",
+    "LV",
+    5.83
+   ],
+   [
+    "Kylen Granson",
+    "TE",
+    2500,
+    "TEN",
+    "LV",
+    5.83
+   ],
+   [
+    "Austin Hooper",
+    "TE",
+    2500,
+    "ATL",
+    "TB",
+    5.82
+   ],
+   [
+    "Nick Muse",
+    "TE",
+    2500,
+    "ATL",
+    "TB",
+    5.82
+   ],
+   [
+    "Hunter Long",
+    "TE",
+    2500,
+    "ARI",
+    "NO",
+    5.8
+   ],
+   [
+    "Blake Whiteheart",
+    "TE",
+    2500,
+    "CLE",
+    "BAL",
+    5.73
+   ],
+   [
+    "Carsen Ryan",
+    "TE",
+    2500,
+    "CLE",
+    "BAL",
+    5.73
+   ],
+   [
+    "Zaire Mitchell-Paden",
+    "TE",
+    2500,
+    "CLE",
+    "BAL",
+    5.73
+   ],
+   [
+    "Bauer Sharp",
+    "TE",
+    2500,
+    "TB",
+    "ATL",
+    5.65
+   ],
+   [
+    "Cameron Latu",
+    "TE",
+    2500,
+    "NE",
+    "NYJ",
+    5.64
+   ],
+   [
+    "Payne Durham",
+    "TE",
+    2500,
+    "TB",
+    "ATL",
+    5.57
+   ],
+   [
+    "Ko Kieft",
+    "TE",
+    2500,
+    "TB",
+    "ATL",
+    5.57
+   ],
+   [
+    "Evan Deckers",
+    "TE",
+    2500,
+    "TB",
+    "ATL",
+    5.57
+   ],
+   [
+    "Nick Vannett",
+    "TE",
+    2500,
+    "BAL",
+    "CLE",
+    5.54
+   ],
+   [
+    "Ja'Tavion Sanders",
+    "TE",
+    2500,
+    "CAR",
+    "PIT",
+    5.45
+   ],
+   [
+    "Deebo Samuel Sr.",
+    "WR",
+    5500,
+    "SF",
+    "KC",
+    5.42
+   ],
+   [
+    "Kaytron Allen",
+    "RB",
+    4400,
+    "MIA",
+    "LAC",
+    5.4
+   ],
+   [
+    "Justin Joly",
+    "TE",
+    2500,
+    "MIA",
+    "LAC",
+    5.39
+   ],
+   [
+    "Jalen Nailor",
+    "WR",
+    3500,
+    "LV",
+    "TEN",
+    5.38
+   ],
+   [
+    "Jeremy Ruckert",
+    "TE",
+    2500,
+    "NYJ",
+    "NE",
+    5.38
+   ],
+   [
+    "Mike Evans",
+    "WR",
+    5800,
+    "SF",
+    "KC",
+    5.36
+   ],
+   [
+    "Robert Tonyan",
+    "TE",
+    2500,
+    "PIT",
+    "CAR",
+    5.36
+   ],
+   [
+    "Ian Thomas",
+    "TE",
+    2500,
+    "LV",
+    "TEN",
+    5.35
+   ],
+   [
+    "Will Kacmarek",
+    "TE",
+    2500,
+    "MIA",
+    "LAC",
+    5.33
+   ],
+   [
+    "Titans",
+    "DST",
+    2300,
+    "TEN",
+    "LV",
+    5.27
+   ],
+   [
+    "Khalil Herbert",
+    "RB",
+    4200,
+    "ATL",
+    "TB",
+    5.25
+   ],
+   [
+    "Oronde Gadsden II",
+    "TE",
+    2600,
+    "LAC",
+    "MIA",
+    5.16
+   ],
+   [
+    "Nick Singleton",
+    "RB",
+    4200,
+    "TEN",
+    "LV",
+    5.13
+   ],
+   [
+    "Chris Blair",
+    "WR",
+    3200,
+    "ATL",
+    "TB",
+    5.09
+   ],
+   [
+    "Efton Chism III",
+    "WR",
+    3300,
+    "NE",
+    "NYJ",
+    4.85
+   ],
+   [
+    "Trevor Etienne",
+    "RB",
+    4000,
+    "CAR",
+    "PIT",
+    4.82
+   ],
+   [
+    "Dareke Young",
+    "WR",
+    3000,
+    "LV",
+    "TEN",
+    4.79
+   ],
+   [
+    "Malik Benson",
+    "WR",
+    3000,
+    "LV",
+    "TEN",
+    4.79
+   ],
+   [
+    "Elijah Higgins",
+    "TE",
+    2500,
+    "ARI",
+    "NO",
+    4.79
+   ],
+   [
+    "Michael Pittman Jr.",
+    "WR",
+    3600,
+    "PIT",
+    "CAR",
+    4.73
+   ],
+   [
+    "K.J. Osborn",
+    "WR",
+    3000,
+    "TEN",
+    "LV",
+    4.73
+   ],
+   [
+    "David Sills V",
+    "WR",
+    3000,
+    "TB",
+    "ATL",
+    4.65
+   ],
+   [
+    "Malik McClain",
+    "WR",
+    3000,
+    "NYJ",
+    "NE",
+    4.63
+   ],
+   [
+    "Andrew Armstrong",
+    "WR",
+    3000,
+    "KC",
+    "SF",
+    4.63
+   ],
+   [
+    "Cedric Tillman",
+    "WR",
+    3000,
+    "NO",
+    "ARI",
+    4.56
+   ],
+   [
+    "Jalen Cropper",
+    "WR",
+    3000,
+    "NO",
+    "ARI",
+    4.56
+   ],
+   [
+    "Tez Johnson",
+    "WR",
+    3000,
+    "TB",
+    "ATL",
+    4.54
+   ],
+   [
+    "Malachi Corley",
+    "WR",
+    3000,
+    "CLE",
+    "BAL",
+    4.53
+   ],
+   [
+    "Dillon Bell",
+    "WR",
+    3000,
+    "CLE",
+    "BAL",
+    4.53
+   ],
+   [
+    "Scott Matlock",
+    "RB",
+    4000,
+    "LAC",
+    "MIA",
+    4.45
+   ],
+   [
+    "Julius Chestnut",
+    "RB",
+    4000,
+    "TEN",
+    "LV",
+    4.4
+   ],
+   [
+    "KeAndre Lambert-Smith",
+    "WR",
+    3000,
+    "LAC",
+    "MIA",
+    4.39
+   ],
+   [
+    "Lew Nichols",
+    "RB",
+    4000,
+    "PIT",
+    "CAR",
+    4.33
+   ],
+   [
+    "Riley Nowakowski",
+    "RB",
+    4000,
+    "PIT",
+    "CAR",
+    4.33
+   ],
+   [
+    "Carlos Washington Jr.",
+    "RB",
+    4000,
+    "MIA",
+    "LAC",
+    4.33
+   ],
+   [
+    "DJ Herman",
+    "RB",
+    4000,
+    "MIA",
+    "LAC",
+    4.33
+   ],
+   [
+    "Keaton Mitchell",
+    "RB",
+    4100,
+    "LAC",
+    "MIA",
+    4.32
+   ],
+   [
+    "Brycen Tremayne",
+    "WR",
+    3000,
+    "CAR",
+    "PIT",
+    4.32
+   ],
+   [
+    "Kyle Williams",
+    "WR",
+    3100,
+    "NE",
+    "NYJ",
+    4.3
+   ],
+   [
+    "Elijah Sarratt",
+    "WR",
+    3000,
+    "BAL",
+    "CLE",
+    4.29
+   ],
+   [
+    "Devin Duvernay",
+    "WR",
+    3000,
+    "BAL",
+    "CLE",
+    4.29
+   ],
+   [
+    "Ke'Shawn Williams",
+    "WR",
+    3000,
+    "ARI",
+    "NO",
+    4.27
+   ],
+   [
+    "Anthony Tyus III",
+    "RB",
+    4000,
+    "CAR",
+    "PIT",
+    4.24
+   ],
+   [
+    "Lan Larison",
+    "RB",
+    4000,
+    "NE",
+    "NYJ",
+    4.23
+   ],
+   [
+    "Dylan Laube",
+    "RB",
+    4000,
+    "LV",
+    "TEN",
+    4.21
+   ],
+   [
+    "Isaiah Davis",
+    "RB",
+    4000,
+    "NYJ",
+    "NE",
+    4.2
+   ],
+   [
+    "Kene Nwangwu",
+    "RB",
+    4000,
+    "NYJ",
+    "NE",
+    4.2
+   ],
+   [
+    "Andrew Beck",
+    "RB",
+    4000,
+    "NYJ",
+    "NE",
+    4.2
+   ],
+   [
+    "Rasheen Ali",
+    "RB",
+    4000,
+    "BAL",
+    "CLE",
+    4.12
+   ],
+   [
+    "Gregory Desrosiers",
+    "RB",
+    4000,
+    "LAC",
+    "MIA",
+    4.0
+   ],
+   [
+    "Connor Heyward",
+    "RB",
+    4000,
+    "LV",
+    "TEN",
+    3.91
+   ],
+   [
+    "Isaiah Williams",
+    "WR",
+    3000,
+    "NYJ",
+    "NE",
+    3.9
+   ],
+   [
+    "Jordan James",
+    "RB",
+    4000,
+    "SF",
+    "KC",
+    3.86
+   ],
+   [
+    "Evan Hull",
+    "RB",
+    4000,
+    "ARI",
+    "NO",
+    3.85
+   ],
+   [
+    "Corey Kiner",
+    "RB",
+    4300,
+    "NE",
+    "NYJ",
+    3.78
+   ],
+   [
+    "Jaydn Ott",
+    "RB",
+    4000,
+    "KC",
+    "SF",
+    3.56
+   ],
+   [
+    "Jaylen Wright",
+    "RB",
+    4700,
+    "MIA",
+    "LAC",
+    3.5
+   ],
+   [
+    "Jalen Reagor",
+    "WR",
+    3000,
+    "MIA",
+    "LAC",
+    2.19
+   ],
+   [
+    "Reggie Gilliam",
+    "RB",
+    4000,
+    "NE",
+    "NYJ",
+    2.12
+   ]
+  ],
+  "out": {
+   "Bijan Robinson": 1,
+   "Drake London": 1,
+   "Mike Evans": 1,
+   "Deebo Samuel Sr.": 1,
+   "Carnell Tate": 1
+  },
+  "flags": {
+   "TEN@LV": [
+    [
+     "red",
+     "TATE OUT"
+    ],
+    [
+     "green",
+     "BOWERS CLEARED"
+    ]
+   ],
+   "SF@KC": [
+    [
+     "red",
+     "DEEBO + EVANS OUT"
+    ],
+    [
+     "green",
+     "SF FUNNELS CMC / KITTLE"
+    ]
+   ],
+   "CAR@PIT": [
+    [
+     "green",
+     "HUBBARD + YOUNG Q-FREE"
+    ]
+   ],
+   "ARI@NO": [
+    [
+     "red",
+     "SHOUGH OUT"
+    ],
+    [
+     "amber",
+     "SLOVIS Q \u00b7 WON'T START"
+    ]
+   ],
+   "TB@ATL": [
+    [
+     "red",
+     "BIJAN / LONDON / BUCKY OUT"
+    ],
+    [
+     "green",
+     "TUCKER TB LEAD"
+    ],
+    [
+     "green",
+     "PITTS CLEARED"
+    ]
+   ],
+   "LAC@MIA": [
+    [
+     "amber",
+     "MIA QB ROLE CHECK SUN"
+    ]
+   ],
+   "CLE@BAL": [
+    [
+     "red",
+     "LAMAR IR"
+    ]
+   ],
+   "NE@NYJ": [
+    [
+     "red",
+     "MAYE OUT"
+    ],
+    [
+     "amber",
+     "STEVENSON NEW Q \u00b7 UNDISCOUNTED"
+    ]
+   ]
+  },
+  "ptag": {
+   "Brock Bowers": [
+    "green",
+    "CLEARED SAT"
+   ],
+   "Rhamondre Stevenson": [
+    "amber",
+    "Q \u00b7 UNDISCOUNTED"
+   ],
+   "Kyle Pitts Sr.": [
+    "green",
+    "CLEARED SAT"
+   ],
+   "Drake London": [
+    "red",
+    "OUT"
+   ],
+   "Sean Tucker": [
+    "green",
+    "TB LEAD"
+   ],
+   "George Kittle": [
+    "green",
+    "FUNNEL"
+   ],
+   "Charlie Kolar": [
+    "green",
+    "BEST VALUE"
+   ],
+   "Calvin Ridley": [
+    "amber",
+    "EMERGING"
+   ]
+  },
+  "wx": {
+   "TB@ATL": [
+    "RETRACTABLE"
+   ],
+   "CLE@BAL": [
+    "49\u00b0 \u00b7 6 mph"
+   ],
+   "LAC@MIA": [
+    "78\u00b0 \u00b7 8 mph"
+   ],
+   "ARI@NO": [
+    "DOME"
+   ],
+   "NE@NYJ": [
+    "49\u00b0 \u00b7 4 mph"
+   ],
+   "CAR@PIT": [
+    "43\u00b0 \u00b7 6 mph"
+   ],
+   "TEN@LV": [
+    "DOME"
+   ],
+   "SF@KC": [
+    "42\u00b0 \u00b7 5 mph"
+   ]
+  },
+  "move": {
+   "TEN@LV": "LV 27.0",
+   "SF@KC": "SF 24.8",
+   "CAR@PIT": "CAR 22.8",
+   "ARI@NO": "NO 25.3",
+   "TB@ATL": "TB 22.8",
+   "LAC@MIA": "LAC 23.0",
+   "CLE@BAL": "BAL 21.8",
+   "NE@NYJ": "NYJ 21.0"
+  },
+  "gc": {
+   "TEN@LV": {
+    "tier": "yes",
+    "tl": "YES \u00b7 TARGET \u00b7 51.5 WED \u00b7 LV IMPLIED 27.0",
+    "v": [
+     "Ward 20.69 tops the slate. ",
+     "Pollard with him, dome."
+    ],
+    "stack": "TEN",
+    "trap": "Tate OUT Saturday; Bowers cleared at 11.68. WR leak vs TEN +27.2 is stale Nov 22.",
+    "cheap": "Ridley $3,600 / 11.11 \u00b7 3.09/1k \u2014 EMERGING, snap-confirmed."
+   },
+   "SF@KC": {
+    "tier": "yes",
+    "tl": "YES \u00b7 TARGET \u00b7 46.5 WED \u00b7 SF IMPLIED 24.8",
+    "v": [
+     "Purdy + CMC. ",
+     "Kittle the catcher."
+    ],
+    "stack": "SF",
+    "trap": "Deebo + Evans OUT Saturday \u2014 SF funnels to CMC + Kittle. Walker 14.92 bring-back, Mahomes only 13.00.",
+    "cheap": "No cheap ceiling here \u2014 Allen $4,800 / 7.71 is the thinnest door."
+   },
+   "CAR@PIT": {
+    "tier": "yes",
+    "tl": "YES \u00b7 TARGET \u00b7 42.5 WED \u00b7 CAR IMPLIED 22.8",
+    "v": [
+     "Young + Hubbard + McMillan. ",
+     "PIT implied 19.8."
+    ],
+    "stack": "CAR",
+    "trap": "Trap: Metcalf 11.57 is the only PIT door \u2014 Howard 9.64 at QB caps the bring-back. PIT leaks stale Nov 22.",
+    "cheap": "Tremble $4,400 / 11.46 \u00b7 2.60/1k."
+   },
+   "ARI@NO": {
+    "tier": "play",
+    "tl": "PLAYABLE \u00b7 44.5 WED \u00b7 NO IMPLIED 25.3 \u00b7 DOME",
+    "v": [
+     "Rattler + Olave. ",
+     "Etienne with them."
+    ],
+    "stack": "NO",
+    "trap": "Trap: Slovis Q won't start \u2014 Beck 11.87 is the ARI QB. Shough out for NO, Rattler's job is clean.",
+    "cheap": "Virgil $4,300 / 11.39 \u00b7 Juwan Johnson $3,600 / 9.44."
+   },
+   "TB@ATL": {
+    "tier": "play",
+    "tl": "PLAYABLE \u00b7 GATE-HEAVY \u00b7 42.5 WED",
+    "v": [
+     "Mayfield + Tucker. ",
+     "ATL gutted."
+    ],
+    "stack": "TB",
+    "trap": "Bijan/London/Bucky OUT Saturday. Tucker is TB's lead back; Pitts cleared is ATL's door.",
+    "cheap": "Hurst $4,400 / 11.91 \u00b7 2.71/1k."
+   },
+   "LAC@MIA": {
+    "tier": "play",
+    "tl": "PLAYABLE \u00b7 ONE ANGLE \u00b7 41.5 WED \u00b7 MIA IMPLIED 18.5",
+    "v": [
+     "Herbert alone. ",
+     "MIA implied slate-low."
+    ],
+    "stack": "LAC",
+    "trap": "Trap: Willis 11.59 with McCord 11.13 right behind him \u2014 MIA QB role check Sunday before any MIA piece.",
+    "cheap": "Kolar $2,800 / 9.20 \u00b7 3.29/1k \u2014 best sub-$5K value, PROVEN."
+   },
+   "CLE@BAL": {
+    "tier": "fade",
+    "tl": "FADE / GATE \u00b7 40.5 WED \u00b7 LAMAR IR",
+    "v": [
+     "Flowers or pass. ",
+     "40.5 floor."
+    ],
+    "stack": "BAL",
+    "trap": "Trap: Lamar IR, Brissett 12.13 caps BAL; Sanders 13.49 + Fannin 11.87 is the whole CLE door.",
+    "cheap": "Cuevas $2,500 / 7.27 dart only."
+   },
+   "NE@NYJ": {
+    "tier": "fade",
+    "tl": "FADE / GATE \u00b7 40.5 WED \u00b7 MAYE OUT",
+    "v": [
+     "40.5 floor. ",
+     "Stevenson gate on top."
+    ],
+    "stack": "NYJ",
+    "trap": "Trap: Maye out, DeVito 12.59; Stevenson 12.99 is a new Q the bake never discounted \u2014 do not build on it blind.",
+    "cheap": "Raridon $3,000 / 8.91 \u00b7 Jets DST $2,600 / 9.45."
+   }
+  },
+  "core_slots": [
+   "Cam Ward",
+   "Tony Pollard",
+   "Christian McCaffrey",
+   "Chris Olave",
+   null,
+   null,
+   null,
+   "Chuba Hubbard",
+   null
+  ],
+  "gates": {
+   "cleared": [
+    "Ward 20.69",
+    "Pollard 17.90",
+    "CMC 18.08",
+    "Hubbard 17.60",
+    "Olave 15.07",
+    "Bowers \u2713 cleared",
+    "Pitts \u2713 cleared",
+    "Tucker TB lead",
+    "Kittle funnel"
+   ],
+   "rows": [
+    [
+     "Bijan Robinson",
+     "OUT SAT \u00b7 ATL GUTTED",
+     "red"
+    ],
+    [
+     "Drake London",
+     "OUT SAT \u00b7 PITTS CLEARED",
+     "red"
+    ],
+    [
+     "Bucky Irving",
+     "OUT SAT \u00b7 TUCKER TB LEAD",
+     "red"
+    ],
+    [
+     "Mike Evans",
+     "OUT SAT \u00b7 SF FUNNEL",
+     "red"
+    ],
+    [
+     "Deebo Samuel Sr.",
+     "OUT SAT \u00b7 CMC/KITTLE",
+     "red"
+    ],
+    [
+     "Carnell Tate",
+     "OUT SAT \u00b7 AYOMANOR/RIDLEY",
+     "red"
+    ],
+    [
+     "Brock Bowers",
+     "CLEARED SAT \u00b7 11.68 FULL-GO",
+     "green"
+    ],
+    [
+     "Kyle Pitts Sr.",
+     "CLEARED SAT \u00b7 8.96",
+     "green"
+    ],
+    [
+     "Rhamondre Stevenson",
+     "Q \u00b7 12.99 UNDISCOUNTED",
+     "amber"
+    ],
+    [
+     "Lamar Jackson",
+     "IR \u00b7 Brissett 12.13 BAL",
+     "red"
+    ],
+    [
+     "Drake Maye",
+     "OUT \u00b7 DeVito 12.59 NE",
+     "red"
+    ],
+    [
+     "Tyler Shough",
+     "OUT \u00b7 Rattler 17.43 NO",
+     "red"
+    ]
+   ]
+  }
+ },
+ "xmas": {
+  "games": [
+   {
+    "game": "GB@CHI",
+    "total": 48.5,
+    "sides": {
+     "GB": [
+      {
+       "Player": "Jordan Love",
+       "Position": "QB",
+       "Salary": 6100,
+       "ProjPoints": 19.53,
+       "value": 3.2
+      },
+      {
+       "Player": "Matthew Golden",
+       "Position": "WR",
+       "Salary": 7000,
+       "ProjPoints": 15.4,
+       "value": 2.2
+      },
+      {
+       "Player": "Tyrod Taylor",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.63,
+       "value": 2.41
+      },
+      {
+       "Player": "Christian Watson",
+       "Position": "WR",
+       "Salary": 6900,
+       "ProjPoints": 8.01,
+       "value": 1.16
+      },
+      {
+       "Player": "Savion Williams",
+       "Position": "WR",
+       "Salary": 3500,
+       "ProjPoints": 7.4,
+       "value": 2.11
+      },
+      {
+       "Player": "Packers",
+       "Position": "DST",
+       "Salary": 2700,
+       "ProjPoints": 7.22,
+       "value": 2.67
+      },
+      {
+       "Player": "Chris Brooks",
+       "Position": "RB",
+       "Salary": 4800,
+       "ProjPoints": 7.16,
+       "value": 1.49
+      },
+      {
+       "Player": "Josh Jacobs",
+       "Position": "RB",
+       "Salary": 6300,
+       "ProjPoints": 6.2,
+       "value": 0.98
+      }
+     ],
+     "CHI": [
+      {
+       "Player": "Caleb Williams",
+       "Position": "QB",
+       "Salary": 6600,
+       "ProjPoints": 16.4,
+       "value": 2.48
+      },
+      {
+       "Player": "Rome Odunze",
+       "Position": "WR",
+       "Salary": 6100,
+       "ProjPoints": 15.02,
+       "value": 2.46
+      },
+      {
+       "Player": "D'Andre Swift",
+       "Position": "RB",
+       "Salary": 6500,
+       "ProjPoints": 14.0,
+       "value": 2.15
+      },
+      {
+       "Player": "Luther Burden III",
+       "Position": "WR",
+       "Salary": 6300,
+       "ProjPoints": 12.79,
+       "value": 2.03
+      },
+      {
+       "Player": "Kyle Monangai",
+       "Position": "RB",
+       "Salary": 6000,
+       "ProjPoints": 11.11,
+       "value": 1.85
+      },
+      {
+       "Player": "Colston Loveland",
+       "Position": "TE",
+       "Salary": 5000,
+       "ProjPoints": 8.9,
+       "value": 1.78
+      },
+      {
+       "Player": "Kalif Raymond",
+       "Position": "WR",
+       "Salary": 3600,
+       "ProjPoints": 8.51,
+       "value": 2.36
+      },
+      {
+       "Player": "Tyson Bagent",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.47,
+       "value": 2.12
+      }
+     ]
+    },
+    "leaks_against": {
+     "GB": {
+      "QB": {
+       "season": 15.5,
+       "recent": 16.6,
+       "delta": 1.1,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 25.7,
+       "recent": 23.7,
+       "delta": -2.0,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 37.2,
+       "recent": 38.1,
+       "delta": 1.0,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 10.1,
+       "recent": 12.7,
+       "delta": 2.6,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 88.4,
+       "recent": 91.2,
+       "delta": 2.8,
+       "trend": "stable"
+      }
+     },
+     "CHI": {
+      "QB": {
+       "season": 19.7,
+       "recent": 14.1,
+       "delta": -5.6,
+       "trend": "SHRINKING"
+      },
+      "RB": {
+       "season": 20.6,
+       "recent": 25.8,
+       "delta": 5.2,
+       "trend": "GROWING"
+      },
+      "WR": {
+       "season": 31.2,
+       "recent": 31.7,
+       "delta": 0.5,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 11.4,
+       "recent": 5.4,
+       "delta": -6.0,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 83.0,
+       "recent": 77.0,
+       "delta": -6.0,
+       "trend": "SHRINKING"
+      }
+     }
+    }
+   },
+   {
+    "game": "BUF@DEN",
+    "total": 52.5,
+    "sides": {
+     "BUF": [
+      {
+       "Player": "Josh Allen",
+       "Position": "QB",
+       "Salary": 7100,
+       "ProjPoints": 18.88,
+       "value": 2.66
+      },
+      {
+       "Player": "James Cook III",
+       "Position": "RB",
+       "Salary": 7700,
+       "ProjPoints": 16.14,
+       "value": 2.1
+      },
+      {
+       "Player": "DJ Moore",
+       "Position": "WR",
+       "Salary": 6200,
+       "ProjPoints": 14.27,
+       "value": 2.3
+      },
+      {
+       "Player": "Khalil Shakir",
+       "Position": "WR",
+       "Salary": 5200,
+       "ProjPoints": 13.88,
+       "value": 2.67
+      },
+      {
+       "Player": "Kyle Allen",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.74,
+       "value": 2.44
+      },
+      {
+       "Player": "Dalton Kincaid",
+       "Position": "TE",
+       "Salary": 4400,
+       "ProjPoints": 8.47,
+       "value": 1.93
+      },
+      {
+       "Player": "Bills",
+       "Position": "DST",
+       "Salary": 3000,
+       "ProjPoints": 5.99,
+       "value": 2.0
+      },
+      {
+       "Player": "Dawson Knox",
+       "Position": "TE",
+       "Salary": 2900,
+       "ProjPoints": 5.82,
+       "value": 2.01
+      }
+     ],
+     "DEN": [
+      {
+       "Player": "Bo Nix",
+       "Position": "QB",
+       "Salary": 5600,
+       "ProjPoints": 17.07,
+       "value": 3.05
+      },
+      {
+       "Player": "Pat Bryant",
+       "Position": "WR",
+       "Salary": 5100,
+       "ProjPoints": 16.85,
+       "value": 3.3
+      },
+      {
+       "Player": "Jonah Coleman",
+       "Position": "RB",
+       "Salary": 6200,
+       "ProjPoints": 12.47,
+       "value": 2.01
+      },
+      {
+       "Player": "RJ Harvey",
+       "Position": "RB",
+       "Salary": 5200,
+       "ProjPoints": 11.53,
+       "value": 2.22
+      },
+      {
+       "Player": "Jaylen Waddle",
+       "Position": "WR",
+       "Salary": 4900,
+       "ProjPoints": 10.88,
+       "value": 2.22
+      },
+      {
+       "Player": "Jarrett Stidham",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.82,
+       "value": 2.46
+      },
+      {
+       "Player": "Sam Ehlinger",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 9.82,
+       "value": 2.46
+      },
+      {
+       "Player": "Troy Franklin",
+       "Position": "WR",
+       "Salary": 3400,
+       "ProjPoints": 7.48,
+       "value": 2.2
+      }
+     ]
+    },
+    "leaks_against": {
+     "BUF": {
+      "QB": {
+       "season": 18.1,
+       "recent": 5.5,
+       "delta": -12.6,
+       "trend": "SHRINKING"
+      },
+      "RB": {
+       "season": 24.8,
+       "recent": 17.7,
+       "delta": -7.1,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 35.1,
+       "recent": 18.5,
+       "delta": -16.5,
+       "trend": "SHRINKING"
+      },
+      "TE": {
+       "season": 12.6,
+       "recent": 7.2,
+       "delta": -5.4,
+       "trend": "SHRINKING"
+      },
+      "TOT": {
+       "season": 90.5,
+       "recent": 48.9,
+       "delta": -41.6,
+       "trend": "SHRINKING"
+      }
+     },
+     "DEN": {
+      "QB": {
+       "season": 18.7,
+       "recent": 25.4,
+       "delta": 6.7,
+       "trend": "GROWING"
+      },
+      "RB": {
+       "season": 24.8,
+       "recent": 27.5,
+       "delta": 2.7,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 28.4,
+       "recent": 28.1,
+       "delta": -0.3,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 19.7,
+       "recent": 31.1,
+       "delta": 11.4,
+       "trend": "GROWING"
+      },
+      "TOT": {
+       "season": 91.4,
+       "recent": 112.1,
+       "delta": 20.7,
+       "trend": "GROWING"
+      }
+     }
+    }
+   },
+   {
+    "game": "LAR@SEA",
+    "total": 38.5,
+    "sides": {
+     "LAR": [
+      {
+       "Player": "Blake Corum",
+       "Position": "RB",
+       "Salary": 7200,
+       "ProjPoints": 15.0,
+       "value": 2.08
+      },
+      {
+       "Player": "Matthew Stafford",
+       "Position": "QB",
+       "Salary": 5400,
+       "ProjPoints": 8.87,
+       "value": 1.64
+      },
+      {
+       "Player": "Konata Mumpfield",
+       "Position": "WR",
+       "Salary": 4600,
+       "ProjPoints": 8.87,
+       "value": 1.93
+      },
+      {
+       "Player": "Stetson Bennett IV",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.21,
+       "value": 2.05
+      },
+      {
+       "Player": "Ty Simpson",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.21,
+       "value": 2.05
+      },
+      {
+       "Player": "Kyren Williams",
+       "Position": "RB",
+       "Salary": 5400,
+       "ProjPoints": 7.74,
+       "value": 1.43
+      },
+      {
+       "Player": "Colby Parkinson",
+       "Position": "TE",
+       "Salary": 3500,
+       "ProjPoints": 7.3,
+       "value": 2.09
+      },
+      {
+       "Player": "Rams",
+       "Position": "DST",
+       "Salary": 2800,
+       "ProjPoints": 7.09,
+       "value": 2.53
+      }
+     ],
+     "SEA": [
+      {
+       "Player": "Jaxon Smith-Njigba",
+       "Position": "WR",
+       "Salary": 9000,
+       "ProjPoints": 15.21,
+       "value": 1.69
+      },
+      {
+       "Player": "Sam Darnold",
+       "Position": "QB",
+       "Salary": 5800,
+       "ProjPoints": 13.68,
+       "value": 2.36
+      },
+      {
+       "Player": "Cooper Kupp",
+       "Position": "WR",
+       "Salary": 4100,
+       "ProjPoints": 8.69,
+       "value": 2.12
+      },
+      {
+       "Player": "Emanuel Wilson",
+       "Position": "RB",
+       "Salary": 5600,
+       "ProjPoints": 8.63,
+       "value": 1.54
+      },
+      {
+       "Player": "Jalen Milroe",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.58,
+       "value": 2.15
+      },
+      {
+       "Player": "Nick Mullens",
+       "Position": "QB",
+       "Salary": 4000,
+       "ProjPoints": 8.58,
+       "value": 2.15
+      },
+      {
+       "Player": "Seahawks",
+       "Position": "DST",
+       "Salary": 3300,
+       "ProjPoints": 8.3,
+       "value": 2.52
+      },
+      {
+       "Player": "AJ Barner",
+       "Position": "TE",
+       "Salary": 3900,
+       "ProjPoints": 7.64,
+       "value": 1.96
+      }
+     ]
+    },
+    "leaks_against": {
+     "LAR": {
+      "QB": {
+       "season": 15.6,
+       "recent": 9.3,
+       "delta": -6.3,
+       "trend": "SHRINKING"
+      },
+      "RB": {
+       "season": 18.0,
+       "recent": 10.5,
+       "delta": -7.5,
+       "trend": "SHRINKING"
+      },
+      "WR": {
+       "season": 26.2,
+       "recent": 23.7,
+       "delta": -2.5,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 10.8,
+       "recent": 12.3,
+       "delta": 1.5,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 70.6,
+       "recent": 55.8,
+       "delta": -14.8,
+       "trend": "SHRINKING"
+      }
+     },
+     "SEA": {
+      "QB": {
+       "season": 11.7,
+       "recent": 11.6,
+       "delta": -0.0,
+       "trend": "stable"
+      },
+      "RB": {
+       "season": 20.1,
+       "recent": 18.3,
+       "delta": -1.8,
+       "trend": "stable"
+      },
+      "WR": {
+       "season": 21.9,
+       "recent": 22.4,
+       "delta": 0.5,
+       "trend": "stable"
+      },
+      "TE": {
+       "season": 10.9,
+       "recent": 13.2,
+       "delta": 2.3,
+       "trend": "stable"
+      },
+      "TOT": {
+       "season": 64.6,
+       "recent": 65.6,
+       "delta": 1.0,
+       "trend": "stable"
+      }
+     }
+    }
+   }
+  ],
+  "pool": [
+   {
+    "Player": "Jordan Love",
+    "Position": "QB",
+    "Salary": 6100,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 19.53,
+    "value": 3.2
+   },
+   {
+    "Player": "Josh Allen",
+    "Position": "QB",
+    "Salary": 7100,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 18.88,
+    "value": 2.66
+   },
+   {
+    "Player": "Bo Nix",
+    "Position": "QB",
+    "Salary": 5600,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 17.07,
+    "value": 3.05
+   },
+   {
+    "Player": "Pat Bryant",
+    "Position": "WR",
+    "Salary": 5100,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 16.85,
+    "value": 3.3
+   },
+   {
+    "Player": "Caleb Williams",
+    "Position": "QB",
+    "Salary": 6600,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 16.4,
+    "value": 2.48
+   },
+   {
+    "Player": "James Cook III",
+    "Position": "RB",
+    "Salary": 7700,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 16.14,
+    "value": 2.1
+   },
+   {
+    "Player": "Matthew Golden",
+    "Position": "WR",
+    "Salary": 7000,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 15.4,
+    "value": 2.2
+   },
+   {
+    "Player": "Jaxon Smith-Njigba",
+    "Position": "WR",
+    "Salary": 9000,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 15.21,
+    "value": 1.69
+   },
+   {
+    "Player": "Rome Odunze",
+    "Position": "WR",
+    "Salary": 6100,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 15.02,
+    "value": 2.46
+   },
+   {
+    "Player": "Blake Corum",
+    "Position": "RB",
+    "Salary": 7200,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 15.0,
+    "value": 2.08
+   },
+   {
+    "Player": "DJ Moore",
+    "Position": "WR",
+    "Salary": 6200,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 14.27,
+    "value": 2.3
+   },
+   {
+    "Player": "D'Andre Swift",
+    "Position": "RB",
+    "Salary": 6500,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 14.0,
+    "value": 2.15
+   },
+   {
+    "Player": "Khalil Shakir",
+    "Position": "WR",
+    "Salary": 5200,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 13.88,
+    "value": 2.67
+   },
+   {
+    "Player": "Sam Darnold",
+    "Position": "QB",
+    "Salary": 5800,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 13.68,
+    "value": 2.36
+   },
+   {
+    "Player": "Luther Burden III",
+    "Position": "WR",
+    "Salary": 6300,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 12.79,
+    "value": 2.03
+   },
+   {
+    "Player": "Jonah Coleman",
+    "Position": "RB",
+    "Salary": 6200,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 12.47,
+    "value": 2.01
+   },
+   {
+    "Player": "RJ Harvey",
+    "Position": "RB",
+    "Salary": 5200,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 11.53,
+    "value": 2.22
+   },
+   {
+    "Player": "Kyle Monangai",
+    "Position": "RB",
+    "Salary": 6000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 11.11,
+    "value": 1.85
+   },
+   {
+    "Player": "Jaylen Waddle",
+    "Position": "WR",
+    "Salary": 4900,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 10.88,
+    "value": 2.22
+   },
+   {
+    "Player": "Colston Loveland",
+    "Position": "TE",
+    "Salary": 5000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 8.9,
+    "value": 1.78
+   },
+   {
+    "Player": "Matthew Stafford",
+    "Position": "QB",
+    "Salary": 5400,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 8.87,
+    "value": 1.64
+   },
+   {
+    "Player": "Konata Mumpfield",
+    "Position": "WR",
+    "Salary": 4600,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 8.87,
+    "value": 1.93
+   },
+   {
+    "Player": "Cooper Kupp",
+    "Position": "WR",
+    "Salary": 4100,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 8.69,
+    "value": 2.12
+   },
+   {
+    "Player": "Emanuel Wilson",
+    "Position": "RB",
+    "Salary": 5600,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 8.63,
+    "value": 1.54
+   },
+   {
+    "Player": "Kalif Raymond",
+    "Position": "WR",
+    "Salary": 3600,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 8.51,
+    "value": 2.36
+   },
+   {
+    "Player": "Dalton Kincaid",
+    "Position": "TE",
+    "Salary": 4400,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 8.47,
+    "value": 1.93
+   },
+   {
+    "Player": "Seahawks",
+    "Position": "DST",
+    "Salary": 3300,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 8.3,
+    "value": 2.52
+   },
+   {
+    "Player": "Christian Watson",
+    "Position": "WR",
+    "Salary": 6900,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 8.01,
+    "value": 1.16
+   },
+   {
+    "Player": "Kyren Williams",
+    "Position": "RB",
+    "Salary": 5400,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 7.74,
+    "value": 1.43
+   },
+   {
+    "Player": "AJ Barner",
+    "Position": "TE",
+    "Salary": 3900,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 7.64,
+    "value": 1.96
+   },
+   {
+    "Player": "Troy Franklin",
+    "Position": "WR",
+    "Salary": 3400,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 7.48,
+    "value": 2.2
+   },
+   {
+    "Player": "Savion Williams",
+    "Position": "WR",
+    "Salary": 3500,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 7.4,
+    "value": 2.11
+   },
+   {
+    "Player": "Colby Parkinson",
+    "Position": "TE",
+    "Salary": 3500,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 7.3,
+    "value": 2.09
+   },
+   {
+    "Player": "Packers",
+    "Position": "DST",
+    "Salary": 2700,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 7.22,
+    "value": 2.67
+   },
+   {
+    "Player": "Chris Brooks",
+    "Position": "RB",
+    "Salary": 4800,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 7.16,
+    "value": 1.49
+   },
+   {
+    "Player": "Rams",
+    "Position": "DST",
+    "Salary": 2800,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 7.09,
+    "value": 2.53
+   },
+   {
+    "Player": "Bears",
+    "Position": "DST",
+    "Salary": 3100,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 7.07,
+    "value": 2.28
+   },
+   {
+    "Player": "Sam Roush",
+    "Position": "TE",
+    "Salary": 3300,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 6.6,
+    "value": 2.0
+   },
+   {
+    "Player": "Zavion Thomas",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 6.53,
+    "value": 2.18
+   },
+   {
+    "Player": "Adam Trautman",
+    "Position": "TE",
+    "Salary": 2600,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 6.27,
+    "value": 2.41
+   },
+   {
+    "Player": "Josh Jacobs",
+    "Position": "RB",
+    "Salary": 6300,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 6.2,
+    "value": 0.98
+   },
+   {
+    "Player": "Tyler Higbee",
+    "Position": "TE",
+    "Salary": 3800,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 6.1,
+    "value": 1.61
+   },
+   {
+    "Player": "Zach Charbonnet",
+    "Position": "RB",
+    "Salary": 6100,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 6.08,
+    "value": 1.0
+   },
+   {
+    "Player": "Courtland Sutton",
+    "Position": "WR",
+    "Salary": 3700,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 6.04,
+    "value": 1.63
+   },
+   {
+    "Player": "Bills",
+    "Position": "DST",
+    "Salary": 3000,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.99,
+    "value": 2.0
+   },
+   {
+    "Player": "Evan Engram",
+    "Position": "TE",
+    "Salary": 2700,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.84,
+    "value": 2.16
+   },
+   {
+    "Player": "Dawson Knox",
+    "Position": "TE",
+    "Salary": 2900,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.82,
+    "value": 2.01
+   },
+   {
+    "Player": "Velus Jones Jr.",
+    "Position": "RB",
+    "Salary": 4600,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 5.77,
+    "value": 1.25
+   },
+   {
+    "Player": "Jonnu Smith",
+    "Position": "TE",
+    "Salary": 3000,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 5.7,
+    "value": 1.9
+   },
+   {
+    "Player": "Keon Coleman",
+    "Position": "WR",
+    "Salary": 3200,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.64,
+    "value": 1.76
+   },
+   {
+    "Player": "Jackson Hawes",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.6,
+    "value": 2.24
+   },
+   {
+    "Player": "Broncos",
+    "Position": "DST",
+    "Salary": 2500,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.57,
+    "value": 2.23
+   },
+   {
+    "Player": "Tutu Atwell",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 5.49,
+    "value": 1.83
+   },
+   {
+    "Player": "Bo Melton",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 5.44,
+    "value": 1.81
+   },
+   {
+    "Player": "Max Klare",
+    "Position": "TE",
+    "Salary": 2800,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 5.43,
+    "value": 1.94
+   },
+   {
+    "Player": "Salvon Ahmed",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 5.32,
+    "value": 1.33
+   },
+   {
+    "Player": "Ty Johnson",
+    "Position": "RB",
+    "Salary": 4200,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.3,
+    "value": 1.26
+   },
+   {
+    "Player": "Marvin Mims Jr.",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.23,
+    "value": 1.74
+   },
+   {
+    "Player": "Nate Adkins",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.2,
+    "value": 2.08
+   },
+   {
+    "Player": "Dallen Bentley",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.2,
+    "value": 2.08
+   },
+   {
+    "Player": "Mitchell Fraboni",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.2,
+    "value": 2.08
+   },
+   {
+    "Player": "Hayden Large",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 5.07,
+    "value": 2.03
+   },
+   {
+    "Player": "Qadir Ismail",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 5.07,
+    "value": 2.03
+   },
+   {
+    "Player": "MarShawn Lloyd",
+    "Position": "RB",
+    "Salary": 4300,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 5.02,
+    "value": 1.17
+   },
+   {
+    "Player": "Eric Saubert",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 5.02,
+    "value": 2.01
+   },
+   {
+    "Player": "Nick Kallerup",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 5.02,
+    "value": 2.01
+   },
+   {
+    "Player": "Jack Stoll",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 4.99,
+    "value": 2.0
+   },
+   {
+    "Player": "Mark Redman",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 4.97,
+    "value": 1.99
+   },
+   {
+    "Player": "Tanner Arkin",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 4.97,
+    "value": 1.99
+   },
+   {
+    "Player": "Rashid Shaheed",
+    "Position": "WR",
+    "Salary": 3100,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 4.6,
+    "value": 1.48
+   },
+   {
+    "Player": "Jahdae Walker",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 4.59,
+    "value": 1.53
+   },
+   {
+    "Player": "Roschon Johnson",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 4.52,
+    "value": 1.13
+   },
+   {
+    "Player": "Skyy Moore",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 4.52,
+    "value": 1.51
+   },
+   {
+    "Player": "J. Michael Sturdivant",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 4.52,
+    "value": 1.51
+   },
+   {
+    "Player": "Skyler Bell",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 4.36,
+    "value": 1.45
+   },
+   {
+    "Player": "Greg Dortch",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 4.36,
+    "value": 1.45
+   },
+   {
+    "Player": "Kaleb Johnson",
+    "Position": "RB",
+    "Salary": 4500,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 4.32,
+    "value": 0.96
+   },
+   {
+    "Player": "Xavier Smith",
+    "Position": "WR",
+    "Salary": 3300,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 4.31,
+    "value": 1.31
+   },
+   {
+    "Player": "Adam Prentice",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 4.24,
+    "value": 1.06
+   },
+   {
+    "Player": "Tory Horton",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 4.19,
+    "value": 1.4
+   },
+   {
+    "Player": "Brennan Presley",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 4.15,
+    "value": 1.38
+   },
+   {
+    "Player": "CJ Daniels",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 4.08,
+    "value": 1.36
+   },
+   {
+    "Player": "Tyler Badie",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 4.06,
+    "value": 1.01
+   },
+   {
+    "Player": "Ray Davis",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 4.03,
+    "value": 1.01
+   },
+   {
+    "Player": "Ronnie Rivers",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 3.99,
+    "value": 1.0
+   },
+   {
+    "Player": "Brady Russell",
+    "Position": "RB",
+    "Salary": 4000,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 3.97,
+    "value": 0.99
+   },
+   {
+    "Player": "Tyrell Shavers",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 3.95,
+    "value": 1.32
+   },
+   {
+    "Player": "Keleki Latu",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 2.81,
+    "value": 1.12
+   },
+   {
+    "Player": "Irvin Charles",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 2.09,
+    "value": 0.7
+   }
+  ],
+  "dst": [
+   {
+    "Player": "Seahawks",
+    "Position": "DST",
+    "Salary": 3300,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 8.3,
+    "value": 2.52
+   },
+   {
+    "Player": "Packers",
+    "Position": "DST",
+    "Salary": 2700,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 7.22,
+    "value": 2.67
+   },
+   {
+    "Player": "Rams",
+    "Position": "DST",
+    "Salary": 2800,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 7.09,
+    "value": 2.53
+   },
+   {
+    "Player": "Bears",
+    "Position": "DST",
+    "Salary": 3100,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 7.07,
+    "value": 2.28
+   },
+   {
+    "Player": "Bills",
+    "Position": "DST",
+    "Salary": 3000,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.99,
+    "value": 2.0
+   },
+   {
+    "Player": "Broncos",
+    "Position": "DST",
+    "Salary": 2500,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.57,
+    "value": 2.23
+   }
+  ],
+  "cheap": [
+   {
+    "Player": "Adam Trautman",
+    "Position": "TE",
+    "Salary": 2600,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 6.27,
+    "value": 2.41
+   },
+   {
+    "Player": "Kalif Raymond",
+    "Position": "WR",
+    "Salary": 3600,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 8.51,
+    "value": 2.36
+   },
+   {
+    "Player": "Jackson Hawes",
+    "Position": "TE",
+    "Salary": 2500,
+    "Team": "BUF",
+    "Opponent": "DEN",
+    "ProjPoints": 5.6,
+    "value": 2.24
+   },
+   {
+    "Player": "Jaylen Waddle",
+    "Position": "WR",
+    "Salary": 4900,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 10.88,
+    "value": 2.22
+   },
+   {
+    "Player": "Troy Franklin",
+    "Position": "WR",
+    "Salary": 3400,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 7.48,
+    "value": 2.2
+   },
+   {
+    "Player": "Zavion Thomas",
+    "Position": "WR",
+    "Salary": 3000,
+    "Team": "CHI",
+    "Opponent": "GB",
+    "ProjPoints": 6.53,
+    "value": 2.18
+   },
+   {
+    "Player": "Evan Engram",
+    "Position": "TE",
+    "Salary": 2700,
+    "Team": "DEN",
+    "Opponent": "BUF",
+    "ProjPoints": 5.84,
+    "value": 2.16
+   },
+   {
+    "Player": "Cooper Kupp",
+    "Position": "WR",
+    "Salary": 4100,
+    "Team": "SEA",
+    "Opponent": "LAR",
+    "ProjPoints": 8.69,
+    "value": 2.12
+   },
+   {
+    "Player": "Savion Williams",
+    "Position": "WR",
+    "Salary": 3500,
+    "Team": "GB",
+    "Opponent": "CHI",
+    "ProjPoints": 7.4,
+    "value": 2.11
+   },
+   {
+    "Player": "Colby Parkinson",
+    "Position": "TE",
+    "Salary": 3500,
+    "Team": "LAR",
+    "Opponent": "SEA",
+    "ProjPoints": 7.3,
+    "value": 2.09
+   }
+  ],
+  "flags": {
+   "GB@CHI": [
+    [
+     "amber",
+     "WIND 20 MPH \u00b7 PASSING DISCOUNTED"
+    ],
+    [
+     "amber",
+     "WATSON Q HALVED 8.01"
+    ],
+    [
+     "amber",
+     "JACOBS Q HALVED 6.20"
+    ]
+   ],
+   "BUF@DEN": [
+    [
+     "green",
+     "ALLEN + COOK + BRYANT Q-FREE"
+    ],
+    [
+     "amber",
+     "TE LEAK VS DEN +11.4 STALE"
+    ]
+   ],
+   "LAR@SEA": [
+    [
+     "red",
+     "ADAMS + PUKA IR \u00b7 EXCLUDED"
+    ],
+    [
+     "amber",
+     "CHARBONNET Q HALVED 6.08"
+    ],
+    [
+     "amber",
+     "STAFFORD 8.87 TRAP"
+    ]
+   ]
+  },
+  "ptag": {
+   "Christian Watson": [
+    "amber",
+    "Q \u00b7 HALVED"
+   ],
+   "Josh Jacobs": [
+    "amber",
+    "Q \u00b7 HALVED"
+   ],
+   "Zach Charbonnet": [
+    "amber",
+    "Q \u00b7 HALVED"
+   ],
+   "Matthew Stafford": [
+    "red",
+    "TRAP"
+   ],
+   "Colby Parkinson": [
+    "green",
+    "CHEAP CEILING"
+   ],
+   "Jackson Hawes": [
+    "amber",
+    "PRAYER \u00b7 THIN ROLE"
+   ]
+  },
+  "wx": {
+   "GB@CHI": "20 MPH WIND",
+   "BUF@DEN": "5 MPH",
+   "LAR@SEA": "7 MPH"
+  },
+  "move": {
+   "GB@CHI": "CHI 26.0",
+   "BUF@DEN": "BUF 27.8",
+   "LAR@SEA": "SEA 21.0"
+  },
+  "short": {
+   "BUF@DEN": "ALLEN + COOK + BRYANT Q-FREE",
+   "GB@CHI": "WIND 20 MPH \u00b7 WATSON/JACOBS Q HALVED",
+   "LAR@SEA": "ADAMS + PUKA IR \u00b7 STAFFORD TRAP"
+  },
+  "gc": {
+   "BUF@DEN": {
+    "tier": "yes",
+    "tl": "YES \u00b7 TARGET \u00b7 52.5 THU \u00b7 BUF IMPLIED 27.75",
+    "v": [
+     "Allen + Cook. ",
+     "Bryant bring-back."
+    ],
+    "stack": "BUF",
+    "trap": "Trap: QB/TE leaks vs DEN (+6.7/+11.4) stale Nov 22. Nix 17.07 is the other QB door, not both.",
+    "cheap": "Waddle $4,900 / 10.88 \u00b7 Hawes $2,500 TE dart vs DEN leak \u2014 PRAYER role, flagged."
+   },
+   "GB@CHI": {
+    "tier": "play",
+    "tl": "PLAYABLE \u00b7 48.5 THU \u00b7 CHI IMPLIED 26.0 \u00b7 WIND 20",
+    "v": [
+     "Love + Golden. ",
+     "Wind caps it."
+    ],
+    "stack": "GB",
+    "trap": "Trap: 20 mph wind already discounts passing \u2014 recheck Fri AM. Watson/Jacobs sit \u2192 Golden + Brooks absorb.",
+    "cheap": "Raymond $3,600 / 8.51 \u00b7 2.36/1k \u00b7 Loveland TE vs GB leak +2.6 stale."
+   },
+   "LAR@SEA": {
+    "tier": "fade",
+    "tl": "FADE / GATE \u00b7 38.5 THU \u00b7 LAR IMPLIED 17.5",
+    "v": [
+     "Corum or JSN. ",
+     "38.5 floor."
+    ],
+    "stack": "SEA",
+    "trap": "Trap: Adams + Puka IR \u2014 Stafford 8.87 is a trap. Charbonnet Q halved; Wilson 8.63 absorbs.",
+    "cheap": "Parkinson $3,500 / 7.30 \u2014 cheap ceiling: proven touches, TE leak vs SEA +2.3 stale."
+   }
+  },
+  "core_slots": [
+   "Jordan Love",
+   "James Cook III",
+   "Blake Corum",
+   "Matthew Golden",
+   "Pat Bryant",
+   null,
+   null,
+   null,
+   null
+  ],
+  "gates": {
+   "cleared": [
+    "Love 19.53",
+    "Golden 15.40",
+    "Cook 16.14",
+    "Bryant 16.85",
+    "Corum 15.00",
+    "Allen 18.88",
+    "Nix 17.07",
+    "Caleb 16.40",
+    "JSN 15.21",
+    "Odunze 15.02"
+   ],
+   "rows": [
+    [
+     "Davante Adams",
+     "IR \u00b7 EXCLUDED FROM BAKE",
+     "red"
+    ],
+    [
+     "Puka Nacua",
+     "IR \u00b7 EXCLUDED FROM BAKE",
+     "red"
+    ],
+    [
+     "Cole Kmet",
+     "IR \u00b7 EXCLUDED",
+     "red"
+    ],
+    [
+     "Tucker Kraft",
+     "IR \u00b7 EXCLUDED",
+     "red"
+    ],
+    [
+     "Luke Musgrave",
+     "OUT \u00b7 EXCLUDED",
+     "red"
+    ],
+    [
+     "Christian Watson",
+     "Q \u00b7 HALVED 8.01 \u00b7 GOLDEN ABSORBS",
+     "amber"
+    ],
+    [
+     "Josh Jacobs",
+     "Q \u00b7 HALVED 6.20 \u00b7 BROOKS ABSORBS",
+     "amber"
+    ],
+    [
+     "Zach Charbonnet",
+     "Q \u00b7 HALVED 6.08 \u00b7 WILSON ABSORBS",
+     "amber"
+    ],
+    [
+     "Chicago wind",
+     "20 MPH AT KICKOFF \u00b7 RECHECK FRI AM",
+     "amber"
+    ],
+    [
+     "Matthew Stafford",
+     "TRAP \u00b7 8.87 \u00b7 LAR IMPLIED 17.5",
+     "amber"
+    ]
+   ]
+  },
+  "stamp": "Thu bake \u00b7 Fri 25"
+ }
+}

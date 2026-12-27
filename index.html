@@ -553,7 +553,7 @@ nav button{min-height:52px;font-size:10px}
  color:#ff8fa3;font-size:16px;font-weight:900}
 .slotrow.empty .slotx{color:#5b9bff;font-size:20px}
 .slotx:active{background:#1a2f52}
-#page-build .buildactions,#page-xbuild .buildactions{grid-template-columns:repeat(4,1fr)}
+#page-build .buildactions,#page-xbuild .buildactions{grid-template-columns:repeat(3,1fr)}
 #page-build .buildactions button,#page-xbuild .buildactions button{font-size:10px;letter-spacing:.8px;padding:0 2px}
 .buildactions button.arm{border-color:#ff5a6e;background:#260f16;color:#ffd3db}
 /* pool picker sheet: full height, list scrolls inside only */
@@ -629,6 +629,26 @@ nav button{min-height:52px;font-size:10px}
  .slotnm{font-size:12.5px}
  #page-build .buildactions button,#page-xbuild .buildactions button{min-height:44px}
 }
+.datastamp{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:1.4px;color:#5f728e}
+.updchip{flex:0 0 auto;min-height:44px;border-radius:12px;border:1px solid #ff8a3d;background:#26180a;color:#ffcf9e;font-size:11px;font-weight:900;letter-spacing:.8px;padding:10px 12px;text-align:left}
+.labbtnrow{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.labbtnrow .bigbtn{width:auto}
+.bigbtn.alt{background:#0c1830;border:1px solid #2a4066;color:#9cc4ff}
+.impnote{font-size:10px;font-weight:700;color:#7d90ab;align-self:center}
+.improw{flex:0 0 auto;display:flex;gap:8px;align-items:center}
+.impfile{display:inline-flex;align-items:center;min-height:46px;border-radius:12px;border:1px solid #2f5da8;background:#10203c;color:#cfe4ff;font-size:11px;font-weight:900;letter-spacing:1px;padding:10px 14px;cursor:pointer}
+.imptext{flex:0 0 auto;width:100%;border-radius:12px;border:1px solid #2a4066;background:#0c1626;color:#f4f7fb;font:inherit;font-size:13px;font-weight:600;padding:10px 12px;outline:none;resize:none}
+.imptext:focus{border-color:#5b9bff}
+.impbtn{flex:1 1 auto;min-height:46px;border-radius:12px;border:1px solid #2f5da8;background:#2f5da8;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.2px}
+.impbtn.ghost{flex:0 0 auto;background:#0c1830;border-color:#5c2434;color:#ffb3c0;padding:0 14px}
+.impbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.impscroll{flex:0 0 auto;max-height:38vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.exprow{grid-template-columns:1fr auto 64px;flex:0 0 auto;min-height:48px;padding-top:6px;padding-bottom:6px}
+.expbar{display:block;height:8px;border-radius:99px;background:#16263f;overflow:hidden}
+.expbar i{display:block;height:100%;background:#ff8a3d;border-radius:99px}
+.impline{grid-template-columns:1fr auto;flex:0 0 auto;min-height:56px;padding-top:8px;padding-bottom:8px;text-align:left;width:100%}
+.impline .nm{white-space:normal;line-height:1.35}
+.impline .nm small{white-space:normal;line-height:1.35}
 </style></head><body>
 <div class="app">
 <div class="pages" id="pages">
@@ -637,6 +657,8 @@ nav button{min-height:52px;font-size:10px}
   <span class="pill"><i></i>WED BAKE · SAT GATES</span></div>
  <h1 class="verdictline">Ward's slate. <span class="acc">51.5 · 46.5</span></h1>
  <div class="sub">8 game cards · tap a game · 6 OUT Sat · leaks stale Nov 22</div>
+ <div class="datastamp" id="dataStamp">DATA · EMBEDDED BAKE</div>
+ <button class="updchip" id="updChip" hidden></button>
  <div class="slateswitch" role="tablist" aria-label="Slate"><button class="on" data-mode="sun">SUN · W16 · 8 GAMES</button><button data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
  <div class="timeline" id="sunTimeline">
   <div class="now" data-pass="sat"><b>SAT</b><small>✓ GATES</small></div>
@@ -675,7 +697,7 @@ nav button{min-height:52px;font-size:10px}
  <div class="statusrow"><div class="bstatus" id="bStatus" role="status">0/9 filled — tap QB to start, or load the Core 5.</div>
   <button class="corebtn" id="bCore">LOAD CORE 5</button></div>
  <div class="slots" id="bSlots"></div>
- <div class="buildactions"><button id="bSave">SAVE</button><button id="bCopy">COPY</button><button id="bSaved">SAVED · 0</button><button id="bClear">CLEAR</button></div>
+ <div class="buildactions"><button id="bSave">SAVE</button><button id="bCopy">COPY</button><button id="bSaved">SAVED · 0</button><button id="bShare">SHARE ↗</button><button id="bImport">IMPORT</button><button id="bClear">CLEAR</button></div>
  <div class="note">Wed bake · Sat gates · OUT = override tap · leaks stale Nov 22</div>
  <div hidden><div class="capalert" id="bCapAlert"></div><div class="priced" id="bPriced"></div><div class="nodes" id="nodes"></div></div>
 </section>
@@ -722,6 +744,7 @@ nav button{min-height:52px;font-size:10px}
   <span class="pill"><i></i>THU BAKE · FRI 25</span></div>
  <h1 class="verdictline">Love's slate. <span class="acc">52.5 · 48.5</span></h1>
  <div class="sub">3 games · BUF 27.75 implied high · LAR 17.5 low · leaks stale Nov 22</div>
+ <div class="datastamp" id="xDataStamp">DATA · EMBEDDED BAKE</div>
  <div class="slateswitch" role="tablist" aria-label="Slate"><button data-mode="sun">SUN · W16 · 8 GAMES</button><button class="xon" data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
  <div class="timeline">
   <div class="now"><b>THU</b><small>✓ BAKE</small></div>
@@ -756,7 +779,7 @@ nav button{min-height:52px;font-size:10px}
  <div class="statusrow"><div class="bstatus" id="xbStatus" role="status">0/9 filled — tap QB to start, or load the Core 5.</div>
   <button class="corebtn" id="xbCore">LOAD CORE 5</button></div>
  <div class="slots" id="xbSlots"></div>
- <div class="buildactions"><button id="xbSave">SAVE</button><button id="xbCopy">COPY</button><button id="xbSaved">SAVED · 0</button><button id="xbClear">CLEAR</button></div>
+ <div class="buildactions"><button id="xbSave">SAVE</button><button id="xbCopy">COPY</button><button id="xbSaved">SAVED · 0</button><button id="xbShare">SHARE ↗</button><button id="xbImport">IMPORT</button><button id="xbClear">CLEAR</button></div>
  <div class="note">Thu bake · Q halved · wind recheck Fri AM · leaks stale Nov 22</div>
  <div hidden><div class="capalert" id="xbCapAlert"></div><div class="priced" id="xbPriced"></div><div class="nodes" id="xnodes"></div></div>
 </section>
@@ -814,7 +837,7 @@ nav button{min-height:52px;font-size:10px}
   <span class="mchip green">CLEARED · BOWERS · PITTS</span>
   <span class="mchip" id="labLockChip">LOCKS 0 · BANS 0</span>
  </div>
- <button class="bigbtn" id="labSavedBtn">SAVED BUILDS · 0 →</button>
+ <div class="labbtnrow"><button class="bigbtn" id="labSavedBtn">SAVED BUILDS · 0 →</button><button class="bigbtn alt" id="labImportBtn">IMPORT DK CSV →</button></div>
  <div class="note">Wed bake pool · Sat gates · ownership estimated · no auto lineups, ever</div>
 </section>
 <div class="scrim" id="scrim"></div>
@@ -879,12 +902,12 @@ function showPage(id){
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){
  b.onclick=function(){showPage(b.dataset.nav)}});
-(function(){
+function renderTiers(){
  var tiers=[["yes","TARGET · BUILD HERE","th-target"],["play","PLAYABLE · ONE ANGLE","th-play"],
             ["fade","FADE / GATE · WAIT OR SKIP","th-fade"]];
  var html="";
  tiers.forEach(function(t){
-  var gs=DATA.games.filter(function(g){return GC[g.game].tier===t[0]})
+  var gs=DATA.games.filter(function(g){return (GC[g.game]||{}).tier===t[0]})
    .sort(function(a,b){return b.total-a.total});
   html+='<div class="tierhead '+t[2]+'"><span>'+t[1]+'</span><small>'+gs.length+' GAMES</small></div>';
   gs.forEach(function(g){
@@ -901,7 +924,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b)
  document.getElementById("tiers").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll(".grow"),function(b){
   b.onclick=function(){openGame(b.dataset.g)}});
-})();
+} renderTiers();
 function sliderCard(g,def,off){
  var l=bestLeak(g,def),lk=g.leaks_against[def][l.pos],who=posPlayer(g,off,l.pos);
  var color=TC[off]||"#5b9bff",spot=l.d>=2;
@@ -1097,16 +1120,16 @@ document.getElementById("pinCore").onclick=function(){showPage("build")};
 document.getElementById("pinCore2").onclick=function(){showPage("build")};
 document.getElementById("pinCheap").onclick=function(){showPage("build");openSheet(3)};
 buildMath();
-(function(){
- var cleared=["Ward 20.69","Pollard 17.90","CMC 18.08","Hubbard 17.60","Olave 15.07","Bowers ✓ cleared","Pitts ✓ cleared","Tucker TB lead","Kittle funnel"];
+function renderGates(){
+ var cleared=(window.GATE_SUN&&window.GATE_SUN.cleared)||["Ward 20.69","Pollard 17.90","CMC 18.08","Hubbard 17.60","Olave 15.07","Bowers ✓ cleared","Pitts ✓ cleared","Tucker TB lead","Kittle funnel"];
  document.getElementById("gateCleared").innerHTML=cleared.map(function(c){
   return '<span class="mchip green">'+esc(c)+"</span>"}).join("");
- var rows=[["Bijan Robinson","OUT SAT · ATL GUTTED","red"],["Drake London","OUT SAT · PITTS CLEARED","red"],["Bucky Irving","OUT SAT · TUCKER TB LEAD","red"],["Mike Evans","OUT SAT · SF FUNNEL","red"],["Deebo Samuel Sr.","OUT SAT · CMC/KITTLE","red"],["Carnell Tate","OUT SAT · AYOMANOR/RIDLEY","red"],["Brock Bowers","CLEARED SAT · 11.68 FULL-GO","green"],["Kyle Pitts Sr.","CLEARED SAT · 8.96","green"],["Rhamondre Stevenson","Q · 12.99 UNDISCOUNTED","amber"],["Lamar Jackson","IR · Brissett 12.13 BAL","red"],["Drake Maye","OUT · DeVito 12.59 NE","red"],["Tyler Shough","OUT · Rattler 17.43 NO","red"]];
+ var rows=(window.GATE_SUN&&window.GATE_SUN.rows)||[["Bijan Robinson","OUT SAT · ATL GUTTED","red"],["Drake London","OUT SAT · PITTS CLEARED","red"],["Bucky Irving","OUT SAT · TUCKER TB LEAD","red"],["Mike Evans","OUT SAT · SF FUNNEL","red"],["Deebo Samuel Sr.","OUT SAT · CMC/KITTLE","red"],["Carnell Tate","OUT SAT · AYOMANOR/RIDLEY","red"],["Brock Bowers","CLEARED SAT · 11.68 FULL-GO","green"],["Kyle Pitts Sr.","CLEARED SAT · 8.96","green"],["Rhamondre Stevenson","Q · 12.99 UNDISCOUNTED","amber"],["Lamar Jackson","IR · Brissett 12.13 BAL","red"],["Drake Maye","OUT · DeVito 12.59 NE","red"],["Tyler Shough","OUT · Rattler 17.43 NO","red"]];
  document.getElementById("gateRows").innerHTML=rows.map(function(r){
   return '<div class="lrow gaterow"><span class="nm">'+esc(r[0])+"</span>"+
    '<span class="mchip '+r[2]+'">'+esc(r[1])+"</span></div>"}).join("");
-})();
-(function(){
+} renderGates();
+function renderHeat(){
  var gs=DATA.games.slice().sort(function(a,b){return b.total-a.total});
  document.getElementById("heatRows").innerHTML=gs.map(function(g){
   var teams=g.game.split("@");
@@ -1124,7 +1147,7 @@ buildMath();
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll(".heatrow"),function(b){
   b.onclick=function(){openGame(b.dataset.g)}});
-})();
+} renderHeat();
 var rpsMode="leak";
 function renderRps(){
  var rows=[];
@@ -1234,12 +1257,12 @@ Array.prototype.forEach.call(document.querySelectorAll("#mainnav button"),functi
  b.onclick=function(){if(b.dataset.nav==="lab"){mode="sun";showPage("lab")}else if(mode==="xmas")showX("x"+b.dataset.nav);else showPage(b.dataset.nav)}});
 Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
  b.onclick=function(){setMode(b.dataset.mode)}});
-(function(){
+function renderXTiers(){
  var tiers=[["yes","TARGET · BUILD HERE","th-target"],["play","PLAYABLE · WIND GATE","th-play"],
             ["fade","FADE / GATE · WAIT OR SKIP","th-fade"]];
  var html="";
  tiers.forEach(function(t){
-  var gs=XDATA.games.filter(function(g){return XGC[g.game].tier===t[0]});
+  var gs=XDATA.games.filter(function(g){return (XGC[g.game]||{}).tier===t[0]});
   html+='<div class="tierhead '+t[2]+'"><span>'+t[1]+'</span><small>'+gs.length+(gs.length===1?" GAME":" GAMES")+'</small></div>';
   gs.forEach(function(g){
    var teams=g.game.split("@"),top=xTop(g);
@@ -1255,7 +1278,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b
  document.getElementById("xtiers").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll("[data-xg]"),function(b){
   b.onclick=function(){openXGame(b.dataset.xg)}});
-})();
+} renderXTiers();
 var curXGameKey="BUF@DEN";
 function openXGame(key){
  curXGameKey=key;
@@ -1400,11 +1423,11 @@ document.getElementById("xpinCore").onclick=function(){showX("xbuild")};
 document.getElementById("xpinCore2").onclick=function(){showX("xbuild")};
 document.getElementById("xpinCheap").onclick=function(){showX("xbuild");openXSheet(3)};
 xBuildMath();
-(function(){
- var cleared=["Love 19.53","Golden 15.40","Cook 16.14","Bryant 16.85","Corum 15.00","Allen 18.88","Nix 17.07","Caleb 16.40","JSN 15.21","Odunze 15.02"];
+function renderXGates(){
+ var cleared=(window.GATE_XMAS&&window.GATE_XMAS.cleared)||["Love 19.53","Golden 15.40","Cook 16.14","Bryant 16.85","Corum 15.00","Allen 18.88","Nix 17.07","Caleb 16.40","JSN 15.21","Odunze 15.02"];
  document.getElementById("xgateCleared").innerHTML=cleared.map(function(c){
   return '<span class="mchip green">'+esc(c)+"</span>"}).join("");
- var rows=[["Davante Adams","IR · EXCLUDED FROM BAKE","red"],["Puka Nacua","IR · EXCLUDED FROM BAKE","red"],
+ var rows=(window.GATE_XMAS&&window.GATE_XMAS.rows)||[["Davante Adams","IR · EXCLUDED FROM BAKE","red"],["Puka Nacua","IR · EXCLUDED FROM BAKE","red"],
  ["Cole Kmet","IR · EXCLUDED","red"],["Tucker Kraft","IR · EXCLUDED","red"],["Luke Musgrave","OUT · EXCLUDED","red"],
  ["Christian Watson","Q · HALVED 8.01 · GOLDEN ABSORBS","amber"],["Josh Jacobs","Q · HALVED 6.20 · BROOKS ABSORBS","amber"],
  ["Zach Charbonnet","Q · HALVED 6.08 · WILSON ABSORBS","amber"],["Chicago wind","20 MPH AT KICKOFF · RECHECK FRI AM","amber"],
@@ -1412,8 +1435,8 @@ xBuildMath();
  document.getElementById("xgateRows").innerHTML=rows.map(function(r){
   return '<div class="lrow gaterow"><span class="nm">'+esc(r[0])+"</span>"+
    '<span class="mchip '+r[2]+'">'+esc(r[1])+"</span></div>"}).join("");
-})();
-(function(){
+} renderXGates();
+function renderXHeat(){
  var gs=XDATA.games.slice().sort(function(a,b){return b.total-a.total});
  document.getElementById("xheatRows").innerHTML=gs.map(function(g){
   var teams=g.game.split("@");
@@ -1431,7 +1454,7 @@ xBuildMath();
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-xheat]"),function(b){
   b.onclick=function(){openXGame(b.dataset.xheat)}});
-})();
+} renderXHeat();
 var xrpsMode="leak";
 function renderXRps(){
  var rows=[];
@@ -2186,7 +2209,7 @@ openSaved=function(){
     "/9 · "+fmt$(b.sal)+" · "+(+b.proj).toFixed(2)+
     "<small>"+esc(names||"empty")+" · left "+fmt$(b.left)+(whenTxt?" · "+whenTxt:"")+"</small></span>"+
     '<span class="lb"><button data-loadbuild="'+i+'">LOAD</button>'+
-    '<button data-copybuild="'+i+'">COPY</button>'+
+    '<button data-sharebuild="'+i+'">SHARE ↗</button>'+'<button data-copybuild="'+i+'">COPY</button>'+
     '<button data-delbuild="'+i+'" aria-label="Delete saved build">✕</button></span></div>'}).join("")+"</div>"
   :'<div class="elsechip">No saved builds yet — build your nine in Build, tap SAVE.</div><div class="labrows"></div>';
  labSheet("SAVED BUILDS","SAVED ON THIS DEVICE · LOAD TO KEEP BUILDING",
@@ -2369,5 +2392,506 @@ document.getElementById("scrim").onclick=closeSheet;
 renderBuilder("sun");renderBuilder("xmas");labChipSync();
 renderBoard();renderXBoard();
 openGame(curGameKey);openXGame(curXGameKey);showPage("slate");
+</script>
+<script>
+/* ===== GitHub upgrades: data split · shareable builds · DK CSV import =====
+   1) DATA SPLIT — on GitHub Pages the app loads data/slate.json (relative,
+      cache:no-store) and lets it override the embedded bake. Any failure
+      (Muse webview, file://, 404, bad JSON) silently keeps embedded data.
+      Schema: {version, stamp, sun:{...}, xmas:{...}} where each slate may
+      carry games/top_board/cheap_value/dst/pool/cheap/labpool/out/flags/
+      ptag/wx/move/gc/core_slots/gates — same shapes as the embedded vars.
+      Only sections present are replaced. Version is re-checked every 5 min
+      and when the tab becomes visible; a newer version loads in place, or
+      waits behind an UPDATE READY chip if Phil has work at risk.
+   2) SHARE LINKS — #b=<base64url {v,kind,slots}> loads that nine in Build.
+   3) DK CSV IMPORT — entries/lineups exports or pasted text; exposures +
+      per-lineup salary/proj; tap a lineup to load it. Stored on device. */
+var EMBEDDED_VERSION="embedded-w16-sat-gates";
+var dataState={source:"embedded",version:EMBEDDED_VERSION,
+ stamp:"Wed bake · Sat gates",pending:null,pendingToasted:false};
+window.UPSIDE_DATA=dataState;
+
+function validGames(gs){
+ return Array.isArray(gs)&&gs.length>0&&gs.every(function(g){
+  return g&&typeof g.game==="string"&&typeof g.total==="number"&&
+   g.sides&&typeof g.sides==="object"&&
+   Object.keys(g.sides).every(function(t){return Array.isArray(g.sides[t])})});
+}
+function validSlateData(d){
+ if(!d||typeof d!=="object")return false;
+ if(typeof d.version!=="string"&&typeof d.version!=="number")return false;
+ var any=false;
+ ["sun","xmas"].forEach(function(k){
+  var s=d[k];if(!s||typeof s!=="object")return;
+  if(s.games!==undefined&&!validGames(s.games))throw 0;
+  any=true});
+ return any;
+}
+function synthCards(games,cards,wx,move,short){
+ games.forEach(function(g){
+  var t=g.game.split("@");
+  if(!cards[g.game])cards[g.game]={tier:"play",
+   tl:"PLAYABLE · "+g.total+" · LIVE DATA",v:[g.game+" — ","live data file."],
+   stack:t[1]||t[0],trap:"Live data file — check gates before lock.",
+   cheap:"See Board / LAB pool for cheap value."};
+  if(wx&&!wx[g.game])wx[g.game]=["—"];
+  if(move&&!move[g.game])move[g.game]="";
+  if(short&&!short[g.game])short[g.game]="LIVE DATA";});
+}
+function applySlateData(d){
+ var sun=d.sun||{},x=d.xmas||{};
+ if(sun.out&&typeof sun.out==="object"){OUT=sun.out;LABOUT=sun.out}
+ if(Array.isArray(sun.games)){
+  DATA.games=sun.games;
+  DATA.games.forEach(function(g){Object.keys(g.sides).forEach(function(t){
+   g.sides[t]=applyGates(g.sides[t]).sort(function(a,b){
+    return (a.out?1:0)-(b.out?1:0)||b.ProjPoints-a.ProjPoints})})});
+ }
+ if(Array.isArray(sun.top_board)){DATA.top_board=applyGates(sun.top_board)
+  .filter(function(p){return !p.out})
+  .sort(function(a,b){return b.ProjPoints-a.ProjPoints})}
+ if(Array.isArray(sun.cheap_value)){DATA.cheap_value=applyGates(sun.cheap_value)
+  .filter(function(p){return !p.out})}
+ if(Array.isArray(sun.dst))DATA.dst=sun.dst;
+ if(Array.isArray(sun.labpool)&&sun.labpool.length)LABPOOL=sun.labpool;
+ if(sun.flags&&typeof sun.flags==="object")GFLAGS=sun.flags;
+ if(sun.wx&&typeof sun.wx==="object")WX=sun.wx;
+ if(sun.move&&typeof sun.move==="object")MOVE=sun.move;
+ if(sun.gc&&typeof sun.gc==="object")GC=sun.gc;
+ if(sun.ptag&&typeof sun.ptag==="object")
+  Object.keys(sun.ptag).forEach(function(k){PTAG[k]=sun.ptag[k]});
+ if(Array.isArray(sun.core_slots)&&sun.core_slots.length===9)
+  CORE_SLOTS.sun=sun.core_slots.slice();
+ if(sun.gates&&typeof sun.gates==="object")window.GATE_SUN=sun.gates;
+ synthCards(DATA.games,GC,WX,MOVE,null);
+ if(Array.isArray(x.games))XDATA.games=x.games;
+ if(Array.isArray(x.pool)&&x.pool.length)XDATA.pool=x.pool;
+ if(Array.isArray(x.dst))XDATA.dst=x.dst;
+ if(Array.isArray(x.cheap))XDATA.cheap=x.cheap;
+ if(x.flags&&typeof x.flags==="object")XFLAGS=x.flags;
+ if(x.wx&&typeof x.wx==="object")XWX=x.wx;
+ if(x.move&&typeof x.move==="object")XMOVE=x.move;
+ if(x.short&&typeof x.short==="object")XSHORT=x.short;
+ if(x.gc&&typeof x.gc==="object")XGC=x.gc;
+ if(x.ptag&&typeof x.ptag==="object")
+  Object.keys(x.ptag).forEach(function(k){PTAG[k]=x.ptag[k]});
+ if(Array.isArray(x.core_slots)&&x.core_slots.length===9)
+  CORE_SLOTS.xmas=x.core_slots.slice();
+ if(x.gates&&typeof x.gates==="object")window.GATE_XMAS=x.gates;
+ synthCards(XDATA.games,XGC,null,XMOVE,XSHORT);
+ poolCache={};poolByName={};
+ var dropped=0;
+ ["sun","xmas"].forEach(function(k){
+  var before=lineups[k].filter(Boolean).length;
+  lineups[k]=validSlots(k,lineups[k]);
+  dropped+=before-lineups[k].filter(Boolean).length});
+ persistLineups();
+ dataState.source="live";dataState.version=String(d.version);
+ dataState.stamp=d.stamp||String(d.version);
+ dataState.xstamp=(d.xmas&&d.xmas.stamp)||null;dataState.pending=null;
+ renderAllData();syncDataStamp();
+ return dropped;
+}
+function renderAllData(){
+ function safe(f){try{f()}catch(e){}}
+ safe(renderTiers);safe(renderGates);safe(renderHeat);
+ safe(renderRps);safe(renderBoard);
+ safe(renderXTiers);safe(renderXGates);safe(renderXHeat);
+ safe(renderXRps);safe(renderXBoard);
+ safe(function(){openGame(gameObj(curGameKey)?curGameKey:DATA.games[0].game)});
+ safe(function(){openXGame(xGame(curXGameKey)?curXGameKey:XDATA.games[0].game)});
+ safe(function(){renderBuilder("sun")});
+ safe(function(){renderBuilder("xmas")});
+ safe(function(){var top=stackRows(2)[0];
+  if(top)document.getElementById("labStackTop").innerHTML=
+   top.proj.toFixed(1)+"<small> "+top.team+"</small>";
+  document.getElementById("labPoolN").innerHTML=
+   labPlayers().length+"<small> players</small>"});
+ safe(labChipSync);safe(syncImportBtns);
+}
+function syncDataStamp(){
+ var live=dataState.source==="live";
+ var sunTxt=live?"DATA · LIVE FILE · "+dataState.stamp
+  :"DATA · EMBEDDED BAKE · Wed bake · Sat gates";
+ var xTxt=live?"DATA · LIVE FILE · "+(dataState.xstamp||dataState.stamp)
+  :"DATA · EMBEDDED BAKE · Thu bake · Fri 25";
+ var a=document.getElementById("dataStamp");if(a)a.textContent=sunTxt;
+ var b=document.getElementById("xDataStamp");if(b)b.textContent=xTxt;
+ var chip=document.getElementById("updChip");
+ if(chip){
+  if(dataState.pending){chip.hidden=false;
+   chip.textContent="↻ UPDATE READY · "+(dataState.pending.stamp||
+    dataState.pending.version)+" — TAP TO LOAD"}
+  else chip.hidden=true}
+}
+function fetchSlateData(){
+ if(typeof fetch!=="function")return Promise.resolve(null);
+ if(typeof location!=="undefined"&&location.protocol==="file:")
+  return Promise.resolve(null);
+ var timeout=new Promise(function(res){setTimeout(function(){res(null)},3500)});
+ var req=fetch("data/slate.json",{cache:"no-store"}).then(function(r){
+  if(!r.ok)return null;return r.json()}).then(function(d){
+  try{return validSlateData(d)?d:null}catch(e){return null}
+ }).catch(function(){return null});
+ return Promise.race([req,timeout]);
+}
+function checkDataUpdate(initial){
+ return fetchSlateData().then(function(d){
+  if(!d){syncDataStamp();return null}
+  if(String(d.version)===dataState.version){syncDataStamp();return null}
+  if(!initial&&hasWork()){
+   dataState.pending=d;syncDataStamp();
+   if(!dataState.pendingToasted){dataState.pendingToasted=true;
+    showToast("New data ready ("+(d.stamp||d.version)+
+     ") — your work is untouched. Tap UPDATE READY on Slate to load it.",
+     false,null)}
+   return d}
+  var dropped=applySlateData(d);
+  if(!initial)showToast("New data loaded · "+dataState.stamp+
+   (dropped?" · "+dropped+" name(s) left the pool and were cleared":"")+".",
+   !!dropped,null);
+  return d});
+}
+
+/* ===== shareable build links ===== */
+function encodeBuild(kind,slots){
+ var json=JSON.stringify({v:1,k:kind,s:slots});
+ return btoa(unescape(encodeURIComponent(json)))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeBuild(code){
+ try{
+  var b64=code.replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4)b64+="=";
+  var d=JSON.parse(decodeURIComponent(escape(atob(b64))));
+  if(!d||(d.k!=="sun"&&d.k!=="xmas")||!Array.isArray(d.s)||d.s.length!==9)
+   return null;
+  return d;
+ }catch(e){return null}
+}
+function shareBuild(kind,slots,btn){
+ slots=slots||lineups[kind];
+ if(!slots.some(Boolean)){
+  showToast("Nothing to share yet — add a player first.",true,null);return}
+ var base=location.href.split("#")[0];
+ var url=base+"#b="+encodeBuild(kind,slots);
+ copyText(url,btn);
+ showToast("Share link copied — opens this "+
+  (kind==="xmas"?"XMAS":"SUN")+" nine in Build.",false,null);
+}
+function loadSharedFromHash(){
+ var m=/(?:^|[#&])b=([A-Za-z0-9\-_]+)/.exec(location.hash||"");
+ if(!m)return false;
+ var d=decodeBuild(m[1]);
+ if(!d){showToast("That share link didn't parse — build untouched.",true,null);
+  return false}
+ var slots=validSlots(d.k,d.s);
+ var named=d.s.filter(Boolean).length,kept=slots.filter(Boolean).length;
+ lineups[d.k]=slots;persistLineups();renderBuilder(d.k);goBuild(d.k);
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ showToast("Shared "+(d.k==="xmas"?"XMAS":"SUN")+" build loaded · "+kept+
+  "/9 · "+fmt$(totals(d.k).left)+" left"+
+  (kept<named?" · "+(named-kept)+" name(s) not in this pool":"")+".",
+  kept<named,null);
+ return true;
+}
+
+/* ===== DK CSV import ===== */
+var LS_IMPORT="upside7.import.v1";
+var imported=null; /* {kind,ts,lineups:[{slots,unmatched,entry,contest}]} */
+try{var _imp=localStorage.getItem(LS_IMPORT);
+ if(_imp){var _d=JSON.parse(_imp);
+  if(_d&&(_d.kind==="sun"||_d.kind==="xmas")&&Array.isArray(_d.lineups))
+   imported=_d}}catch(e){}
+function persistImport(){
+ try{if(imported)localStorage.setItem(LS_IMPORT,JSON.stringify(imported));
+  else localStorage.removeItem(LS_IMPORT)}catch(e){}
+ syncImportBtns();
+}
+function syncImportBtns(){
+ var n=imported?imported.lineups.length:0;
+ ["bImport","xbImport"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.textContent=n?"IMPORT · "+n:"IMPORT"});
+ var lab=document.getElementById("labImportBtn");
+ if(lab)lab.textContent=n?"DK ENTRIES · "+n+" →":"IMPORT DK CSV →";
+}
+function normName(s){
+ return String(s||"").toLowerCase()
+  .replace(/\([^)]*\)/g," ")
+  .replace(/['’.]/g,"").replace(/[^a-z0-9 ]/g," ")
+  .replace(/\b(jr|sr|ii|iii|iv|v)\b/g," ")
+  .replace(/\s+/g," ").trim();
+}
+function nameIndex(kind){
+ var idx={},lastInit={};
+ poolFor(kind).forEach(function(p){
+  idx[normName(p.name)]=p;
+  var parts=normName(p.name).split(" ");
+  if(parts.length>1){
+   var key=parts[parts.length-1]+"|"+parts[0].charAt(0);
+   lastInit[key]=lastInit[key]===undefined?p:null}
+  if(p.pos==="DST"){idx[normName(p.team)]=p}
+ });
+ return{idx:idx,lastInit:lastInit};
+}
+function matchName(kind,raw,ix){
+ var n=normName(raw);if(!n)return null;
+ if(ix.idx[n])return ix.idx[n];
+ var parts=n.split(" ");
+ if(parts.length>1){
+  var hit=ix.lastInit[parts[parts.length-1]+"|"+parts[0].charAt(0)];
+  if(hit)return hit;
+  /* DST full names: "New York Jets" / "Jets D/ST" */
+  var tail=parts[parts.length-1];
+  var dsts=poolFor(kind).filter(function(p){
+   return p.pos==="DST"&&normName(p.name)===tail});
+  if(dsts.length===1)return dsts[0];
+ }
+ return null;
+}
+function parseCSV(text){
+ var rows=[],row=[],cell="",q=false,i,c;
+ text=String(text||"").replace(/\r\n?/g,"\n");
+ for(i=0;i<text.length;i++){c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}
+   else cell+=c}
+  else if(c==='"')q=true;
+  else if(c===","){row.push(cell);cell=""}
+  else if(c==="\n"){row.push(cell);cell="";rows.push(row);row=[]}
+  else cell+=c}
+ if(cell!==""||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(function(r){
+  return r.some(function(x){return String(x).trim()!==""})});
+}
+var POS_MARK=/\b(QB|RB|WR|TE|FLEX|DST|D\/ST|DEF)\b/g;
+function splitLineupString(s){
+ var marks=[],m;POS_MARK.lastIndex=0;
+ while((m=POS_MARK.exec(s)))marks.push({pos:m[1],at:m.index,end:POS_MARK.lastIndex});
+ if(marks.length<5)return null;
+ return marks.map(function(mk,i){
+  var stop=i+1<marks.length?marks[i+1].at:s.length;
+  var name=s.slice(mk.end,stop).replace(/\([^)]*\)/g," ")
+   .replace(/\s+/g," ").trim();
+  var pos=mk.pos==="D/ST"||mk.pos==="DEF"?"DST":mk.pos;
+  return{pos:pos,name:name}});
+}
+function assignSlots(kind,picks){
+ var slots=[null,null,null,null,null,null,null,null,null],unmatched=[];
+ var ix=nameIndex(kind);
+ picks.forEach(function(pk){
+  var p=matchName(kind,pk.name,ix);
+  if(!p){unmatched.push(pk.name);return}
+  if(slots.indexOf(p.name)>=0)return;
+  var want=pk.pos==="FLEX"?["RB","WR","TE"]:
+   pk.pos?[pk.pos]:[p.pos];
+  var placed=false;
+  for(var pass=0;pass<2&&!placed;pass++){
+   for(var i=0;i<9;i++){
+    if(slots[i])continue;
+    var elig=SLOTS[i].elig;
+    var ok=pass===0
+     ?(pk.pos==="FLEX"?SLOTS[i].label==="FLEX"
+       :SLOTS[i].label===pk.pos&&elig.indexOf(p.pos)>=0)
+     :elig.indexOf(p.pos)>=0&&want.indexOf(p.pos)>=0;
+    if(ok){slots[i]=p.name;placed=true;break}}}
+  if(!placed)unmatched.push(pk.name+" (no slot)");
+ });
+ return{slots:slots,unmatched:unmatched};
+}
+function parseDKImport(kind,text){
+ var rows=parseCSV(text);
+ if(!rows.length)return{lineups:[],error:"Nothing to parse — paste or pick a DK CSV."};
+ var head=rows[0].map(function(h){return normName(h)});
+ var isHead=head.some(function(h){
+  return h==="lineup"||h==="entry id"||h==="contest name"||
+   h==="qb"||h==="rb"||h==="wr"||h==="te"||h==="flex"||h==="dst"});
+ var lineups=[];
+ var start=isHead?1:0;
+ var col=function(names){for(var i=0;i<head.length;i++)
+  if(names.indexOf(head[i])>=0)return i;return -1};
+ var lineupCol=isHead?col(["lineup"]):-1;
+ var entryCol=isHead?col(["entry id","entryid"]):-1;
+ var contestCol=isHead?col(["contest name","contest"]):-1;
+ var posCols=[];
+ if(isHead)head.forEach(function(h,i){
+  var map={qb:"QB",rb:"RB",wr:"WR",te:"TE",flex:"FLEX",dst:"DST",def:"DST"};
+  if(map[h])posCols.push({i:i,pos:map[h]})});
+ for(var r=start;r<rows.length;r++){
+  var row=rows[r],picks=null;
+  if(lineupCol>=0&&row[lineupCol])picks=splitLineupString(row[lineupCol]);
+  if(!picks&&posCols.length>=5){
+   picks=posCols.map(function(pc){
+    return{pos:pc.pos,name:String(row[pc.i]||"")
+     .replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim()}})
+    .filter(function(p){return p.name})}
+  if(!picks){
+   var joined=row.join(" ");
+   picks=splitLineupString(joined);
+   if(!picks&&row.length>=9)
+    picks=row.slice(0,9).map(function(n){return{pos:null,
+     name:String(n).replace(/\([^)]*\)/g," ").trim()}});
+  }
+  if(!picks||!picks.length)continue;
+  var a=assignSlots(kind,picks);
+  if(!a.slots.some(Boolean)&&!a.unmatched.length)continue;
+  lineups.push({slots:a.slots,unmatched:a.unmatched,
+   entry:entryCol>=0?String(row[entryCol]||"").trim():"",
+   contest:contestCol>=0?String(row[contestCol]||"").trim():""});
+ }
+ if(!lineups.length)return{lineups:[],
+  error:"No lineups found — expected a DK entries/lineups CSV or lineup text."};
+ return{lineups:lineups};
+}
+function importStats(kind,slots){
+ var sal=0,proj=0,filled=0,unknown=0;
+ slots.forEach(function(n){if(!n)return;var p=playerFor(kind,n);
+  if(!p){unknown++;return}filled++;
+  if(p.sal==null)unknown++;else sal+=p.sal;
+  if(p.proj!=null)proj+=p.proj});
+ return{sal:sal,proj:proj,filled:filled,unknown:unknown,
+  valid:filled===9&&unknown===0&&sal<=50000,over:sal>50000};
+}
+function exposureRows(){
+ if(!imported)return[];
+ var counts={};
+ imported.lineups.forEach(function(l){
+  var seen={};
+  l.slots.forEach(function(n){if(n&&!seen[n]){seen[n]=1;
+   counts[n]=(counts[n]||0)+1}})});
+ return Object.keys(counts).map(function(n){
+  return{name:n,count:counts[n],
+   pct:counts[n]/imported.lineups.length*100,
+   p:playerFor(imported.kind,n)}})
+  .sort(function(a,b){return b.count-a.count||b.pct-a.pct});
+}
+var importKind="sun";
+function openImport(kind){
+ importKind=kind||importKind;
+ var sheet=document.getElementById("sheet");
+ sheet.className="sheet lab-sheet on";
+ var has=imported&&imported.lineups.length;
+ var body=
+  '<div class="seg">'+
+  '<button data-ikind="sun" class="'+(importKind==="sun"?"on":"")+'">SUN W16</button>'+
+  '<button data-ikind="xmas" class="'+(importKind==="xmas"?"on":"")+'">XMAS</button>'+
+  '<span class="impnote">Names match this slate\'s pool</span></div>'+
+  '<div class="improw"><label class="impfile" for="impFile">CHOOSE DK CSV…</label>'+
+  '<input id="impFile" type="file" accept=".csv,text/csv,text/plain" hidden>'+
+  '<span class="impnote" id="impFileName">entries or lineups export</span></div>'+
+  '<textarea class="imptext" id="impText" rows="3" '+
+  'placeholder="…or paste CSV / lineup text here"></textarea>'+
+  '<div class="improw"><button class="impbtn" id="impParse">PARSE IMPORT</button>'+
+  (has?'<button class="impbtn ghost" id="impClear">CLEAR IMPORTED</button>':"")+
+  '</div><div class="impbody" id="impBody"></div>';
+ labSheet("DK CSV IMPORT","EXPOSURES · TAP A LINEUP TO LOAD IT IN BUILD",body);
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-ikind]"),function(b){
+  b.onclick=function(){openImport(b.dataset.ikind)}});
+ var file=document.getElementById("impFile");
+ file.onchange=function(){
+  var f=file.files&&file.files[0];if(!f)return;
+  document.getElementById("impFileName").textContent=f.name;
+  var rd=new FileReader();
+  rd.onload=function(){doImport(String(rd.result||""))};
+  rd.onerror=function(){showToast("Couldn't read that file — try paste.",true,null)};
+  rd.readAsText(f)};
+ document.getElementById("impParse").onclick=function(){
+  doImport(document.getElementById("impText").value)};
+ var clr=document.getElementById("impClear");
+ if(clr)clr.onclick=function(){imported=null;persistImport();openImport(importKind);
+  showToast("Imported entries cleared.",false,null)};
+ renderImportBody();
+}
+function doImport(text){
+ if(!String(text||"").trim()){
+  showToast("Pick a CSV file or paste lineup text first.",true,null);return}
+ var res=parseDKImport(importKind,text);
+ if(res.error){showToast(res.error,true,null);return}
+ imported={kind:importKind,ts:Date.now(),lineups:res.lineups};
+ persistImport();openImport(importKind);
+ var un=res.lineups.reduce(function(a,l){return a+l.unmatched.length},0);
+ showToast("Imported "+res.lineups.length+" lineup(s) · "+
+  (importKind==="xmas"?"XMAS":"SUN")+
+  (un?" · "+un+" unmatched name(s) listed below":" · all names matched")+".",
+  !!un,null);
+}
+function renderImportBody(){
+ var el=document.getElementById("impBody");if(!el)return;
+ if(!imported||!imported.lineups.length){
+  el.innerHTML='<div class="elsechip">No entries imported yet. DK → Lineups → '+
+   'download CSV, or paste the export here. Exposures and per-lineup '+
+   'salary/proj show up here; nothing is entered for you.</div>';
+  return}
+ var kind=imported.kind,n=imported.lineups.length;
+ var exp=exposureRows();
+ var html='<div class="secname" style="color:#9cc4ff">EXPOSURES · '+n+
+  ' LINEUP(S) · '+(kind==="xmas"?"XMAS":"SUN W16")+'</div>'+
+  '<div class="labrows impscroll">'+exp.slice(0,40).map(function(e){
+   return '<div class="labrow exprow"><span class="nm">'+esc(e.name)+
+    '<small>'+(e.p?e.p.pos+" · "+e.p.team+" · "+
+     (e.p.sal!=null?fmt$(e.p.sal):"—"):"not in pool")+'</small></span>'+
+    '<span class="pj">'+e.pct.toFixed(0)+'%<small>'+e.count+"/"+n+'</small></span>'+
+    '<span class="expbar"><i style="width:'+Math.min(100,e.pct)+'%"></i></span></div>'
+  }).join("")+"</div>"+
+  '<div class="secname" style="color:#9cc4ff">LINEUPS · TAP TO LOAD IN BUILD</div>'+
+  '<div class="labrows impscroll">'+imported.lineups.map(function(l,i){
+   var st=importStats(kind,l.slots);
+   var names=l.slots.filter(Boolean).map(lastName).join(" · ");
+   var tag=st.valid?'<span class="gtag green">VALID</span>':
+    st.over?'<span class="gtag red">OVER CAP</span>':
+    '<span class="gtag amber">'+st.filled+'/9</span>';
+   return '<button class="labrow impline" data-impline="'+i+'">'+
+    '<span class="nm">#'+(i+1)+" "+tag+" "+esc(names||"—")+
+    "<small>"+(l.contest?esc(l.contest)+" · ":"")+
+    (l.entry?"entry "+esc(l.entry)+" · ":"")+
+    fmt$(st.sal)+" · "+st.proj.toFixed(2)+" proj"+
+    (l.unmatched.length?" · unmatched: "+esc(l.unmatched.join(", ")):"")+
+    "</small></span><span class=\"pj\">▸</span></button>"}).join("")+"</div>";
+ var allUn=[];
+ imported.lineups.forEach(function(l){l.unmatched.forEach(function(u){
+  if(allUn.indexOf(u)<0)allUn.push(u)})});
+ if(allUn.length)html+='<div class="elsechip amber"><b>UNMATCHED</b> · '+
+  esc(allUn.join(" · "))+" — not in the "+(kind==="xmas"?"XMAS":"SUN")+
+  " pool, left out of salary/proj.</div>";
+ el.innerHTML=html;
+ Array.prototype.forEach.call(el.querySelectorAll("[data-impline]"),function(b){
+  b.onclick=function(){
+   var l=imported.lineups[+b.dataset.impline];if(!l)return;
+   lineups[kind]=validSlots(kind,l.slots);
+   persistLineups();renderBuilder(kind);closeSheet();goBuild(kind);
+   var st=importStats(kind,lineups[kind]);
+   showToast("Loaded imported lineup #"+(+b.dataset.impline+1)+" · "+
+    st.filled+"/9 · "+fmt$(50000-st.sal)+" left.",false,null)}});
+}
+
+/* ===== wiring + boot ===== */
+(function(){
+ function on(id,fn){var el=document.getElementById(id);
+  if(el)el.onclick=fn}
+ on("bShare",function(){shareBuild("sun",null,this)});
+ on("xbShare",function(){shareBuild("xmas",null,this)});
+ on("bImport",function(){openImport("sun")});
+ on("xbImport",function(){openImport("xmas")});
+ on("labImportBtn",function(){openImport("sun")});
+ on("updChip",function(){
+  if(!dataState.pending)return;
+  var d=dataState.pending;dataState.pendingToasted=false;
+  var dropped=applySlateData(d);
+  showToast("New data loaded · "+dataState.stamp+
+   (dropped?" · "+dropped+" name(s) cleared from your nine":"")+".",
+   !!dropped,null)});
+ document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-sharebuild]"):null;
+  if(!b)return;
+  var s=savedBuilds[+b.dataset.sharebuild];
+  if(s)shareBuild(s.kind,s.slots,b)});
+ window.addEventListener("hashchange",loadSharedFromHash);
+ document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible")checkDataUpdate(false)});
+ setInterval(function(){checkDataUpdate(false)},5*60*1000);
+ syncDataStamp();syncImportBtns();
+ checkDataUpdate(true).then(function(){loadSharedFromHash()});
+})();
 </script>
 </body></html>
