@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#05080f">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Upside 7.0">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="data:,">
 <title>Upside 7.0 — NFL W16 Sunday + Christmas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -282,6 +286,147 @@ font-size:12px;font-weight:900;letter-spacing:1.2px}
  .verdictline{font-size:18px}.gverdict{font-size:20px}.gtotal .n{font-size:28px}
  .saltile .n{font-size:20px}.bigbtn{min-height:42px}.page{gap:6px}
  .ing .pj{font-size:16px}.bopt{min-height:50px}
+}
+/* ===== Mobile enhancement pass ===== */
+html{-webkit-text-size-adjust:100%}
+html,body{overscroll-behavior:none;max-width:100vw}
+body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app,.pages,.page{max-width:100vw;overflow-x:clip}
+button,a,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ -webkit-user-select:none;user-select:none}
+button:active{filter:brightness(1.35)}
+.grow:active,.lrow:active,.bnode:active,.labtile:active,.pin:active,.bopt:active{
+ border-color:#5b9bff;background:#10203c;transform:scale(.99)}
+nav button:active,.tabs button:active,.toggle button:active,.slateswitch button:active,
+.seg button:active,.lb button:active{background:#1a2f52;color:#fff}
+.bigbtn:active,.flowbtn:active,.buildactions button:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+/* 44px thumb targets */
+nav button{min-height:52px;font-size:10px}
+.back{min-height:44px;padding:10px 14px;display:inline-flex;align-items:center}
+.done{min-height:44px;padding:10px 16px}
+.arrowbtn{width:44px;height:44px;font-size:20px;border-radius:50%}
+.toggle button,.slateswitch button{min-height:44px}
+.tabs button{min-height:44px}
+.seg button{min-height:44px;padding:10px 13px}
+.lb button{min-height:44px;min-width:52px;padding:10px 11px}
+.buildactions button{min-height:46px}
+.bigbtn,.flowbtn{min-height:52px}
+.autostrip{min-height:46px}
+.bopt{min-height:60px}
+.grow,.lrow,.bnode{min-height:44px}
+.pin{min-height:56px}
+.labtile{min-height:44px}
+.sheethead{min-height:44px}
+/* larger numerals where cramped */
+.gtot{font-size:17px}.gtop b{font-size:14px}
+.timeline b{font-size:14px}
+.pin .pv{font-size:clamp(16px,5vw,19px)}
+.saltile .n{font-size:clamp(18px,5.8vw,23px)}
+.gtotal .n{font-size:clamp(30px,9vw,36px)}
+.sline .big{font-size:17px}
+.ing .pj{font-size:18px}
+#page-game .ing .pj,#page-xgame .ing .pj{font-size:16.5px}
+.lrow .pj,.labrow .pj{font-size:18px}
+.bopt .pj{font-size:23px}
+.labtile .ln{font-size:clamp(26px,8vw,32px)}
+.bnode .bn{font-size:22px}
+.rpsmini span{font-size:12.5px;padding:5px 2px}
+.implbar{height:26px}.implbar div b{font-size:14px}
+.stackfoot b{font-size:13px}
+.autostrip .cd{font-size:16px}
+.rpsrow .who b{font-size:15px}
+/* sheet: grab handle + drag affordance */
+.sheet{padding-top:16px;touch-action:pan-y;will-change:transform;
+ padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+ width:44px;height:5px;border-radius:99px;background:#33507e}
+.sheethead{cursor:grab;touch-action:none;padding-top:2px}
+.sheet.dragging{transition:none}
+.sheet.snap{transition:transform .22s ease}
+.scrim{touch-action:none}
+/* swipe feedback on game cards */
+#page-game,#page-xgame{touch-action:pan-y;will-change:transform}
+#page-game.swiping,#page-xgame.swiping{transition:none}
+#page-game.snap,#page-xgame.snap{transition:transform .2s ease}
+@keyframes cardinL{from{transform:translateX(26px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes cardinR{from{transform:translateX(-26px);opacity:.35}to{transform:none;opacity:1}}
+.cardin-l{animation:cardinL .22s ease}.cardin-r{animation:cardinR .22s ease}
+@media(prefers-reduced-motion:reduce){.cardin-l,.cardin-r{animation:none}
+ #page-game.snap,#page-xgame.snap,.sheet.snap{transition:none}}
+/* narrow phones: 360-430, no horizontal overflow */
+@media(max-width:430px){
+ .page{padding:10px 10px 8px}
+ .grow{grid-template-columns:76px 96px 1fr 16px;gap:5px;padding:0 9px}
+ .mu{font-size:12.5px}.gtot{font-size:16px}.gtop{font-size:11.5px}
+ .heatrow{grid-template-columns:72px 100px 1fr auto}
+ .rpsrow{grid-template-columns:30px 58px 1fr 92px;gap:6px}
+ .levrow{grid-template-columns:1fr 68px 54px}
+ .verdictline{font-size:19px}
+ .gmu{font-size:16px;letter-spacing:1px}
+ .cardnav{gap:4px}
+ .bsel{max-width:30vw}
+ .ghead2{gap:6px}.gtotal{min-width:0}
+ .gtotal .l{max-width:36vw;overflow:hidden;text-overflow:ellipsis;letter-spacing:1px}
+ .timeline{gap:4px}.timeline div{padding:6px 6px}
+ nav button{letter-spacing:.6px;font-size:9.5px}
+ .stacktile{padding:8px 9px}
+ .ing .nm{font-size:11.5px}
+}
+@media(max-width:375px){
+ .grow{grid-template-columns:70px 88px 1fr 14px}
+ .mu{font-size:12px}.gtot{font-size:15px}.gtot small{font-size:9px}
+ .heatrow{grid-template-columns:66px 92px 1fr auto}
+ .rpsrow{grid-template-columns:28px 54px 1fr 84px}
+ .logo{letter-spacing:1.8px;font-size:12px}
+ .pill{font-size:9px;padding:5px 7px}
+ .back{padding:10px 10px}
+ .gmu{font-size:15px}
+ .srow{grid-template-columns:42px 1fr;gap:8px;padding:7px 9px}
+ .sline{font-size:11px}.sline .big{font-size:16px}
+}
+/* short phones (<=760px tall, e.g. 360x740): compress chrome, keep rows thumb-sized */
+@media(max-height:760px){
+ .page{padding:6px 10px 6px;gap:3px}
+ .ph{min-height:24px}
+ .slateswitch,.toggle{padding:3px}
+ .verdictline{font-size:17px}
+ .sub{font-size:10px}
+ .timeline div{padding:3px 6px}.timeline b{font-size:12px}
+ .timeline small{font-size:8px;margin-top:1px}
+ .autostrip{min-height:44px;padding:5px 10px}
+ .tiers{gap:3px}
+ .tierhead{font-size:9px;padding:1px 2px 0}
+ .pin{min-height:48px;padding:4px 9px}
+ .pin .pv{font-size:15.5px}.pin .pn{font-size:9.5px}
+ .pin .pl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #page-game,#page-xgame{gap:4px}
+ #page-game .gverdict,#page-xgame .gverdict{font-size:19px}
+ .gtotal .n{font-size:29px}
+ .implbar{height:23px}
+ .rpsmini span{padding:3px 2px;font-size:11.5px}
+ #page-game .elsechip,#page-xgame .elsechip{font-size:10px;padding:4px 8px}
+ .bigbtn,.flowbtn{min-height:48px}
+ .saltile{padding:7px 9px}
+ .priced{min-height:26px;font-size:10.5px}
+ .labtile{padding:9px}.labtile .ld{font-size:10px}
+ .bopt{min-height:54px}
+ #page-slate,#page-xslate{gap:2px}
+ .pin .pl{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+ .timeline div{padding:2px 6px}
+ .verdictline{line-height:1.05}
+}
+/* slate chrome compression so 44px rows + pinned tiles fit one screen */
+@media(max-height:900px){
+ #page-slate,#page-xslate{gap:3px}
+ #page-slate .ph,#page-xslate .ph{min-height:24px}
+ #page-slate .verdictline,#page-xslate .verdictline{font-size:17px}
+ #page-slate .sub,#page-xslate .sub{font-size:10px}
+ .timeline div{padding:3px 6px}
+ .timeline b{font-size:12px;line-height:1.1}
+ .timeline small{font-size:8px;margin-top:1px;line-height:1}
+ .tiers{gap:2px}
+ .tierhead{font-size:9px;padding:0 2px;line-height:1.25}
 }
 </style></head><body>
 <div class="app">
@@ -662,7 +807,7 @@ function openGame(key){
    '<div class="elsechip"><b>ANYTHING ELSE</b> · '+esc(GELSE[key]||"")+"</div></div>"+
   '<div class="cardactions"><button class="flowbtn" id="gvFlow">OPEN IN FLOW ▸</button>'+
    '<button class="bigbtn" id="gvBuild">OPEN '+key+" IN BUILD →</button></div>"+
-  '<div class="note" id="cardStamp">'+esc(window.AUTOSTAMP||"As of Sat gates · Wed bake · leaks stale Nov 22 · Sun passes refresh")+"</div>";
+  '<div class="note" id="cardStamp">'+esc((window.AUTOSTAMP||"As of Sat gates · Wed bake · leaks stale Nov 22")+" · swipe ‹ › for cards")+"</div>";
  showPage("game");
  document.getElementById("gvBack").onclick=function(){showPage("slate")};
  document.getElementById("gvPrev").onclick=function(){openGame(prev)};
@@ -908,8 +1053,13 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b
  Array.prototype.forEach.call(document.querySelectorAll("[data-xg]"),function(b){
   b.onclick=function(){openXGame(b.dataset.xg)}});
 })();
+var curXGameKey="BUF@DEN";
 function openXGame(key){
+ curXGameKey=key;
  var g=xGame(key),m=XGC[key],teams=key.split("@"),stack=m.stack;
+ var xorder=XDATA.games.map(function(x){return x.game}),xidx=xorder.indexOf(key);
+ var xprev=xorder[(xidx+xorder.length-1)%xorder.length];
+ var xnext=xorder[(xidx+1)%xorder.length];
  var opp=teams[0]===stack?teams[1]:teams[0];
  var side=clean(g.sides[stack]),qb=side.filter(function(p){return p.Position==="QB"})[0];
  var catchers=side.filter(function(p){return p.Position==="WR"||p.Position==="TE"});
@@ -920,9 +1070,11 @@ function openXGame(key){
  var dsts=XDATA.dst.filter(function(d){return teams.indexOf(d.Team)>=0});
  var dstTxt=dsts.map(function(d){return d.Player+" "+d.ProjPoints.toFixed(2)}).join(" · ");
  document.getElementById("xgamewrap").innerHTML=
-  '<div class="ghead2"><button class="back" id="xgvBack">← XMAS</button>'+
+  '<div class="ghead2"><div class="cardnav"><button class="back" id="xgvBack">← XMAS</button>'+
+   '<button class="arrowbtn" id="xgvPrev" aria-label="Previous game card '+xprev+'">‹</button>'+
    '<span class="gmu"><span style="color:'+TC[teams[0]]+'">'+teams[0]+'</span> <span class="at">@</span> '+
    '<span style="color:'+TC[teams[1]]+'">'+teams[1]+'</span></span>'+
+   '<button class="arrowbtn" id="xgvNext" aria-label="Next game card '+xnext+'">›</button></div>'+
    '<span class="gtotal"><span class="n">'+g.total.toFixed(1)+
    '</span><span class="l">THU · '+esc(XMOVE[key])+" · "+esc(XWX[key])+"</span></span></div>"+
   '<div class="chiprow"><span class="tierbadge '+m.tier+'">'+m.tl+"</span>"+gates+"</div>"+
@@ -940,9 +1092,11 @@ function openXGame(key){
    '<div class="elsechip green"><b>CHEAP</b> · '+esc(m.cheap)+"</div>"+
    '<div class="elsechip amber">'+esc(m.trap)+"</div></div>"+
   '<button class="bigbtn" id="xgvBuild">OPEN '+key+" IN BUILD →</button>"+
-  '<div class="note">Thu bake · Q halved · Fri AM wind recheck · ingredients only</div>';
+  '<div class="note">Thu bake · Q halved · Fri AM wind recheck · swipe ‹ › for cards</div>';
  showX("xgame");
  document.getElementById("xgvBack").onclick=function(){showX("xslate")};
+ document.getElementById("xgvPrev").onclick=function(){openXGame(xprev)};
+ document.getElementById("xgvNext").onclick=function(){openXGame(xnext)};
  document.getElementById("xgvBuild").onclick=function(){openXBuildForGame(key)};
 }
 openXGame("BUF@DEN");showPage("slate");
@@ -1376,9 +1530,118 @@ function autoTick(){
  window.AUTOSTAMP=!next?"As of final bake · locked 12:00 CT":
   "As of Sat gates · Wed bake · next auto Sun "+next.label+" CT";
  var stamp=document.getElementById("cardStamp");
- if(stamp)stamp.textContent=window.AUTOSTAMP;
+ if(stamp)stamp.textContent=window.AUTOSTAMP+" · swipe ‹ › for cards";
 }
 document.getElementById("autoStrip").onclick=function(){location.reload()};
 autoTick();setInterval(autoTick,20000);
+</script>
+<script>
+/* ===== Mobile gestures + PWA hooks ===== */
+(function(){
+ "use strict";
+ var suppressClickUntil=0;
+ document.addEventListener("click",function(e){
+  if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();suppressClickUntil=0}
+ },true);
+ function buzz(){try{if(navigator.vibrate)navigator.vibrate(10)}catch(err){}}
+ function sheetOpen(){var sh=document.getElementById("sheet");
+  return !!(sh&&sh.classList.contains("on"))}
+ function step(list,key,dir,open,page){
+  var i=list.indexOf(key);if(i<0)i=0;
+  open(list[(i+dir+list.length)%list.length]);
+  page.classList.remove("cardin-l","cardin-r");
+  void page.offsetWidth;
+  page.classList.add(dir>0?"cardin-l":"cardin-r");
+  buzz();
+ }
+ function gesture(pageId,onSwipe,onPull){
+  var page=document.getElementById(pageId);if(!page)return;
+  var sx=0,sy=0,dx=0,dy=0,active=false,dragging=false;
+  page.addEventListener("pointerdown",function(e){
+   if(sheetOpen()||e.pointerType==="mouse"&&e.button!==0)return;
+   sx=e.clientX;sy=e.clientY;dx=0;dy=0;active=true;dragging=false;
+  });
+  page.addEventListener("pointermove",function(e){
+   if(!active)return;
+   dx=e.clientX-sx;dy=e.clientY-sy;
+   var horiz=Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.25;
+   var pull=onPull&&dy>14&&dy>Math.abs(dx)*1.4;
+   if(horiz&&onSwipe){
+    dragging=true;page.classList.add("swiping");page.classList.remove("snap");
+    var t=Math.max(-38,Math.min(38,dx*.35));
+    page.style.transform="translateX("+t+"px)";
+   }else if(pull){
+    dragging=true;page.classList.add("swiping");page.classList.remove("snap");
+    page.style.transform="translateY("+Math.min(30,dy*.32)+"px)";
+   }
+  });
+  function end(cancelled){
+   if(!active)return;active=false;
+   page.classList.remove("swiping");
+   if(!dragging){page.style.transform="";return}
+   suppressClickUntil=Date.now()+350;
+   page.classList.add("snap");page.style.transform="";
+   setTimeout(function(){page.classList.remove("snap")},230);
+   if(cancelled)return;
+   if(onSwipe&&Math.abs(dx)>=48&&Math.abs(dx)>Math.abs(dy)*1.25){
+    onSwipe(dx<0?1:-1,page);
+   }else if(onPull&&dy>=72&&dy>Math.abs(dx)*1.4){
+    onPull();
+   }
+  }
+  page.addEventListener("pointerup",function(){end(false)});
+  page.addEventListener("pointercancel",function(){end(true)});
+ }
+ gesture("page-game",function(dir,page){step(CARDORDER,curGameKey,dir,openGame,page)},null);
+ gesture("page-xgame",function(dir,page){
+  step(XDATA.games.map(function(g){return g.game}),curXGameKey,dir,openXGame,page)},null);
+ function pullRefresh(){
+  if(typeof hasWork==="function"&&hasWork()){
+   var strip=document.getElementById("autoStrip");
+   if(strip)strip.classList.add("due");
+   buzz();return;
+  }
+  location.reload();
+ }
+ gesture("page-slate",null,pullRefresh);
+ gesture("page-xslate",null,pullRefresh);
+ /* sheet drag-to-close from the grab handle / header; backdrop tap already closes */
+ var sheet=document.getElementById("sheet");
+ var _closeSheet=closeSheet;
+ closeSheet=function(){
+  if(sheet){sheet.style.transform="";sheet.classList.remove("dragging","snap")}
+  _closeSheet();
+ };
+ if(sheet){
+  var sy2=0,dy2=0,drag=false;
+  sheet.addEventListener("pointerdown",function(e){
+   var r=sheet.getBoundingClientRect();
+   if(e.clientY-r.top>58&&!(e.target.closest&&e.target.closest(".sheethead")))return;
+   sy2=e.clientY;dy2=0;drag=true;
+   sheet.classList.add("dragging");sheet.classList.remove("snap");
+  });
+  sheet.addEventListener("pointermove",function(e){
+   if(!drag)return;
+   dy2=e.clientY-sy2;
+   sheet.style.transform="translateY("+Math.max(0,dy2)+"px)";
+  });
+  function sheetEnd(cancelled){
+   if(!drag)return;drag=false;
+   sheet.classList.remove("dragging");
+   if(Math.abs(dy2)>8)suppressClickUntil=Date.now()+350;
+   if(!cancelled&&dy2>90){buzz();closeSheet();return}
+   sheet.classList.add("snap");sheet.style.transform="";
+   setTimeout(function(){sheet.classList.remove("snap")},240);
+  }
+  sheet.addEventListener("pointerup",function(){sheetEnd(false)});
+  sheet.addEventListener("pointercancel",function(){sheetEnd(true)});
+ }
+ /* PWA: relative paths, no-op where unavailable (e.g. in-app webview) */
+ try{
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+   navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+ }catch(err){}
+})();
 </script>
 </body></html>
