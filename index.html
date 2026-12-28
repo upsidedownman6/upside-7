@@ -3129,12 +3129,12 @@ function nbRenderSlate(){
   var t=g.game.split("@");
   var top=NBA.players.filter(function(p){return(t.indexOf(p.team)>=0)&&p.status!=="OUT"})
    .sort(function(a,b){return b.proj-a.proj})[0];
-  var dot=g.flag==="EDGE"?"green":(g.flag==="lean"?"amber":"red");
+  var dot=g.total==null?"amber":(g.flag==="EDGE"?"green":(g.flag==="lean"?"amber":"red"));
   return '<button class="grow" data-nbgame="'+g.game+'"><span class="mu">'+t[0]+
-   ' <span class="at">@</span> '+t[1]+'</span><span class="gtot">'+g.total.toFixed(1)+
+   ' <span class="at">@</span> '+t[1]+'</span><span class="gtot">'+(g.total==null?"—":g.total.toFixed(1))+
    ' <small>'+esc(g.flag.toUpperCase())+'</small></span><span class="gtop">'+
    esc(top?lastName(top.name):"—")+' <b>'+(top?top.proj.toFixed(2):"—")+'</b> <small>'+
-   (top?top.pos+" · "+(top.min==null?"—":top.min.toFixed(0))+"m":"")+' · model '+g.model.toFixed(1)+' · pace '+g.pace.toFixed(0)+'</small></span><span class="dot '+dot+'"></span></button>'}).join("");
+   (top?top.pos+" · "+(top.min==null?"—":top.min.toFixed(0))+"m":"")+' · model '+(g.model==null?"—":g.model.toFixed(1))+' · pace '+(g.pace==null?"—":g.pace.toFixed(0))+'</small></span><span class="dot '+dot+'"></span></button>'}).join("");
  Array.prototype.forEach.call(el.querySelectorAll("[data-nbgame]"),function(b){
   b.onclick=function(){nbBoardPos="ALL";nbBoardSort="proj";nbRenderBoard();nbGo("nbboard");
    showToast(b.dataset.nbgame+" — pool sorted by projection. Tap a name to add.",false,null)}});
