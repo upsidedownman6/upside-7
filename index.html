@@ -948,20 +948,20 @@ nav button{min-height:52px;font-size:10px}
 </section>
 <section class="page" id="page-nbslate" aria-label="NBA slate">
  <div class="ph"><div class="logo">UPSIDE <b>7.0</b> <span>/ NBA</span></div>
-  <span class="pill"><i></i>DEC 27 FINAL · 6 GAMES</span></div>
- <h2 class="verdictline">Jokic 57.85. <span class="acc">Minutes win.</span></h2>
+  <span class="pill"><i></i><span id="nbSlatePill">DEC 27 FINAL · 6 GAMES</span></span></div>
+ <h2 class="verdictline" id="nbVerdict">Jokic 57.85. <span class="acc">Minutes win.</span></h2>
  <div class="trialbanner"><span>2-WEEK TRIAL · $10–15/NIGHT · KAI CALLS PASS/PLAY</span><b>GRADE EVERY SLATE</b></div>
  <div class="slateswitch" role="tablist" aria-label="Sport"><button data-mode="sun">NFL SUN</button><button data-mode="xmas">NFL XMAS</button><button class="nbon" data-mode="nba">NBA TRIAL</button></div>
  <div class="datastamp" id="nbStamp">DATA · EMBEDDED BAKE</div>
  <div class="tiers" id="nbGames"></div>
  <div class="pinned">
   <button class="pin" id="nbPinTop"><span class="pl">TOP PROJ → BOARD</span><span class="pv" id="nbTopV">—</span><span class="pn" id="nbTopN">—</span></button>
-  <button class="pin cheap" id="nbPinGates"><span class="pl">GATES · TRAPS → NEWS</span><span class="pv" id="nbGateV">—</span><span class="pn">Wemby·LeBron OUT · Luka/Embiid doubtful</span></button>
+  <button class="pin cheap" id="nbPinGates"><span class="pl">GATES · TRAPS → NEWS</span><span class="pv" id="nbGateV">—</span><span class="pn" id="nbGateN">Wemby·LeBron OUT · Luka/Embiid doubtful</span></button>
  </div>
 </section>
 <section class="page" id="page-nbbuild" aria-label="Build your NBA lineup">
  <div class="ph"><button class="back" data-nbnav="nbslate">← SLATE</button>
-  <span class="pill"><i></i>BUILD · NBA DEC 27</span>
+  <span class="pill"><i></i><span id="nbBuildPill">BUILD · NBA DEC 27</span></span>
   <button class="back" data-nbnav="nbnews">NEWS ▸</button></div>
  <h2 class="verdictline">Build your eight. <span class="acc">Your call.</span></h2>
  <div class="sub">Tap a slot · minutes + starter flags on every name · no auto lineups</div>
@@ -974,7 +974,7 @@ nav button{min-height:52px;font-size:10px}
  <div class="statusrow"><div class="bstatus" id="nbStatus" role="status">0/8 filled — tap PG to start.</div></div>
  <div class="slots" id="nbSlots"></div>
  <div class="buildactions"><button id="nbSave">SAVE</button><button id="nbCopy">COPY</button><button id="nbSaved">SAVED · 0</button><button id="nbShare">SHARE ↗</button><button id="nbClear">CLEAR</button></div>
- <div class="note">Trial $10–15/night · OUT / no-minutes = second-tap override · Dec 27 final</div>
+ <div class="note" id="nbBuildNote">Trial $10–15/night · OUT / no-minutes = second-tap override · Dec 27 final</div>
 </section>
 <section class="page" id="page-nbnews" aria-label="NBA news">
  <div class="ph"><div class="logo">NEWS <span>/ NBA</span></div>
@@ -3120,7 +3120,37 @@ var _nbSetMode=setMode;
 setMode=function(m){if(m==="nba"){nbGo("nbslate")}else{nbRestoreNav();_nbSetMode(m)}};
 Array.prototype.forEach.call(document.querySelectorAll("[data-nbnav]"),function(b){
  b.onclick=function(){nbGo(b.dataset.nbnav)}});
+function nbDateLabel(upper){
+ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(NBA.date||"");
+ if(!m)return"NBA";
+ var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1];
+ var out=mon+" "+(+m[3]);return upper?out.toUpperCase():out}
+function nbPhase(){
+ var t=((NBA.stamp||"")+" "+(NBA.version||"")).toLowerCase();
+ if(t.indexOf("final")>=0)return"FINAL";
+ if(t.indexOf("prelim")>=0)return"PRELIM";return""}
+function nbRenderChrome(){
+ var dl=nbDateLabel(true),phase=nbPhase();
+ var pill=document.getElementById("nbSlatePill");
+ if(pill)pill.textContent=dl+(phase?" "+phase:"")+" \u00b7 "+NBA.games.length+" GAMES";
+ var top=NBA.players.filter(function(p){return p.status!=="OUT"&&p.proj>0})
+  .sort(function(a,b){return b.proj-a.proj})[0];
+ var verdict=document.getElementById("nbVerdict");
+ if(verdict&&top)verdict.innerHTML=esc(lastName(top.name))+" "+top.proj.toFixed(2)+
+  '. <span class="acc">Minutes win.</span>';
+ var bp=document.getElementById("nbBuildPill");
+ if(bp)bp.textContent="BUILD \u00b7 NBA "+dl+(NBA.lock?" \u00b7 LOCK "+NBA.lock:"");
+ var note=document.getElementById("nbBuildNote");
+ if(note)note.textContent="Trial $10\u201315/night \u00b7 OUT / no-minutes = second-tap override \u00b7 "+
+  nbDateLabel(false)+(phase?" "+phase.toLowerCase():"")+(NBA.lock?" \u00b7 lock "+NBA.lock:"");
+ var gate=document.getElementById("nbGateN");
+ if(gate){
+  var teams=Object.keys(NBA.starters||{}).sort();
+  var qs=NBA.players.filter(function(p){return p.status==="Q"||p.status==="DOUBTFUL"}).length;
+  gate.textContent=(teams.length?"Confirmed fives: "+teams.join("/"):"No confirmed fives yet")+
+   " \u00b7 "+qs+" Q/DBT"+(NBA.lock?" \u00b7 lock "+NBA.lock:"")}}
 function nbRenderSlate(){
+ nbRenderChrome();
  var el=document.getElementById("nbGames");if(!el)return;
  document.getElementById("nbStamp").textContent=
   (nbSource==="live"?"DATA · LIVE FILE · ":"DATA · EMBEDDED BAKE · ")+NBA.stamp;
@@ -3297,8 +3327,14 @@ function nbRenderNews(){
    return '<button class="lrow nbrow" data-nbteam="'+team+'"><span class="nm">'+team+
     ' confirmed five<small style="display:block;color:#93a6bf;font-size:10.5px;margin-top:3px;white-space:normal;line-height:1.35">'+
     esc(names)+'</small></span><span class="conf hi">✓ START</span><span class="pj">5</span></button>'}).join("");
-  html+='<div class="elsechip amber" style="flex:1 1 0;display:flex;align-items:center"><b>NOT ANNOUNCED&nbsp;</b> · IND@DEN · MIN@GSW · MEM@LAL · PHI@LAC — no flags until team-announced.</div>';
-  html+='<div class="elsechip green" style="flex:1 1 0;display:flex;align-items:center">Castle Q upgraded to available and confirmed SAS starter. Wembanyama OUT — Kornet starts.</div>';
+  var announced=Object.keys(NBA.starters||{});
+  if(!announced.length){
+   html+='<div class="elsechip amber" style="flex:1 1 0;display:flex;align-items:center">No confirmed fives yet \u2014 check back before lock'+(NBA.lock?' ('+esc(NBA.lock)+')':'')+'.</div>';
+  }else{
+   var pending=NBA.games.filter(function(g){return g.game.split("@").some(function(t){
+    return announced.indexOf(t)<0})}).map(function(g){return g.game});
+   if(pending.length)html+='<div class="elsechip amber" style="flex:1 1 0;display:flex;align-items:center"><b>NOT ANNOUNCED&nbsp;</b> \u00b7 '+pending.join(" \u00b7 ")+' \u2014 no flags until team-announced.</div>';
+  }
  }else if(nbNewsTab==="nmu"){
   html=NBA.nextManUp.slice(0,8).map(function(c){var p=nbByName(c.name);
    return row(c.name,c.team+" · for "+c.triggers.slice(0,2).join(", ")+" · "+(p?nbMeta(p):""),
