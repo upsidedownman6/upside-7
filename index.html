@@ -716,6 +716,45 @@ nav button{min-height:52px;font-size:10px}
 .impline{grid-template-columns:1fr auto;flex:0 0 auto;min-height:56px;padding-top:8px;padding-bottom:8px;text-align:left;width:100%}
 .impline .nm{white-space:normal;line-height:1.35}
 .impline .nm small{white-space:normal;line-height:1.35}
+/* ===== NBA trial mode ===== */
+.slateswitch{grid-template-columns:1fr 1fr 1fr}
+.slateswitch button.nbon{background:#7a3a16;color:#fff}
+.trialbanner{flex:0 0 auto;display:flex;justify-content:space-between;gap:8px;align-items:center;
+ background:#26180a;border:1px solid #7a3a16;border-radius:11px;padding:7px 10px;
+ font-size:10px;font-weight:900;letter-spacing:.7px;color:#ffcf9e;line-height:1.3}
+.trialbanner b{color:#fff;white-space:nowrap}
+#page-nbslate .grow{grid-template-columns:78px 88px 1fr 16px}
+#page-nbslate .datastamp{white-space:normal;line-height:1.35}
+#page-nbslate .gtop small{display:block;margin-top:3px}
+#page-nbslate .pin .pv{font-size:15px}
+#page-nbslate .pin .pl,#page-nbslate .pin .pn{white-space:normal;line-height:1.3}
+#page-nbbuild{gap:5px}
+#page-nbbuild .saltiles{grid-template-columns:repeat(4,1fr);gap:6px}
+#page-nbbuild .saltile{padding:7px 8px}
+#page-nbbuild .saltile .n{font-size:clamp(14.5px,4.3vw,20px)}
+#page-nbbuild .saltile .l{font-size:8px;letter-spacing:1px}
+#page-nbbuild .slotrow{min-height:0}
+#page-nbbuild .slotmain,#page-nbbuild .slotx{min-height:0;overflow:hidden}
+#page-nbbuild .buildactions{grid-template-columns:repeat(5,1fr);gap:5px}
+#page-nbbuild .buildactions button{font-size:9.5px;letter-spacing:.6px;padding:0 2px;min-height:44px}
+.nbrow{grid-template-columns:1fr auto auto;cursor:pointer}
+.nbrow:active{border-color:#5b9bff;background:#10203c}
+.nbrow .conf{font-size:9px;font-weight:900;letter-spacing:.8px;border-radius:7px;padding:5px 7px;white-space:nowrap}
+.conf.hi{background:#0d2018;border:1px solid #1e4d36;color:#a9e8c6}
+.conf.md{background:#0d1c2e;border:1px solid #23486e;color:#a9d3f2}
+.conf.lo{background:#26180a;border:1px solid #5c3d16;color:#ffcf9e}
+.conf.no{background:#260f16;border:1px solid #5c2434;color:#ffb3c0}
+.nbtabs{grid-template-columns:repeat(4,1fr)}
+.nbpos{grid-template-columns:repeat(6,1fr)}
+.nbsort{grid-template-columns:repeat(5,1fr)}
+.nbpos button,.nbsort button{font-size:9.5px}
+@media(max-height:760px){
+ #page-nbbuild .sub,#page-nbbuild .note{display:none}
+ #page-nbbuild .verdictline{font-size:17px}
+ #page-nbbuild .bstatus{min-height:36px}
+ #page-nbbuild .buildactions button{min-height:40px}
+ .trialbanner{padding:5px 9px;font-size:9px}
+}
 </style></head><body>
 <div class="app">
 <div class="pages" id="pages">
@@ -726,7 +765,7 @@ nav button{min-height:52px;font-size:10px}
  <div class="sub">8 game cards · tap a game · Sun FINAL 11 AM inactives · leaks stale Nov 22</div>
  <div class="datastamp" id="dataStamp">DATA · EMBEDDED BAKE</div>
  <button class="updchip" id="updChip" hidden></button>
- <div class="slateswitch" role="tablist" aria-label="Slate"><button class="on" data-mode="sun">SUN · W16 · 8 GAMES</button><button data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
+ <div class="slateswitch" role="tablist" aria-label="Slate"><button class="on" data-mode="sun">NFL SUN</button><button data-mode="xmas">NFL XMAS</button><button data-mode="nba">NBA TRIAL</button></div>
  <div class="timeline" id="sunTimeline">
   <div class="now" data-pass="sat"><b>SAT</b><small>✓ GATES</small></div>
   <div class="next" data-pass="roles"><b>9:00</b><small>ROLES</small></div>
@@ -812,7 +851,7 @@ nav button{min-height:52px;font-size:10px}
  <h1 class="verdictline">Love's slate. <span class="acc">52.5 · 48.5</span></h1>
  <div class="sub">3 games · BUF 27.75 implied high · LAR 17.5 low · leaks stale Nov 22</div>
  <div class="datastamp" id="xDataStamp">DATA · EMBEDDED BAKE</div>
- <div class="slateswitch" role="tablist" aria-label="Slate"><button data-mode="sun">SUN · W16 · 8 GAMES</button><button class="xon" data-mode="xmas">🎄 XMAS FRI · 3 GAMES</button></div>
+ <div class="slateswitch" role="tablist" aria-label="Slate"><button data-mode="sun">NFL SUN</button><button class="xon" data-mode="xmas">NFL XMAS</button><button data-mode="nba">NBA TRIAL</button></div>
  <div class="timeline">
   <div class="now"><b>THU</b><small>✓ BAKE</small></div>
   <div class="next"><b>FRI AM</b><small>WIND</small></div>
@@ -906,6 +945,54 @@ nav button{min-height:52px;font-size:10px}
  </div>
  <div class="labbtnrow"><button class="bigbtn" id="labSavedBtn">SAVED BUILDS · 0 →</button><button class="bigbtn alt" id="labImportBtn">IMPORT DK CSV →</button></div>
  <div class="note">Sun FINAL pool · 11 AM inactives · ownership estimated · no auto lineups, ever</div>
+</section>
+<section class="page" id="page-nbslate" aria-label="NBA slate">
+ <div class="ph"><div class="logo">UPSIDE <b>7.0</b> <span>/ NBA</span></div>
+  <span class="pill"><i></i>DEC 27 FINAL · 6 GAMES</span></div>
+ <h2 class="verdictline">Jokic 57.85. <span class="acc">Minutes win.</span></h2>
+ <div class="trialbanner"><span>2-WEEK TRIAL · $10–15/NIGHT · KAI CALLS PASS/PLAY</span><b>GRADE EVERY SLATE</b></div>
+ <div class="slateswitch" role="tablist" aria-label="Sport"><button data-mode="sun">NFL SUN</button><button data-mode="xmas">NFL XMAS</button><button class="nbon" data-mode="nba">NBA TRIAL</button></div>
+ <div class="datastamp" id="nbStamp">DATA · EMBEDDED BAKE</div>
+ <div class="tiers" id="nbGames"></div>
+ <div class="pinned">
+  <button class="pin" id="nbPinTop"><span class="pl">TOP PROJ → BOARD</span><span class="pv" id="nbTopV">—</span><span class="pn" id="nbTopN">—</span></button>
+  <button class="pin cheap" id="nbPinGates"><span class="pl">GATES · TRAPS → NEWS</span><span class="pv" id="nbGateV">—</span><span class="pn">Wemby·LeBron OUT · Luka/Embiid doubtful</span></button>
+ </div>
+</section>
+<section class="page" id="page-nbbuild" aria-label="Build your NBA lineup">
+ <div class="ph"><button class="back" data-nbnav="nbslate">← SLATE</button>
+  <span class="pill"><i></i>BUILD · NBA DEC 27</span>
+  <button class="back" data-nbnav="nbnews">NEWS ▸</button></div>
+ <h2 class="verdictline">Build your eight. <span class="acc">Your call.</span></h2>
+ <div class="sub">Tap a slot · minutes + starter flags on every name · no auto lineups</div>
+ <div class="saltiles" aria-live="polite">
+  <div class="saltile"><span class="n" id="nbSpent">$0</span><span class="l" id="nbSpentL">SPENT</span></div>
+  <div class="saltile left"><span class="n" id="nbLeft">$50,000</span><span class="l">LEFT</span></div>
+  <div class="saltile"><span class="n" id="nbAvg">$6,250</span><span class="l">AVG / OPEN</span></div>
+  <div class="saltile"><span class="n" id="nbProj">0.00</span><span class="l">PROJ</span></div>
+ </div>
+ <div class="statusrow"><div class="bstatus" id="nbStatus" role="status">0/8 filled — tap PG to start.</div></div>
+ <div class="slots" id="nbSlots"></div>
+ <div class="buildactions"><button id="nbSave">SAVE</button><button id="nbCopy">COPY</button><button id="nbSaved">SAVED · 0</button><button id="nbShare">SHARE ↗</button><button id="nbClear">CLEAR</button></div>
+ <div class="note">Trial $10–15/night · OUT / no-minutes = second-tap override · Dec 27 final</div>
+</section>
+<section class="page" id="page-nbnews" aria-label="NBA news">
+ <div class="ph"><div class="logo">NEWS <span>/ NBA</span></div>
+  <span class="pill"><i></i>LATE NEWS IS THE EDGE</span></div>
+ <h2 class="verdictline">Confirmed fives. <span class="blu">Next man up.</span></h2>
+ <div class="trialbanner"><span>KAI CALLS PASS/PLAY BEFORE LOCK</span><b>$10–15 MAX</b></div>
+ <div class="tabs nbtabs" id="nbNewsTabs"></div>
+ <div class="rows" id="nbNewsRows"></div>
+ <div class="note">Team rows open Board · player rows add to Build · NMU = CHECK</div>
+</section>
+<section class="page" id="page-nbboard" aria-label="NBA board">
+ <div class="ph"><div class="logo">BOARD <span>/ NBA POOL</span></div>
+  <span class="pill"><i></i>MINUTES CONFIDENCE</span></div>
+ <h2 class="verdictline">Sort the pool. <span class="blu">Trust minutes.</span></h2>
+ <div class="tabs nbpos" id="nbBoardPos"></div>
+ <div class="tabs nbsort" id="nbBoardSort"></div>
+ <div class="rows" id="nbBoardRows"></div>
+ <div class="note">Tap a name to add to Build · OUTs hidden here, override in pool sheet</div>
 </section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Options"></div>
@@ -2957,5 +3044,392 @@ function renderImportBody(){
  syncDataStamp();syncImportBtns();
  checkDataUpdate(true).then(function(){loadSharedFromHash()});
 })();
+</script>
+<script>
+/* ===== NBA trial mode (Dec 27 final embedded; data/nba.json overrides on
+   GitHub Pages, same split as data/slate.json). NFL pages untouched. ===== */
+var NBA_EMBEDDED={"version":"nba-2026-12-27-final","stamp":"Dec 27 FINAL \u00b7 starters POR/DET/ATL/SAS","date":"2026-12-27","lock":"6:00 PM CT","trial":"$10\u201315/night \u00b7 Kai calls pass/play \u00b7 grade every slate","games":[{"game":"IND@DEN","total":232.5,"model":228.7,"flag":"lean","pace":101.4,"fav":"DEN","spread":9.5},{"game":"MIN@GSW","total":225.5,"model":225.5,"flag":"flat","pace":101.7,"fav":"MIN","spread":1.5},{"game":"MEM@LAL","total":221.5,"model":226.9,"flag":"EDGE","pace":101.5,"fav":"LAL","spread":2.5},{"game":"ATL@SAS","total":221.5,"model":222.1,"flag":"flat","pace":102.2,"fav":"SAS","spread":5.5},{"game":"PHI@LAC","total":220.5,"model":223.5,"flag":"lean","pace":100.5,"fav":"PHI","spread":8.5},{"game":"POR@DET","total":217.5,"model":221.7,"flag":"lean","pace":101.1,"fav":"DET","spread":3.5}],"players":[{"name":"Nikola Jokic","pos":"C","sal":10100,"team":"DEN","opp":"IND","proj":57.85,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"1d","log":29},{"name":"Jamal Murray","pos":"PG","sal":8400,"team":"DEN","opp":"IND","proj":49.46,"min":35.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"LaMelo Ball","pos":"PG","sal":8600,"team":"MIN","opp":"GSW","proj":47.94,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"1d","log":25},{"name":"Cam Spencer","pos":"PG","sal":6800,"team":"MEM","opp":"LAL","proj":46.27,"min":35.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":33},{"name":"Cedric Coward","pos":"SG","sal":7400,"team":"MEM","opp":"LAL","proj":45.08,"min":35.2,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (secondary)","rest":"B2B","log":32},{"name":"Luka Doncic","pos":"PG","sal":11700,"team":"LAL","opp":"MEM","proj":44.87,"min":25.0,"minSrc":"log-trend","status":"DOUBTFUL","cs":false,"flags":"","rest":"1d","log":25},{"name":"Dyson Daniels","pos":"SG/SF","sal":7800,"team":"ATL","opp":"SAS","proj":43.03,"min":40.0,"minSrc":"log-trend","status":"","cs":true,"flags":"injury-beneficiary (secondary)","rest":"B2B","log":30},{"name":"Deni Avdija","pos":"SF/PF","sal":9800,"team":"POR","opp":"DET","proj":42.74,"min":36.5,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":29},{"name":"Brandin Podziemski","pos":"PG/SG","sal":6800,"team":"GSW","opp":"MIN","proj":41.6,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"1d","log":29},{"name":"Nickeil Alexander-Walker","pos":"PG/SG","sal":7700,"team":"ATL","opp":"SAS","proj":40.9,"min":40.0,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":30},{"name":"Donovan Clingan","pos":"C","sal":6300,"team":"POR","opp":"DET","proj":40.74,"min":31.6,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":31},{"name":"Stephen Curry","pos":"PG","sal":8500,"team":"GSW","opp":"MIN","proj":39.82,"min":26.3,"minSrc":"log-trend","status":"Q","cs":false,"flags":"injury-beneficiary (secondary)","rest":"1d","log":18},{"name":"Austin Reaves","pos":"PG/SG","sal":9100,"team":"LAL","opp":"MEM","proj":39.63,"min":34.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":25},{"name":"Rudy Gobert","pos":"C","sal":6600,"team":"MIN","opp":"GSW","proj":39.46,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (secondary)","rest":"1d","log":30},{"name":"Onyeka Okongwu","pos":"C","sal":6700,"team":"ATL","opp":"SAS","proj":38.8,"min":30.3,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":30},{"name":"Jrue Holiday","pos":"PG/SF","sal":6400,"team":"POR","opp":"DET","proj":37.3,"min":39.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":26},{"name":"Jaylen Brown","pos":"SG/SF","sal":7100,"team":"PHI","opp":"LAC","proj":37.08,"min":36.4,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (secondary)","rest":"1d","log":20},{"name":"Tyrese Maxey","pos":"PG","sal":7900,"team":"PHI","opp":"LAC","proj":36.49,"min":34.2,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":30},{"name":"Andrew Nembhard","pos":"PG/SG","sal":6900,"team":"IND","opp":"DEN","proj":35.75,"min":39.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":27},{"name":"Dylan Harper","pos":"PG/SG","sal":7300,"team":"SAS","opp":"ATL","proj":35.24,"min":37.4,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"1d","log":27},{"name":"Kelly Oubre Jr.","pos":"SF/PF","sal":5400,"team":"IND","opp":"DEN","proj":35.19,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (secondary)","rest":"B2B","log":29},{"name":"Ayo Dosunmu","pos":"SG","sal":7000,"team":"MIN","opp":"GSW","proj":34.81,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":32},{"name":"Ausar Thompson","pos":"SF/PF","sal":7200,"team":"DET","opp":"POR","proj":34.45,"min":29.5,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":30},{"name":"Joel Embiid","pos":"C","sal":8100,"team":"PHI","opp":"LAC","proj":34.43,"min":23.5,"minSrc":"log-trend","status":"DOUBTFUL","cs":false,"flags":"","rest":"1d","log":21},{"name":"Walker Kessler","pos":"C","sal":7700,"team":"LAL","opp":"MEM","proj":33.51,"min":30.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":30},{"name":"Jaden McDaniels","pos":"SF/PF","sal":7600,"team":"MIN","opp":"GSW","proj":33.38,"min":35.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":31},{"name":"Yaxel Lendeborg","pos":"PF","sal":7900,"team":"GSW","opp":"MIN","proj":32.55,"min":33.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":31},{"name":"Kingston Flemings","pos":"PG","sal":5900,"team":"ATL","opp":"SAS","proj":32.11,"min":40.0,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":26},{"name":"Daniss Jenkins","pos":"PG/SG","sal":6100,"team":"DET","opp":"POR","proj":31.93,"min":33.4,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":31},{"name":"Paul Reed","pos":"C","sal":4500,"team":"DET","opp":"POR","proj":31.46,"min":26.4,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":25},{"name":"Stephon Castle","pos":"SG","sal":8200,"team":"SAS","opp":"ATL","proj":30.79,"min":30.2,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"1d","log":33},{"name":"VJ Edgecombe","pos":"PG/SG","sal":6300,"team":"PHI","opp":"LAC","proj":30.57,"min":33.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":30},{"name":"Toumani Camara","pos":"SF","sal":5700,"team":"POR","opp":"DET","proj":30.29,"min":36.1,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":31},{"name":"Luguentz Dort","pos":"SF/PF","sal":4900,"team":"ATL","opp":"SAS","proj":30.19,"min":37.6,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":28},{"name":"Ivica Zubac","pos":"C","sal":7000,"team":"IND","opp":"DEN","proj":29.96,"min":29.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":26},{"name":"Obi Toppin","pos":"PF/C","sal":4200,"team":"IND","opp":"DEN","proj":29.4,"min":27.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":28},{"name":"Cameron Boozer","pos":"PF","sal":7800,"team":"MEM","opp":"LAL","proj":29.02,"min":23.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":19},{"name":"Zuby Ejiofor","pos":"PF/C","sal":3800,"team":"ATL","opp":"SAS","proj":28.64,"min":34.6,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"B2B","log":24},{"name":"Isaiah Joe","pos":"SG/SF","sal":5400,"team":"DET","opp":"POR","proj":28.23,"min":32.0,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":20},{"name":"Ronald Holland II","pos":"SF/PF","sal":3300,"team":"DET","opp":"POR","proj":28.19,"min":29.7,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"B2B","log":28},{"name":"Cameron Johnson","pos":"SG/SF","sal":4900,"team":"DEN","opp":"IND","proj":27.44,"min":28.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":26},{"name":"Devin Vassell","pos":"SF/PF","sal":5600,"team":"SAS","opp":"ATL","proj":26.34,"min":34.7,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"1d","log":31},{"name":"Derrick Jones Jr.","pos":"PF","sal":4400,"team":"DEN","opp":"IND","proj":25.99,"min":25.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"Duncan Robinson","pos":"SG","sal":4700,"team":"DET","opp":"POR","proj":25.98,"min":30.2,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":24},{"name":"Scoot Henderson","pos":"PG/SG","sal":5600,"team":"POR","opp":"DET","proj":25.48,"min":40.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"B2B","log":31},{"name":"Julian Champagnie","pos":"SG/SF","sal":5100,"team":"SAS","opp":"ATL","proj":25.33,"min":36.1,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"1d","log":34},{"name":"Tobias Harris","pos":"PF","sal":4500,"team":"SAS","opp":"ATL","proj":25.16,"min":22.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":6},{"name":"Keaton Wagler","pos":"PG/SG","sal":5100,"team":"LAC","opp":"PHI","proj":25.13,"min":30.9,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (secondary)","rest":"B2B","log":29},{"name":"Brook Lopez","pos":"C","sal":5200,"team":"LAC","opp":"PHI","proj":24.74,"min":22.6,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":30},{"name":"Jonathan Kuminga","pos":"SF/PF","sal":6400,"team":"MIN","opp":"GSW","proj":23.56,"min":25.3,"minSrc":"log-trend","status":"Q","cs":false,"flags":"","rest":"1d","log":30},{"name":"Trey Lyles","pos":"PF/C","sal":4500,"team":"MIN","opp":"GSW","proj":23.29,"min":29.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":32},{"name":"Aaron Gordon","pos":"PF","sal":5400,"team":"LAC","opp":"PHI","proj":23.23,"min":25.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":26},{"name":"Dean Wade","pos":"SF/PF","sal":3700,"team":"PHI","opp":"LAC","proj":23.14,"min":36.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"1d","log":19},{"name":"Brandon Williams","pos":"PG","sal":3900,"team":"GSW","opp":"MIN","proj":22.96,"min":19.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":24},{"name":"Kevin Huerter","pos":"SG/SF","sal":4300,"team":"DET","opp":"POR","proj":22.92,"min":28.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":30},{"name":"Jalen Pickett","pos":"PG","sal":3400,"team":"LAC","opp":"PHI","proj":22.33,"min":27.9,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"B2B","log":10},{"name":"T.J. McConnell","pos":"PG","sal":4000,"team":"IND","opp":"DEN","proj":22.18,"min":17.6,"minSrc":"log-trend","status":"Q","cs":false,"flags":"","rest":"B2B","log":17},{"name":"Christian Braun","pos":"SG/SF","sal":5000,"team":"DEN","opp":"IND","proj":22.14,"min":31.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"Zach Edey","pos":"C","sal":4600,"team":"MEM","opp":"LAL","proj":21.34,"min":20.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":27},{"name":"Julian Strawther","pos":"SG/SF","sal":3900,"team":"DEN","opp":"IND","proj":21.06,"min":19.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":13},{"name":"Max Strus","pos":"SF","sal":5000,"team":"LAC","opp":"PHI","proj":20.45,"min":26.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":24},{"name":"Quentin Grimes","pos":"SG/SF","sal":6100,"team":"LAL","opp":"MEM","proj":20.41,"min":28.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":29},{"name":"Jerami Grant","pos":"SF/PF","sal":4000,"team":"MEM","opp":"LAL","proj":20.37,"min":20.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":23},{"name":"Ja Morant","pos":"PG","sal":7500,"team":"POR","opp":"DET","proj":19.89,"min":14.6,"minSrc":"log-trend","status":"","cs":true,"flags":"rotation-capped","rest":"B2B","log":15},{"name":"Kris Dunn","pos":"PG","sal":4000,"team":"DEN","opp":"IND","proj":19.72,"min":20.6,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":29},{"name":"Charles Bassey","pos":"C","sal":5300,"team":"GSW","opp":"MIN","proj":19.64,"min":18.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":29},{"name":"Gui Santos","pos":"SF","sal":4400,"team":"GSW","opp":"MIN","proj":19.58,"min":25.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"Collin Sexton","pos":"PG/SG","sal":4300,"team":"LAL","opp":"MEM","proj":17.93,"min":16.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":30},{"name":"Javon Small","pos":"PG/SG","sal":3800,"team":"MEM","opp":"LAL","proj":17.71,"min":17.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":25},{"name":"Jake LaRavia","pos":"SF/PF","sal":4600,"team":"LAL","opp":"MEM","proj":17.07,"min":27.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":30},{"name":"Isaiah Stewart","pos":"C","sal":3500,"team":"MEM","opp":"LAL","proj":16.81,"min":16.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":27},{"name":"Draymond Green","pos":"PF/C","sal":4800,"team":"GSW","opp":"MIN","proj":16.51,"min":25.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":23},{"name":"Carter Bryant","pos":"SF/PF","sal":3900,"team":"SAS","opp":"ATL","proj":16.05,"min":21.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":33},{"name":"Braden Smith","pos":"PG/SG","sal":3500,"team":"IND","opp":"DEN","proj":15.93,"min":26.4,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"B2B","log":16},{"name":"Gradey Dick","pos":"SF/PF","sal":3500,"team":"LAC","opp":"PHI","proj":15.85,"min":16.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":23},{"name":"Baba Miller","pos":"PF/C","sal":4600,"team":"LAC","opp":"PHI","proj":15.82,"min":17.9,"minSrc":"log-trend","status":"Q","cs":false,"flags":"","rest":"B2B","log":24},{"name":"Kentavious Caldwell-Pope","pos":"SG/SF","sal":3200,"team":"PHI","opp":"LAC","proj":15.76,"min":25.2,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":31},{"name":"Jaylen Wells","pos":"SF","sal":3700,"team":"MEM","opp":"LAL","proj":15.74,"min":22.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":33},{"name":"Taylor Hendricks","pos":"SF/PF","sal":3300,"team":"MEM","opp":"LAL","proj":15.61,"min":16.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":28},{"name":"Jalen Slawson","pos":"SF","sal":3700,"team":"IND","opp":"DEN","proj":15.52,"min":18.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":28},{"name":"Scotty Pippen Jr.","pos":"PG/SG","sal":3600,"team":"MEM","opp":"LAL","proj":15.29,"min":13.9,"minSrc":"log-trend","status":"Q","cs":false,"flags":"","rest":"B2B","log":14},{"name":"Gary Payton II","pos":"SG/SF","sal":3500,"team":"GSW","opp":"MIN","proj":15.14,"min":16.3,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"Jock Landale","pos":"C","sal":3700,"team":"ATL","opp":"SAS","proj":14.87,"min":16.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":17},{"name":"Luke Kornet","pos":"C","sal":3400,"team":"SAS","opp":"ATL","proj":14.41,"min":24.7,"minSrc":"log-trend","status":"","cs":true,"flags":"injury-beneficiary (primary)","rest":"1d","log":30},{"name":"Matisse Thybulle","pos":"SF","sal":4000,"team":"LAL","opp":"MEM","proj":14.2,"min":21.2,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":30},{"name":"Tarris Reed Jr.","pos":"C","sal":3500,"team":"SAS","opp":"ATL","proj":14.0,"min":18.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":22},{"name":"Yanic Konan Niederhauser","pos":"C","sal":4000,"team":"LAC","opp":"PHI","proj":13.9,"min":15.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":9},{"name":"Ziaire Williams","pos":"SG/SF","sal":4100,"team":"LAL","opp":"MEM","proj":13.79,"min":20.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"Jahmai Mashack","pos":"PG/SG","sal":3000,"team":"MEM","opp":"LAL","proj":13.77,"min":25.0,"minSrc":"log-trend","status":"","cs":false,"flags":"injury-beneficiary (primary)","rest":"B2B","log":18},{"name":"Anfernee Simons","pos":"PG/SG","sal":3300,"team":"PHI","opp":"LAC","proj":13.63,"min":19.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":31},{"name":"Marvin Bagley III","pos":"C","sal":3500,"team":"DEN","opp":"IND","proj":13.57,"min":15.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":29},{"name":"Sidy Cissoko","pos":"PF","sal":3600,"team":"POR","opp":"DET","proj":13.25,"min":21.3,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":31},{"name":"Kobe Sanders","pos":"SF/PF","sal":4500,"team":"LAC","opp":"PHI","proj":13.17,"min":21.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":29},{"name":"Ryan Nembhard","pos":"PG","sal":3000,"team":"DEN","opp":"IND","proj":12.9,"min":17.6,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; injury-beneficiary (secondary)","rest":"1d","log":14},{"name":"Sandro Mamukelashvili","pos":"C","sal":3700,"team":"LAL","opp":"MEM","proj":12.86,"min":14.9,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":31},{"name":"Zyon Pullin","pos":"SF","sal":3200,"team":"MIN","opp":"GSW","proj":12.7,"min":15.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":17},{"name":"Yang Hansen","pos":"C","sal":3000,"team":"POR","opp":"DET","proj":12.41,"min":15.3,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; injury-beneficiary (secondary)","rest":"B2B","log":13},{"name":"Al Horford","pos":"PF/C","sal":3400,"team":"GSW","opp":"MIN","proj":12.35,"min":17.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":27},{"name":"Kris Murray","pos":"PF","sal":3400,"team":"MEM","opp":"LAL","proj":12.28,"min":19.3,"minSrc":"log-trend","status":"Q","cs":false,"flags":"","rest":"B2B","log":29},{"name":"Adem Bona","pos":"C","sal":4000,"team":"PHI","opp":"LAC","proj":12.03,"min":16.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":23},{"name":"Ebuka Okorie","pos":"PG","sal":3200,"team":"DET","opp":"POR","proj":11.43,"min":14.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":14},{"name":"Blake Wesley","pos":"PG/SG","sal":3000,"team":"IND","opp":"DEN","proj":11.21,"min":16.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":6},{"name":"Georges Niang","pos":"SF/PF","sal":3100,"team":"GSW","opp":"MIN","proj":10.94,"min":15.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":31},{"name":"Will Richard","pos":"SG/SF","sal":3300,"team":"GSW","opp":"MIN","proj":10.68,"min":16.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":28},{"name":"Jarred Vanderbilt","pos":"PF/C","sal":3100,"team":"LAL","opp":"MEM","proj":10.38,"min":10.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":23},{"name":"Larry Nance Jr.","pos":"C","sal":3100,"team":"IND","opp":"DEN","proj":10.29,"min":11.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":28},{"name":"Jayson Kent","pos":"SG","sal":3100,"team":"POR","opp":"DET","proj":10.11,"min":22.2,"minSrc":"log-trend","status":"","cs":true,"flags":"","rest":"B2B","log":20},{"name":"Jabari Walker","pos":"SF/PF","sal":3000,"team":"PHI","opp":"LAC","proj":9.28,"min":12.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":26},{"name":"RayJ Dennis","pos":"PG","sal":3300,"team":"ATL","opp":"SAS","proj":9.18,"min":12.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":10},{"name":"Jarace Walker","pos":"SF/PF","sal":3000,"team":"IND","opp":"DEN","proj":9.12,"min":9.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":23},{"name":"Javonte Green","pos":"PF","sal":3400,"team":"DET","opp":"POR","proj":8.51,"min":12.6,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":26},{"name":"Isaac Jones","pos":"PF/C","sal":3000,"team":"DET","opp":"POR","proj":8.34,"min":12.7,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":6},{"name":"Johnny Furphy","pos":"SF","sal":3300,"team":"IND","opp":"DEN","proj":7.78,"min":7.7,"minSrc":"log-trend","status":"Q","cs":false,"flags":"","rest":"B2B","log":4},{"name":"Dominick Barlow","pos":"PF/C","sal":3400,"team":"PHI","opp":"LAC","proj":7.77,"min":7.6,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":13},{"name":"Graham Ike","pos":"C","sal":3000,"team":"GSW","opp":"MIN","proj":7.56,"min":8.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":17},{"name":"Micah Potter","pos":"PF","sal":3200,"team":"POR","opp":"DET","proj":7.55,"min":9.5,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":19},{"name":"Jay Huff","pos":"C","sal":3200,"team":"IND","opp":"DEN","proj":6.53,"min":8.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":24},{"name":"EJ Harkless","pos":"PG","sal":3100,"team":"DET","opp":"POR","proj":6.2,"min":null,"minSrc":"none","status":"","cs":false,"flags":"No minutes this season - manual read required; injury-beneficiary (secondary)","rest":"B2B","log":0},{"name":"Justin Edwards","pos":"SF/PF","sal":3000,"team":"PHI","opp":"LAC","proj":6.14,"min":9.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":16},{"name":"Cam Christie","pos":"SG/SF","sal":3300,"team":"LAC","opp":"PHI","proj":6.09,"min":7.6,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":13},{"name":"Ugonna Onyenso","pos":"C","sal":3000,"team":"DET","opp":"POR","proj":6.0,"min":null,"minSrc":"none","status":"","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"David Jones-Garcia","pos":"PG/SF","sal":3000,"team":"SAS","opp":"ATL","proj":6.0,"min":null,"minSrc":"none","status":"","cs":false,"flags":"No minutes this season - manual read required; injury-beneficiary (secondary)","rest":"1d","log":0},{"name":"Rafael Castro","pos":"C","sal":3000,"team":"ATL","opp":"SAS","proj":6.0,"min":null,"minSrc":"none","status":"","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"Rui Hachimura","pos":"PF","sal":5100,"team":"DEN","opp":"IND","proj":5.89,"min":2.2,"minSrc":"log-trend","status":"DOUBTFUL","cs":false,"flags":"rotation-capped","rest":"1d","log":25},{"name":"Labaron Philon Jr.","pos":"PG/SG","sal":3000,"team":"PHI","opp":"LAC","proj":5.89,"min":7.8,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":21},{"name":"Chaz Lanier","pos":"SG","sal":3000,"team":"DET","opp":"POR","proj":5.62,"min":9.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":16},{"name":"Maliq Brown","pos":"PF","sal":3000,"team":"SAS","opp":"ATL","proj":5.13,"min":9.1,"minSrc":"log-trend","status":"Q","cs":false,"flags":"rotation-capped","rest":"1d","log":3},{"name":"Chris Youngblood","pos":"SF","sal":3000,"team":"POR","opp":"DET","proj":4.93,"min":3.7,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":11},{"name":"Jaden Hardy","pos":"SF","sal":3000,"team":"LAL","opp":"MEM","proj":4.52,"min":4.1,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":10},{"name":"Harrison Barnes","pos":"SG/SF","sal":3000,"team":"SAS","opp":"ATL","proj":4.42,"min":11.3,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":29},{"name":"Ja'Kobi Gillespie","pos":"PG","sal":3100,"team":"SAS","opp":"ATL","proj":4.34,"min":10.6,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":13},{"name":"Olivier-Maxence Prosper","pos":"SF/PF","sal":3000,"team":"MEM","opp":"LAL","proj":4.25,"min":7.4,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"B2B","log":23},{"name":"Adou Thiero","pos":"PF","sal":3000,"team":"LAL","opp":"MEM","proj":4.18,"min":4.2,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":14},{"name":"Bryce Hopkins","pos":"SF","sal":3000,"team":"DEN","opp":"IND","proj":4.01,"min":4.5,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":10},{"name":"Tacko Fall","pos":"C","sal":3000,"team":"PHI","opp":"LAC","proj":3.45,"min":2.5,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":12},{"name":"Bronny James","pos":"PG","sal":3000,"team":"LAL","opp":"MEM","proj":3.31,"min":4.7,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":9},{"name":"Tyus Jones","pos":"PG","sal":3000,"team":"DEN","opp":"IND","proj":3.0,"min":6.0,"minSrc":"log-trend","status":"","cs":false,"flags":"","rest":"1d","log":21},{"name":"Alpha Diallo","pos":"SF","sal":3000,"team":"DEN","opp":"IND","proj":2.84,"min":2.6,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":11},{"name":"Nick Martinelli","pos":"SF/PF","sal":3000,"team":"LAC","opp":"PHI","proj":2.69,"min":1.8,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":10},{"name":"Rayan Rupert","pos":"SG/SF","sal":3000,"team":"PHI","opp":"LAC","proj":2.68,"min":1.4,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":5},{"name":"Cam Whitmore","pos":"SF","sal":3000,"team":"DEN","opp":"IND","proj":2.25,"min":0.8,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":3},{"name":"Cameron Carr","pos":"SF","sal":3000,"team":"LAL","opp":"MEM","proj":2.25,"min":1.7,"minSrc":"log-trend","status":"Q","cs":false,"flags":"rotation-capped","rest":"1d","log":11},{"name":"Gary Trent Jr.","pos":"SG","sal":4200,"team":"POR","opp":"DET","proj":1.86,"min":0.4,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":15},{"name":"Kevon Looney","pos":"C","sal":3000,"team":"LAL","opp":"MEM","proj":1.86,"min":1.9,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":7},{"name":"Johni Broome","pos":"PF/C","sal":3000,"team":"MIN","opp":"GSW","proj":1.83,"min":1.6,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":8},{"name":"Dorian Finney-Smith","pos":"C","sal":3000,"team":"ATL","opp":"SAS","proj":1.1,"min":1.3,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":9},{"name":"Zeke Nnaji","pos":"C","sal":3000,"team":"LAC","opp":"PHI","proj":0.88,"min":0.2,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":8},{"name":"Caleb Love","pos":"PG/SG","sal":3000,"team":"PHI","opp":"LAC","proj":0.87,"min":1.2,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":6},{"name":"DaRon Holmes II","pos":"C","sal":3000,"team":"DEN","opp":"IND","proj":0.77,"min":0.7,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"1d","log":7},{"name":"Chris Manon","pos":"SF","sal":3000,"team":"LAL","opp":"MEM","proj":0.41,"min":0.2,"minSrc":"log-trend-thin","status":"","cs":false,"flags":"thin log (2 games); rotation-capped","rest":"1d","log":2},{"name":"Jalen Wilson","pos":"SG/SF","sal":3000,"team":"ATL","opp":"SAS","proj":0.39,"min":0.4,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped","rest":"B2B","log":3},{"name":"Rocco Zikarsky","pos":"C","sal":3000,"team":"MIN","opp":"GSW","proj":0.2,"min":0.2,"minSrc":"log-trend-thin","status":"","cs":false,"flags":"thin log (2 games); rotation-capped","rest":"1d","log":2},{"name":"Victor Wembanyama","pos":"C","sal":12200,"team":"SAS","opp":"ATL","proj":0.0,"min":34.1,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":31},{"name":"Cade Cunningham","pos":"PG","sal":9500,"team":"DET","opp":"POR","proj":0.0,"min":16.9,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":15},{"name":"Anthony Edwards","pos":"SG","sal":8800,"team":"MIN","opp":"GSW","proj":0.0,"min":4.2,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"1d","log":4},{"name":"Jalen Johnson","pos":"PF","sal":8700,"team":"ATL","opp":"SAS","proj":0.0,"min":28.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":21},{"name":"Tyrese Haliburton","pos":"PG","sal":8000,"team":"IND","opp":"DEN","proj":0.0,"min":6.9,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":8},{"name":"LeBron James","pos":"PF","sal":7700,"team":"PHI","opp":"LAC","proj":0.0,"min":33.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":24},{"name":"Pascal Siakam","pos":"PF","sal":7600,"team":"IND","opp":"DEN","proj":0.0,"min":31.5,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":30},{"name":"Ty Jerome","pos":"PG","sal":7300,"team":"MEM","opp":"LAL","proj":0.0,"min":27.5,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":19},{"name":"Brandon Ingram","pos":"SG/SF","sal":7200,"team":"LAC","opp":"PHI","proj":0.0,"min":13.9,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":14},{"name":"Darius Garland","pos":"PG","sal":7000,"team":"LAC","opp":"PHI","proj":0.0,"min":25.5,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":28},{"name":"Bones Hyland","pos":"PG/SG","sal":6300,"team":"MIN","opp":"GSW","proj":0.0,"min":22.9,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":29},{"name":"De'Aaron Fox","pos":"PG","sal":6200,"team":"SAS","opp":"ATL","proj":0.0,"min":28.6,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":23},{"name":"Damian Lillard","pos":"PG","sal":6100,"team":"POR","opp":"DET","proj":0.0,"min":31.5,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"DNP-CD","rest":"B2B","log":18},{"name":"Aaron Wiggins","pos":"PG/SG","sal":5800,"team":"ATL","opp":"SAS","proj":0.0,"min":24.6,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":26},{"name":"Terrence Shannon Jr.","pos":"PG/SG","sal":5700,"team":"MIN","opp":"GSW","proj":0.0,"min":27.2,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":23},{"name":"Jalen Duren","pos":"C","sal":5600,"team":"DET","opp":"POR","proj":0.0,"min":1.8,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":3},{"name":"Aaron Nesmith","pos":"SG/SF","sal":5500,"team":"IND","opp":"DEN","proj":0.0,"min":31.0,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":28},{"name":"Jimmy Butler","pos":"SF","sal":5500,"team":"GSW","opp":"MIN","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"1d","log":0},{"name":"John Collins","pos":"PF/C","sal":5200,"team":"DET","opp":"POR","proj":0.0,"min":20.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":31},{"name":"De'Anthony Melton","pos":"PG/SG","sal":5200,"team":"GSW","opp":"MIN","proj":0.0,"min":24.7,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"DNP-CD","rest":"1d","log":24},{"name":"CJ McCollum","pos":"PG/SG","sal":5000,"team":"ATL","opp":"SAS","proj":0.0,"min":12.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":14},{"name":"Corey Kispert","pos":"SG/SF","sal":4300,"team":"ATL","opp":"SAS","proj":0.0,"min":22.6,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":23},{"name":"Joan Beringer","pos":"C","sal":4000,"team":"MIN","opp":"GSW","proj":0.0,"min":18.1,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":25},{"name":"Keldon Johnson","pos":"SG/SF","sal":4000,"team":"SAS","opp":"ATL","proj":0.0,"min":20.2,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":25},{"name":"DeMar DeRozan","pos":"SG","sal":3800,"team":"DEN","opp":"IND","proj":0.0,"min":15.5,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":26},{"name":"Isaiah Jackson","pos":"C","sal":3800,"team":"LAC","opp":"PHI","proj":0.0,"min":12.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":26},{"name":"Trevon Brazile","pos":"PF/C","sal":3700,"team":"DEN","opp":"IND","proj":0.0,"min":21.6,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":25},{"name":"Donte DiVincenzo","pos":"SG/SF","sal":3700,"team":"MIN","opp":"GSW","proj":0.0,"min":0.8,"minSrc":"log-trend-thin","status":"OUT","cs":false,"flags":"thin log (1 games); rotation-capped","rest":"1d","log":1},{"name":"Bradley Beal","pos":"PG","sal":3600,"team":"LAC","opp":"PHI","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"Jaylen Clark","pos":"SG","sal":3500,"team":"MIN","opp":"GSW","proj":0.0,"min":15.0,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":17},{"name":"Robert Williams","pos":"C","sal":3300,"team":"POR","opp":"DET","proj":0.0,"min":16.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":25},{"name":"Malevy Leons","pos":"SF/PF","sal":3200,"team":"GSW","opp":"MIN","proj":0.0,"min":2.9,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; DNP-CD","rest":"1d","log":14},{"name":"Jordan McLaughlin","pos":"PG","sal":3200,"team":"SAS","opp":"ATL","proj":0.0,"min":10.2,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"1d","log":25},{"name":"Quenton Jackson","pos":"PG","sal":3000,"team":"IND","opp":"DEN","proj":0.0,"min":18.6,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":21},{"name":"Spencer Jones","pos":"SG/SF","sal":3000,"team":"DEN","opp":"IND","proj":0.0,"min":7.4,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"1d","log":13},{"name":"Kobe Brown","pos":"SF","sal":3000,"team":"IND","opp":"DEN","proj":0.0,"min":3.0,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; DNP-CD","rest":"B2B","log":9},{"name":"Ben Sheppard","pos":"PG/SG","sal":3000,"team":"IND","opp":"DEN","proj":0.0,"min":0.4,"minSrc":"log-trend-thin","status":"OUT","cs":false,"flags":"thin log (1 games); rotation-capped","rest":"B2B","log":1},{"name":"Branden Carlson","pos":"C","sal":3000,"team":"POR","opp":"DET","proj":0.0,"min":7.6,"minSrc":"log-trend","status":"","cs":false,"flags":"DNP-CD","rest":"B2B","log":19},{"name":"Tolu Smith","pos":"C","sal":3000,"team":"DET","opp":"POR","proj":0.0,"min":17.5,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":19},{"name":"John Tonje","pos":"SF","sal":3000,"team":"POR","opp":"DET","proj":0.0,"min":1.0,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; DNP-CD","rest":"B2B","log":8},{"name":"Vit Krejci","pos":"PG","sal":3000,"team":"POR","opp":"DET","proj":0.0,"min":2.3,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":7},{"name":"Taurean Prince","pos":"PF","sal":3000,"team":"DET","opp":"POR","proj":0.0,"min":0.7,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":3},{"name":"Shaedon Sharpe","pos":"PG","sal":3000,"team":"POR","opp":"DET","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"L.J. Cryer","pos":"PG","sal":3000,"team":"GSW","opp":"MIN","proj":0.0,"min":11.8,"minSrc":"log-trend","status":"","cs":false,"flags":"DNP-CD","rest":"1d","log":17},{"name":"Cody Williams","pos":"SG","sal":3000,"team":"MIN","opp":"GSW","proj":0.0,"min":2.3,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; DNP-CD","rest":"1d","log":14},{"name":"Isaiah Evans","pos":"PG","sal":3000,"team":"MIN","opp":"GSW","proj":0.0,"min":0.9,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; DNP-CD","rest":"1d","log":9},{"name":"Kristaps Porzingis","pos":"C","sal":3000,"team":"GSW","opp":"MIN","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"1d","log":0},{"name":"Moses Moody","pos":"SG","sal":3000,"team":"GSW","opp":"MIN","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"1d","log":0},{"name":"Quinten Post","pos":"C","sal":3000,"team":"MEM","opp":"LAL","proj":0.0,"min":5.8,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"","rest":"B2B","log":17},{"name":"Gregory Jackson","pos":"PF","sal":3000,"team":"MEM","opp":"LAL","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"Karim Lopez","pos":"SF","sal":3000,"team":"MEM","opp":"LAL","proj":0.0,"min":0.7,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":7},{"name":"Carson Cooper","pos":"C","sal":3000,"team":"LAL","opp":"MEM","proj":0.0,"min":1.1,"minSrc":"log-trend","status":"","cs":false,"flags":"rotation-capped; DNP-CD","rest":"1d","log":4},{"name":"Arthur Kaluma","pos":"PF","sal":3000,"team":"LAL","opp":"MEM","proj":0.0,"min":null,"minSrc":"none","status":"","cs":false,"flags":"No minutes this season - manual read required; DNP-CD","rest":"1d","log":0},{"name":"Richie Saunders","pos":"SG","sal":3000,"team":"MEM","opp":"LAL","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"Jordan Miller","pos":"PG","sal":3000,"team":"LAC","opp":"PHI","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"Ariel Hukporti","pos":"C","sal":3000,"team":"PHI","opp":"LAC","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"1d","log":0},{"name":"Asa Newell","pos":"C","sal":3000,"team":"ATL","opp":"SAS","proj":0.0,"min":1.8,"minSrc":"log-trend","status":"OUT","cs":false,"flags":"rotation-capped","rest":"B2B","log":5},{"name":"Jayden Quaintance","pos":"C","sal":3000,"team":"SAS","opp":"ATL","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"1d","log":0},{"name":"Mouhamed Gueye","pos":"C","sal":3000,"team":"ATL","opp":"SAS","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0},{"name":"Henri Veesaar","pos":"C","sal":3000,"team":"ATL","opp":"SAS","proj":0.0,"min":null,"minSrc":"none","status":"OUT","cs":false,"flags":"No minutes this season - manual read required","rest":"B2B","log":0}],"starters":{"ATL":["Dyson Daniels","Nickeil Alexander-Walker","Onyeka Okongwu","Kingston Flemings","Luguentz Dort"],"POR":["Deni Avdija","Donovan Clingan","Toumani Camara","Ja Morant","Jayson Kent"],"SAS":["Dylan Harper","Stephon Castle","Devin Vassell","Julian Champagnie","Luke Kornet"],"DET":["Ausar Thompson","Daniss Jenkins","Paul Reed","Isaiah Joe","Duncan Robinson"]},"nextManUp":[{"name":"Paul Reed","team":"DET","pos":"C","sal":4500,"proj":31.46,"min":26.4,"status":"","cs":true,"triggers":["Jalen Duren","John Collins","Tolu Smith"]},{"name":"Obi Toppin","team":"IND","pos":"PF/C","sal":4200,"proj":29.4,"min":27.7,"status":"","cs":false,"triggers":["Pascal Siakam"]},{"name":"Ronald Holland II","team":"DET","pos":"SF/PF","sal":3300,"proj":28.19,"min":29.7,"status":"","cs":false,"triggers":["John Collins","Taurean Prince"]},{"name":"Cameron Johnson","team":"DEN","pos":"SG/SF","sal":4900,"proj":27.44,"min":28.5,"status":"","cs":false,"triggers":["DeMar DeRozan","Spencer Jones"]},{"name":"Derrick Jones Jr.","team":"DEN","pos":"PF","sal":4400,"proj":25.99,"min":25.7,"status":"","cs":false,"triggers":["Trevon Brazile"]},{"name":"Brook Lopez","team":"LAC","pos":"C","sal":5200,"proj":24.74,"min":22.6,"status":"","cs":false,"triggers":["Isaiah Jackson"]},{"name":"Trey Lyles","team":"MIN","pos":"PF/C","sal":4500,"proj":23.29,"min":29.1,"status":"","cs":false,"triggers":["Joan Beringer"]},{"name":"Brandon Williams","team":"GSW","pos":"PG","sal":3900,"proj":22.96,"min":19.1,"status":"","cs":false,"triggers":["De'Anthony Melton"]},{"name":"Jalen Pickett","team":"LAC","pos":"PG","sal":3400,"proj":22.33,"min":27.9,"status":"","cs":false,"triggers":["Darius Garland","Bradley Beal","Jordan Miller"]},{"name":"T.J. McConnell","team":"IND","pos":"PG","sal":4000,"proj":22.18,"min":17.6,"status":"Q","cs":false,"triggers":["Tyrese Haliburton","Quenton Jackson","Ben Sheppard"]},{"name":"Julian Strawther","team":"DEN","pos":"SG/SF","sal":3900,"proj":21.06,"min":19.5,"status":"","cs":false,"triggers":["DeMar DeRozan","Spencer Jones"]},{"name":"Max Strus","team":"LAC","pos":"SF","sal":5000,"proj":20.45,"min":26.1,"status":"","cs":false,"triggers":["Brandon Ingram"]},{"name":"Jerami Grant","team":"MEM","pos":"SF/PF","sal":4000,"proj":20.37,"min":20.7,"status":"","cs":false,"triggers":["Gregory Jackson","Karim Lopez"]},{"name":"Charles Bassey","team":"GSW","pos":"C","sal":5300,"proj":19.64,"min":18.1,"status":"","cs":false,"triggers":["Kristaps Porzingis"]},{"name":"Gui Santos","team":"GSW","pos":"SF","sal":4400,"proj":19.58,"min":25.7,"status":"","cs":false,"triggers":["Jimmy Butler"]},{"name":"Javon Small","team":"MEM","pos":"PG/SG","sal":3800,"proj":17.71,"min":17.5,"status":"","cs":false,"triggers":["Ty Jerome","Richie Saunders"]},{"name":"Isaiah Stewart","team":"MEM","pos":"C","sal":3500,"proj":16.81,"min":16.9,"status":"","cs":false,"triggers":["Quinten Post"]},{"name":"Carter Bryant","team":"SAS","pos":"SF/PF","sal":3900,"proj":16.05,"min":21.9,"status":"","cs":false,"triggers":["Keldon Johnson"]},{"name":"Braden Smith","team":"IND","pos":"PG/SG","sal":3500,"proj":15.93,"min":26.4,"status":"","cs":false,"triggers":["Tyrese Haliburton","Aaron Nesmith","Quenton Jackson","Ben Sheppard"]},{"name":"Gradey Dick","team":"LAC","pos":"SF/PF","sal":3500,"proj":15.85,"min":16.1,"status":"","cs":false,"triggers":["Brandon Ingram"]},{"name":"Taylor Hendricks","team":"MEM","pos":"SF/PF","sal":3300,"proj":15.61,"min":16.5,"status":"","cs":false,"triggers":["Gregory Jackson","Karim Lopez"]},{"name":"Jalen Slawson","team":"IND","pos":"SF","sal":3700,"proj":15.52,"min":18.4,"status":"","cs":false,"triggers":["Aaron Nesmith"]},{"name":"Gary Payton II","team":"GSW","pos":"SG/SF","sal":3500,"proj":15.14,"min":16.3,"status":"","cs":false,"triggers":["Jimmy Butler","De'Anthony Melton","Moses Moody"]},{"name":"Jock Landale","team":"ATL","pos":"C","sal":3700,"proj":14.87,"min":16.5,"status":"","cs":false,"triggers":["Asa Newell","Mouhamed Gueye","Henri Veesaar"]},{"name":"Luke Kornet","team":"SAS","pos":"C","sal":3400,"proj":14.41,"min":24.7,"status":"","cs":true,"triggers":["Victor Wembanyama","Jayden Quaintance"]},{"name":"Tarris Reed Jr.","team":"SAS","pos":"C","sal":3500,"proj":14.0,"min":18.8,"status":"","cs":false,"triggers":["Victor Wembanyama","Jayden Quaintance"]},{"name":"Marvin Bagley III","team":"DEN","pos":"C","sal":3500,"proj":13.57,"min":15.0,"status":"","cs":false,"triggers":["Trevon Brazile"]},{"name":"Zyon Pullin","team":"MIN","pos":"SF","sal":3200,"proj":12.7,"min":15.0,"status":"","cs":false,"triggers":["Donte DiVincenzo"]},{"name":"Yang Hansen","team":"POR","pos":"C","sal":3000,"proj":12.41,"min":15.3,"status":"","cs":false,"triggers":["Robert Williams"]},{"name":"Adem Bona","team":"PHI","pos":"C","sal":4000,"proj":12.03,"min":16.1,"status":"","cs":false,"triggers":["Ariel Hukporti"]}],"cheap":[{"name":"Obi Toppin","team":"IND","opp":"DEN","pos":"PF/C","sal":4200,"proj":29.4,"min":27.7,"status":"","cs":false,"value":7.0,"leak":7.3,"trend":"stable","call":"core-adjacent"},{"name":"Paul Reed","team":"DET","opp":"POR","pos":"C","sal":4500,"proj":31.46,"min":26.4,"status":"","cs":true,"value":6.99,"leak":10.4,"trend":"stable","call":"core-adjacent"},{"name":"Dean Wade","team":"PHI","opp":"LAC","pos":"SF/PF","sal":3700,"proj":23.14,"min":36.0,"status":"","cs":false,"value":6.25,"leak":15.0,"trend":"GROWING","call":"value swing"},{"name":"Derrick Jones Jr.","team":"DEN","opp":"IND","pos":"PF","sal":4400,"proj":25.99,"min":25.7,"status":"","cs":false,"value":5.91,"leak":11.2,"trend":"stable","call":"core-adjacent"},{"name":"T.J. McConnell","team":"IND","opp":"DEN","pos":"PG","sal":4000,"proj":22.18,"min":17.6,"status":"Q","cs":false,"value":5.54,"leak":12.8,"trend":"stable","call":"core-adjacent"},{"name":"Jerami Grant","team":"MEM","opp":"LAL","pos":"SF/PF","sal":4000,"proj":20.37,"min":20.7,"status":"","cs":false,"value":5.09,"leak":8.6,"trend":"GROWING","call":"core-adjacent"},{"name":"Kentavious Caldwell-Pope","team":"PHI","opp":"LAC","pos":"SG/SF","sal":3200,"proj":15.76,"min":25.2,"status":"","cs":false,"value":4.92,"leak":8.6,"trend":"stable","call":"value swing"},{"name":"Taylor Hendricks","team":"MEM","opp":"LAL","pos":"SF/PF","sal":3300,"proj":15.61,"min":16.5,"status":"","cs":false,"value":4.73,"leak":8.6,"trend":"GROWING","call":"value swing"},{"name":"Braden Smith","team":"IND","opp":"DEN","pos":"PG/SG","sal":3500,"proj":15.93,"min":26.4,"status":"","cs":false,"value":4.55,"leak":12.8,"trend":"stable","call":"value swing"},{"name":"Jaylen Wells","team":"MEM","opp":"LAL","pos":"SF","sal":3700,"proj":15.74,"min":22.9,"status":"","cs":false,"value":4.25,"leak":8.6,"trend":"GROWING","call":"value swing"},{"name":"Zyon Pullin","team":"MIN","opp":"GSW","pos":"SF","sal":3200,"proj":12.7,"min":15.0,"status":"","cs":false,"value":3.97,"leak":5.4,"trend":"GROWING","call":"value swing"},{"name":"Blake Wesley","team":"IND","opp":"DEN","pos":"PG/SG","sal":3000,"proj":11.21,"min":16.5,"status":"","cs":false,"value":3.74,"leak":12.8,"trend":"stable","call":"value swing"},{"name":"Jake LaRavia","team":"LAL","opp":"MEM","pos":"SF/PF","sal":4600,"proj":17.07,"min":27.8,"status":"","cs":false,"value":3.71,"leak":6.8,"trend":"GROWING","call":"value swing"},{"name":"Sidy Cissoko","team":"POR","opp":"DET","pos":"PF","sal":3600,"proj":13.25,"min":21.3,"status":"","cs":false,"value":3.68,"leak":8.0,"trend":"stable","call":"value swing"},{"name":"Matisse Thybulle","team":"LAL","opp":"MEM","pos":"SF","sal":4000,"proj":14.2,"min":21.2,"status":"","cs":false,"value":3.55,"leak":6.8,"trend":"GROWING","call":"value swing"},{"name":"Adem Bona","team":"PHI","opp":"LAC","pos":"C","sal":4000,"proj":12.03,"min":16.1,"status":"","cs":false,"value":3.01,"leak":13.8,"trend":"GROWING","call":"ceiling"}],"changes":["OUT: Wembanyama, LeBron, Siakam, Ingram, Nesmith; Garland/Duren/Collins Q\u2192OUT.","DOUBTFUL (treat as out): Luka Doncic, Joel Embiid, Rui Hachimura. Curry probable; Castle Q upgraded + confirmed starter.","Confirmed fives: POR, DET, ATL, SAS. IND@DEN, MIN@GSW, MEM@LAL, PHI@LAC not announced at check.","51 OUT zeroed \u00b7 13 Q at finals \u00b7 leaks stale Nov 22 \u00b7 totals morning G&W, projections win."]};
+var NBA=NBA_EMBEDDED,nbSource="embedded";
+var NB_SLOTS=[{label:"PG",elig:["PG"]},{label:"SG",elig:["SG"]},{label:"SF",elig:["SF"]},
+ {label:"PF",elig:["PF"]},{label:"C",elig:["C"]},{label:"G",elig:["PG","SG"]},
+ {label:"F",elig:["SF","PF"]},{label:"UTIL",elig:["PG","SG","SF","PF","C"]}];
+var nbLineup=[null,null,null,null,null,null,null,null],nbSaved=[];
+try{var _nbl=JSON.parse(localStorage.getItem("upside7.nba.lineup.v1")||"null");
+ if(Array.isArray(_nbl)&&_nbl.length===8)nbLineup=_nbl;
+ var _nbs=JSON.parse(localStorage.getItem("upside7.nba.saved.v1")||"[]");
+ if(Array.isArray(_nbs))nbSaved=_nbs}catch(e){}
+function nbByName(n){return NBA.players.filter(function(p){return p.name===n})[0]||null}
+function nbTokens(p){return p.pos.split("/")}
+function nbElig(p,slot){return nbTokens(p).some(function(t){return slot.elig.indexOf(t)>=0})}
+function nbValue(p){return p.sal?p.proj/(p.sal/1000):0}
+function nbConf(p){
+ if(p.minSrc==="none"||p.min==null)return["NO MIN","no"];
+ if(p.status==="OUT")return["OUT","no"];
+ if(p.status==="DOUBTFUL")return["DOUBTFUL","lo"];
+ if(p.cs)return["✓ START","hi"];
+ if(p.status==="Q")return["Q · "+p.min.toFixed(0)+"m","lo"];
+ if(p.minSrc.indexOf("thin")>=0)return["THIN LOG","lo"];
+ if(p.min>=30)return["MIN HI","hi"];
+ if(p.min>=20)return["MIN MED","md"];
+ return["MIN LOW","lo"]}
+function nbTags(p){
+ var t="";
+ if(p.cs)t+='<span class="gtag">✓ STARTER</span>';
+ if(p.status==="OUT")t+='<span class="gtag red">OUT</span>';
+ else if(p.status==="DOUBTFUL")t+='<span class="gtag red">DOUBTFUL</span>';
+ else if(p.status==="Q")t+='<span class="gtag amber">Q</span>';
+ if(p.minSrc==="none"||p.min==null)t+='<span class="gtag red">NO MINUTES</span>';
+ return t}
+function nbMeta(p){return p.pos+" · "+p.team+" vs "+p.opp+" · "+
+ (p.min==null?"— min":p.min.toFixed(1)+" min")+" · "+nbValue(p).toFixed(2)+"/1k"}
+function nbTotals(){var sal=0,proj=0,filled=0,mins=0;
+ nbLineup.forEach(function(n){var p=n?nbByName(n):null;
+  if(p){sal+=p.sal;proj+=p.proj;filled++;mins+=p.min||0}});
+ return{sal:sal,proj:proj,filled:filled,left:50000-sal,mins:mins,over:sal>50000}}
+function nbPersist(){try{localStorage.setItem("upside7.nba.lineup.v1",JSON.stringify(nbLineup));
+ localStorage.setItem("upside7.nba.saved.v1",JSON.stringify(nbSaved))}catch(e){}}
+function nbValid(slots){var seen={},out=slots.map(function(n,i){
+  var p=n?nbByName(n):null;
+  if(!p||seen[n]||!nbElig(p,NB_SLOTS[i]))return null;seen[n]=1;return n});
+ return out}
+var nbNavHTML=null;
+function nbSetNav(active){
+ var nav=document.getElementById("mainnav");
+ if(!nbNavHTML)nbNavHTML=nav.innerHTML;
+ nav.style.gridTemplateColumns="repeat(5,1fr)";
+ nav.innerHTML=[["nbslate","SLATE"],["nbbuild","BUILD"],["nbnews","NEWS"],["nbboard","BOARD"],["nfl","NFL ▸"]]
+  .map(function(x){return '<button data-nbnav="'+x[0]+'" class="'+(x[0]===active?"on":"")+'">'+x[1]+"</button>"}).join("");
+ Array.prototype.forEach.call(nav.querySelectorAll("[data-nbnav]"),function(b){
+  b.onclick=function(){nbGo(b.dataset.nbnav)}});
+}
+function nbRestoreNav(){
+ var nav=document.getElementById("mainnav");
+ if(nbNavHTML){nav.innerHTML=nbNavHTML;nav.style.gridTemplateColumns=""}
+ Array.prototype.forEach.call(nav.querySelectorAll("button"),function(b){
+  b.onclick=function(){if(b.dataset.nav==="lab"){mode="sun";showPage("lab")}
+   else if(mode==="xmas")showX("x"+b.dataset.nav);else showPage(b.dataset.nav)}});
+}
+function nbGo(id){
+ if(id==="nfl"){nbRestoreNav();mode="sun";showPage("slate");return}
+ mode="nba";closeSheet();curPage=id;
+ Array.prototype.forEach.call(document.querySelectorAll(".page"),function(p){
+  p.classList.toggle("on",p.id==="page-"+id)});
+ nbSetNav(id);
+}
+var _nbSetMode=setMode;
+setMode=function(m){if(m==="nba"){nbGo("nbslate")}else{nbRestoreNav();_nbSetMode(m)}};
+Array.prototype.forEach.call(document.querySelectorAll("[data-nbnav]"),function(b){
+ b.onclick=function(){nbGo(b.dataset.nbnav)}});
+function nbRenderSlate(){
+ var el=document.getElementById("nbGames");if(!el)return;
+ document.getElementById("nbStamp").textContent=
+  (nbSource==="live"?"DATA · LIVE FILE · ":"DATA · EMBEDDED BAKE · ")+NBA.stamp;
+ el.innerHTML='<div class="tierhead th-target"><span>GAMES · VEGAS TOTAL · MODEL</span><small>'+
+  NBA.games.length+' GAMES</small></div>'+NBA.games.map(function(g){
+  var t=g.game.split("@");
+  var top=NBA.players.filter(function(p){return(t.indexOf(p.team)>=0)&&p.status!=="OUT"})
+   .sort(function(a,b){return b.proj-a.proj})[0];
+  var dot=g.flag==="EDGE"?"green":(g.flag==="lean"?"amber":"red");
+  return '<button class="grow" data-nbgame="'+g.game+'"><span class="mu">'+t[0]+
+   ' <span class="at">@</span> '+t[1]+'</span><span class="gtot">'+g.total.toFixed(1)+
+   ' <small>'+esc(g.flag.toUpperCase())+'</small></span><span class="gtop">'+
+   esc(top?lastName(top.name):"—")+' <b>'+(top?top.proj.toFixed(2):"—")+'</b> <small>'+
+   (top?top.pos+" · "+(top.min==null?"—":top.min.toFixed(0))+"m":"")+' · model '+g.model.toFixed(1)+' · pace '+g.pace.toFixed(0)+'</small></span><span class="dot '+dot+'"></span></button>'}).join("");
+ Array.prototype.forEach.call(el.querySelectorAll("[data-nbgame]"),function(b){
+  b.onclick=function(){nbBoardPos="ALL";nbBoardSort="proj";nbRenderBoard();nbGo("nbboard");
+   showToast(b.dataset.nbgame+" — pool sorted by projection. Tap a name to add.",false,null)}});
+ var top=NBA.players.filter(function(p){return p.status!=="OUT"})
+  .sort(function(a,b){return b.proj-a.proj})[0];
+ document.getElementById("nbTopV").innerHTML=top.proj.toFixed(2)+" <small>"+fmt$(top.sal)+"</small>";
+ document.getElementById("nbTopN").textContent=top.name+" · "+top.pos+" · "+top.team+" vs "+top.opp;
+ var outs=NBA.players.filter(function(p){return p.status==="OUT"}).length;
+ var qs=NBA.players.filter(function(p){return p.status==="Q"||p.status==="DOUBTFUL"}).length;
+ document.getElementById("nbGateV").innerHTML=outs+" OUT <small>· "+qs+" Q/DBT</small>";
+}
+function nbRenderBuild(){
+ var t=nbTotals(),el=document.getElementById("nbSlots");if(!el)return;
+ el.innerHTML=NB_SLOTS.map(function(slot,i){
+  var p=nbLineup[i]?nbByName(nbLineup[i]):null;
+  if(p)return '<div class="slotrow filled"><button class="slotmain" data-nbslot="'+i+
+   '"><span class="slotpos">'+slot.label+'</span><span class="slotnm">'+esc(p.name)+nbTags(p)+
+   '<small>'+nbMeta(p)+'</small></span><span class="slotnum"><span class="sal">'+fmt$(p.sal)+
+   '</span><span class="pj">'+p.proj.toFixed(2)+' proj</span></span></button>'+
+   '<button class="slotx" data-nbremove="'+i+'" aria-label="Remove '+esc(p.name)+'">✕</button></div>';
+  return '<div class="slotrow empty"><button class="slotmain" data-nbslot="'+i+
+   '"><span class="slotpos">'+slot.label+'</span><span class="slotnm">+ ADD '+slot.label+
+   '<small>Eligible: '+slot.elig.join(" / ")+'</small></span><span class="slotnum">'+
+   '<span class="sal">—</span><span class="pj">— proj</span></span></button>'+
+   '<button class="slotx" data-nbslot="'+i+'">+</button></div>'}).join("");
+ Array.prototype.forEach.call(el.querySelectorAll("[data-nbslot]"),function(b){
+  b.onclick=function(){nbOpenPool(+b.dataset.nbslot)}});
+ Array.prototype.forEach.call(el.querySelectorAll("[data-nbremove]"),function(b){
+  b.onclick=function(){var n=nbLineup[+b.dataset.nbremove];
+   nbLineup[+b.dataset.nbremove]=null;nbPersist();nbRenderBuild();
+   showToast("Removed "+n+" · "+nbTotals().filled+"/8.",false,null)}});
+ document.getElementById("nbSpent").textContent=fmt$(t.sal);
+ document.getElementById("nbSpentL").textContent="SPENT · "+t.filled+"/8";
+ var left=document.getElementById("nbLeft");
+ left.textContent=fmt$(t.left);left.className="n"+(t.over?" over":"");
+ var open=8-t.filled;
+ document.getElementById("nbAvg").textContent=open?fmt$(Math.floor(t.left/open)):"—";
+ document.getElementById("nbProj").textContent=t.proj.toFixed(2);
+ var st=document.getElementById("nbStatus");
+ st.className="bstatus"+(t.over?" over":(t.filled===8?" ok":""));
+ st.textContent=t.over?"OVER CAP by "+fmt$(t.sal-50000)+" — swap down before lock.":
+  t.filled===8?"8/8 · "+fmt$(t.left)+" left · "+t.mins.toFixed(0)+" proj minutes. Your call — save or copy.":
+  t.filled+"/8 filled · "+open+" open · avg "+fmt$(Math.floor(t.left/open))+
+  "/open · "+t.mins.toFixed(0)+" proj minutes so far.";
+ document.getElementById("nbSaved").textContent="SAVED · "+nbSaved.length;
+}
+var nbPool=null;
+function nbOpenPool(slotIdx){
+ var t=document.getElementById("toast");if(t)t.classList.remove("on");
+ var slot=NB_SLOTS[slotIdx],cur=nbLineup[slotIdx];
+ nbPool={slot:slotIdx,sort:"proj",pill:"ALL",q:"",armed:null};
+ var sheet=document.getElementById("sheet");sheet.className="sheet pool-sheet on";
+ var pills=slot.elig.length>1?["ALL"].concat(slot.elig):slot.elig.slice();
+ sheet.innerHTML='<div class="sheethead"><div><b>'+(cur?"SWAP ":"ADD ")+slot.label+
+  '</b><small>'+(cur?"Currently "+esc(cur):"Eligible: "+slot.elig.join(" / "))+
+  ' · minutes on every row</small></div><button class="done" id="nbPoolDone">DONE</button></div>'+
+  '<div class="poolctx" id="nbPoolCtx"></div>'+
+  '<input class="poolsearch" id="nbPoolSearch" type="search" autocomplete="off" placeholder="Search name or team…">'+
+  '<div class="poolpills" id="nbPoolPills">'+
+  pills.map(function(x){return '<button data-nbpill="'+x+'" class="'+(nbPool.pill===x?"on":"")+'">'+x+"</button>"}).join("")+
+  '<span class="spacer"></span>'+
+  [["proj","PROJ"],["value","VALUE"],["min","MIN"],["salary","SALARY"]].map(function(x){
+   return '<button data-nbpsort="'+x[0]+'" class="'+(nbPool.sort===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+
+  "</div>"+(cur?'<button class="removebtn" id="nbPoolRemove">REMOVE '+esc(cur.toUpperCase())+"</button>":"")+
+  '<div class="poollist" id="nbPoolList"></div>';
+ document.getElementById("scrim").classList.add("on");
+ document.getElementById("nbPoolDone").onclick=closeSheet;
+ var rm=document.getElementById("nbPoolRemove");
+ if(rm)rm.onclick=function(){nbLineup[slotIdx]=null;nbPersist();closeSheet();nbRenderBuild()};
+ var search=document.getElementById("nbPoolSearch");
+ search.oninput=function(){nbPool.q=search.value.toLowerCase();nbRenderPoolList()};
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-nbpill]"),function(b){
+  b.onclick=function(){nbPool.pill=b.dataset.nbpill;nbSyncPills();nbRenderPoolList()}});
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-nbpsort]"),function(b){
+  b.onclick=function(){nbPool.sort=b.dataset.nbpsort;nbSyncPills();nbRenderPoolList()}});
+ document.getElementById("nbPoolList").onclick=function(e){
+  var row=e.target.closest?e.target.closest(".poolpick"):null;
+  if(row)nbPick(row.dataset.nbpick)};
+ nbRenderPoolList();
+}
+function nbSyncPills(){
+ Array.prototype.forEach.call(document.querySelectorAll("#nbPoolPills [data-nbpill]"),function(b){
+  b.classList.toggle("on",b.dataset.nbpill===nbPool.pill)});
+ Array.prototype.forEach.call(document.querySelectorAll("#nbPoolPills [data-nbpsort]"),function(b){
+  b.classList.toggle("on",b.dataset.nbpsort===nbPool.sort)});
+}
+function nbRenderPoolList(){
+ if(!nbPool)return;
+ var slot=NB_SLOTS[nbPool.slot],t=nbTotals(),cur=nbLineup[nbPool.slot];
+ var curP=cur?nbByName(cur):null,budget=t.left+(curP?curP.sal:0);
+ var ctx=document.getElementById("nbPoolCtx");
+ if(ctx)ctx.innerHTML="Left <b>"+fmt$(t.left)+"</b> · budget for this slot <b>"+fmt$(budget)+
+  "</b> · "+t.filled+"/8 filled"+(t.over?' · <span class="over">OVER CAP</span>':"");
+ var ps=NBA.players.filter(function(p){
+  if(!nbElig(p,slot))return false;
+  if(nbPool.pill!=="ALL"&&nbTokens(p).indexOf(nbPool.pill)<0)return false;
+  if(nbPool.q&&(p.name+" "+p.team+" "+p.pos).toLowerCase().indexOf(nbPool.q)<0)return false;
+  return true});
+ ps.sort(function(a,b){
+  var ao=a.status==="OUT"?1:0,bo=b.status==="OUT"?1:0;
+  if(ao!==bo)return ao-bo;
+  if(nbPool.sort==="salary")return b.sal-a.sal;
+  if(nbPool.sort==="value")return nbValue(b)-nbValue(a);
+  if(nbPool.sort==="min")return(b.min||0)-(a.min||0);
+  return b.proj-a.proj});
+ var list=document.getElementById("nbPoolList");if(!list)return;
+ if(!ps.length){list.innerHTML='<div class="poolempty">No '+slot.label+' matches that search.</div>';return}
+ list.innerHTML=ps.map(function(p){
+  var inIdx=nbLineup.indexOf(p.name),isCur=inIdx===nbPool.slot,inOther=inIdx>=0&&!isCur;
+  var armed=nbPool.armed===p.name,conf=nbConf(p);
+  var cls="poolpick"+(isCur?" current":inOther?" inlineup":"")+
+   (p.status==="OUT"||p.min==null?" out":"")+(armed?" armed":"");
+  return '<button class="'+cls+'" data-nbpick="'+esc(p.name)+'"><span class="nm">'+esc(p.name)+
+   nbTags(p)+(inOther?'<span class="inbadge">IN '+NB_SLOTS[inIdx].label+"</span>":"")+
+   '<small>'+p.pos+' · '+p.team+' vs '+p.opp+' · '+(p.min==null?'— min':p.min.toFixed(1)+' min')+' · '+conf[0]+(p.sal>budget?' · over budget':"")+
+   (armed?' · TAP AGAIN TO OVERRIDE':"")+'</small></span>'+
+   '<span class="num"><span class="sal">'+fmt$(p.sal)+'</span><span class="pj">'+
+   p.proj.toFixed(2)+' proj</span></span><span class="addc">'+
+   (isCur?"✓":armed?"!":"+")+"</span></button>"}).join("");
+}
+function nbPick(name){
+ var p=nbByName(name);if(!p||!nbPool)return;
+ var inIdx=nbLineup.indexOf(name);
+ if(inIdx===nbPool.slot){closeSheet();return}
+ if(inIdx>=0){showToast(name+" is already in "+NB_SLOTS[inIdx].label+" — remove there first.",true,null);return}
+ var risky=p.status==="OUT"||p.min==null||p.minSrc==="none";
+ if(risky&&nbPool.armed!==name){nbPool.armed=name;nbRenderPoolList();
+  showToast(name+" is "+(p.status==="OUT"?"OUT":"no-minutes")+" — tap again to override.",true,null);return}
+ nbLineup[nbPool.slot]=name;nbPersist();closeSheet();nbRenderBuild();
+ var t=nbTotals();
+ showToast("Added "+name+" · "+t.filled+"/8 · "+fmt$(t.left)+" left · "+t.proj.toFixed(2)+" proj.",
+  t.over,null);
+}
+function nbAddByName(name){
+ var p=nbByName(name);if(!p)return;
+ if(nbLineup.indexOf(name)>=0){nbGo("nbbuild");
+  showToast(name+" already in your eight.",false,null);return}
+ for(var i=0;i<8;i++){if(!nbLineup[i]&&nbElig(p,NB_SLOTS[i])){
+  if(p.status==="OUT"||p.min==null){nbGo("nbbuild");nbOpenPool(i);
+   showToast(name+" needs the override tap in the pool sheet.",true,null);return}
+  nbLineup[i]=name;nbPersist();nbRenderBuild();nbGo("nbbuild");
+  showToast("Added "+name+" at "+NB_SLOTS[i].label+" · "+nbTotals().filled+"/8.",false,null);return}}
+ nbGo("nbbuild");showToast("No open eligible slot for "+name+" — swap in Build.",true,null);
+}
+var nbNewsTab="starters";
+function nbRenderNews(){
+ var tabs=[["starters","STARTERS"],["nmu","NEXT MAN"],["cheap","CHEAP CEIL"],["changed","CHANGED"]];
+ document.getElementById("nbNewsTabs").innerHTML=tabs.map(function(x){
+  return '<button data-nbnews="'+x[0]+'" class="'+(nbNewsTab===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-nbnews]"),function(b){
+  b.onclick=function(){nbNewsTab=b.dataset.nbnews;nbRenderNews()}});
+ var el=document.getElementById("nbNewsRows"),html="";
+ function row(name,sub,right,conf){
+  return '<button class="lrow nbrow" data-nbadd="'+esc(name)+'"><span class="nm">'+esc(name)+
+   '<small style="display:block;color:#7d90ab;font-size:9.5px;margin-top:2px">'+esc(sub)+
+   '</small></span><span class="conf '+conf[1]+'">'+conf[0]+'</span><span class="pj">'+right+"</span></button>"}
+ if(nbNewsTab==="starters"){
+  html=Object.keys(NBA.starters).sort().map(function(team){
+   var names=NBA.starters[team].map(lastName).join(" · ");
+   return '<button class="lrow nbrow" data-nbteam="'+team+'"><span class="nm">'+team+
+    ' confirmed five<small style="display:block;color:#93a6bf;font-size:10.5px;margin-top:3px;white-space:normal;line-height:1.35">'+
+    esc(names)+'</small></span><span class="conf hi">✓ START</span><span class="pj">5</span></button>'}).join("");
+  html+='<div class="elsechip amber" style="flex:1 1 0;display:flex;align-items:center"><b>NOT ANNOUNCED&nbsp;</b> · IND@DEN · MIN@GSW · MEM@LAL · PHI@LAC — no flags until team-announced.</div>';
+  html+='<div class="elsechip green" style="flex:1 1 0;display:flex;align-items:center">Castle Q upgraded to available and confirmed SAS starter. Wembanyama OUT — Kornet starts.</div>';
+ }else if(nbNewsTab==="nmu"){
+  html=NBA.nextManUp.slice(0,8).map(function(c){var p=nbByName(c.name);
+   return row(c.name,c.team+" · for "+c.triggers.slice(0,2).join(", ")+" · "+(p?nbMeta(p):""),
+    c.proj.toFixed(1),p?nbConf(p):["CHECK","md"])}).join("");
+ }else if(nbNewsTab==="cheap"){
+  html=NBA.cheap.slice(0,8).map(function(c){var p=nbByName(c.name);
+   return row(c.name,"leak +"+c.leak.toFixed(1)+" "+c.trend+" · "+(p?nbMeta(p):"")+(c.status?" · "+c.status:""),
+    c.value.toFixed(2)+"<small style='display:block;font-size:8px;color:#7d90ab'>/1K</small>",
+    p?nbConf(p):["—","md"])}).join("");
+ }else{
+  html=NBA.changes.map(function(c){return '<div class="elsechip" style="flex:1 1 0;display:flex;align-items:center">'+esc(c)+"</div>"}).join("")+
+   '<div class="elsechip green"><b>TRIAL RULE</b> · $10–15/night, 3–4 nights/week, single-entry smaller fields. Kai calls pass/play. Grade minutes + MAE every slate; no chasing.</div>';
+ }
+ el.innerHTML=html;
+ Array.prototype.forEach.call(el.querySelectorAll("[data-nbadd]"),function(b){
+  b.onclick=function(){nbAddByName(b.dataset.nbadd)}});
+ Array.prototype.forEach.call(el.querySelectorAll("[data-nbteam]"),function(b){
+  b.onclick=function(){nbBoardPos="ALL";nbBoardSort="proj";nbRenderBoard();nbGo("nbboard");
+   showToast(b.dataset.nbteam+" confirmed five — tap names on Board/Build to add.",false,null)}});
+}
+var nbBoardPos="ALL",nbBoardSort="proj";
+function nbRenderBoard(){
+ document.getElementById("nbBoardPos").innerHTML=["ALL","PG","SG","SF","PF","C"].map(function(x){
+  return '<button data-nbbpos="'+x+'" class="'+(nbBoardPos===x?"on":"")+'">'+x+"</button>"}).join("");
+ document.getElementById("nbBoardSort").innerHTML=
+  [["proj","PROJ"],["value","VALUE"],["min","MIN"],["salary","SAL"],["conf","CONF"]].map(function(x){
+   return '<button data-nbbsort="'+x[0]+'" class="'+(nbBoardSort===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-nbbpos]"),function(b){
+  b.onclick=function(){nbBoardPos=b.dataset.nbbpos;nbRenderBoard()}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-nbbsort]"),function(b){
+  b.onclick=function(){nbBoardSort=b.dataset.nbbsort;nbRenderBoard()}});
+ var confRank={hi:3,md:2,lo:1,no:0};
+ var ps=NBA.players.filter(function(p){
+  return p.status!=="OUT"&&(nbBoardPos==="ALL"||nbTokens(p).indexOf(nbBoardPos)>=0)});
+ ps.sort(function(a,b){
+  if(nbBoardSort==="value")return nbValue(b)-nbValue(a);
+  if(nbBoardSort==="min")return(b.min||0)-(a.min||0);
+  if(nbBoardSort==="salary")return b.sal-a.sal;
+  if(nbBoardSort==="conf")return confRank[nbConf(b)[1]]-confRank[nbConf(a)[1]]||b.proj-a.proj;
+  return b.proj-a.proj});
+ document.getElementById("nbBoardRows").innerHTML=ps.slice(0,9).map(function(p){
+  var conf=nbConf(p);
+  return '<button class="lrow nbrow" data-nbadd="'+esc(p.name)+'"><span class="nm">'+esc(p.name)+
+   nbTags(p)+'<small style="display:block;color:#7d90ab;font-size:9.5px;margin-top:2px">'+
+   nbMeta(p)+" · "+fmt$(p.sal)+'</small></span><span class="conf '+conf[1]+'">'+conf[0]+
+   '</span><span class="pj">'+p.proj.toFixed(1)+"</span></button>"}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#nbBoardRows [data-nbadd]"),function(b){
+  b.onclick=function(){nbAddByName(b.dataset.nbadd)}});
+}
+function nbLineupText(slots){
+ var sal=0,proj=0,lines=["Upside 7.0 NBA — "+NBA.stamp+" · trial $10–15, my lineup"];
+ slots.forEach(function(n,i){var p=n?nbByName(n):null;
+  if(p){sal+=p.sal;proj+=p.proj;
+   lines.push(NB_SLOTS[i].label+" "+p.name+" ("+p.team+") "+fmt$(p.sal)+" · "+p.proj.toFixed(2)+
+    " proj · "+(p.min==null?"—":p.min.toFixed(1))+" min")}
+  else lines.push(NB_SLOTS[i].label+" — open")});
+ lines.push(fmt$(sal)+" · "+proj.toFixed(2)+" proj · "+fmt$(50000-sal)+" left");
+ return lines.join("\n")}
+function nbOpenSaved(){
+ var sheet=document.getElementById("sheet");sheet.className="sheet lab-sheet on";
+ document.getElementById("scrim").classList.add("on");
+ var body=nbSaved.length?'<div class="labrows">'+nbSaved.map(function(s,i){
+   var names=s.slots.filter(Boolean).map(lastName).join(" · ");
+   return '<div class="labrow savedrow"><span class="nm">NBA · '+fmt$(s.sal)+" · "+s.proj.toFixed(2)+
+    '<small>'+esc(names)+'</small></span><span class="lb"><button data-nbload="'+i+'">LOAD</button>'+
+    '<button data-nbdel="'+i+'">✕</button></span></div>'}).join("")+"</div>"
+  :'<div class="elsechip">No saved NBA builds yet — build your eight, tap SAVE.</div><div class="labrows"></div>';
+ sheet.innerHTML='<div class="sheethead"><div><b>SAVED NBA BUILDS</b><small>On this device · trial record</small></div>'+
+  '<button class="done" id="nbSavedDone">DONE</button></div>'+body;
+ document.getElementById("nbSavedDone").onclick=closeSheet;
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-nbload]"),function(b){
+  b.onclick=function(){nbLineup=nbValid(nbSaved[+b.dataset.nbload].slots.slice());
+   nbPersist();closeSheet();nbRenderBuild();nbGo("nbbuild")}});
+ Array.prototype.forEach.call(sheet.querySelectorAll("[data-nbdel]"),function(b){
+  b.onclick=function(){nbSaved.splice(+b.dataset.nbdel,1);nbPersist();nbRenderBuild();nbOpenSaved()}});
+}
+function nbWire(){
+ document.getElementById("nbPinTop").onclick=function(){nbGo("nbboard")};
+ document.getElementById("nbPinGates").onclick=function(){nbNewsTab="changed";nbRenderNews();nbGo("nbnews")};
+ document.getElementById("nbSave").onclick=function(){
+  var t=nbTotals();
+  if(!t.filled){showToast("Nothing to save yet — add a player first.",true,null);return}
+  nbSaved.unshift({slots:nbLineup.slice(),sal:t.sal,proj:t.proj,ts:Date.now()});
+  nbPersist();nbRenderBuild();
+  showToast("Saved NBA build · "+t.filled+"/8 · "+fmt$(t.sal)+" · "+t.proj.toFixed(2)+" proj.",t.over,null)};
+ document.getElementById("nbCopy").onclick=function(){
+  if(!nbTotals().filled){showToast("Nothing to copy yet.",true,null);return}
+  copyText(nbLineupText(nbLineup),this)};
+ document.getElementById("nbSaved").onclick=nbOpenSaved;
+ document.getElementById("nbShare").onclick=function(){
+  if(!nbTotals().filled){showToast("Nothing to share yet.",true,null);return}
+  var code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,k:"nba",s:nbLineup}))))
+   .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  copyText("https://upsidedownman6.github.io/upside-7/#nb="+code,this);
+  showToast("Share link copied — opens this NBA eight in Build.",false,null)};
+ var clearBtn=document.getElementById("nbClear");
+ clearBtn.onclick=function(){
+  if(!nbTotals().filled)return;
+  if(clearBtn.dataset.arm){nbLineup=[null,null,null,null,null,null,null,null];
+   delete clearBtn.dataset.arm;clearBtn.textContent="CLEAR";clearBtn.classList.remove("arm");
+   nbPersist();nbRenderBuild();showToast("NBA build cleared.",false,null)}
+  else{clearBtn.dataset.arm="1";clearBtn.textContent="SURE?";clearBtn.classList.add("arm");
+   setTimeout(function(){delete clearBtn.dataset.arm;clearBtn.textContent="CLEAR";
+    clearBtn.classList.remove("arm")},2600)}};
+}
+function nbRenderAll(){nbLineup=nbValid(nbLineup);nbRenderSlate();nbRenderBuild();nbRenderNews();nbRenderBoard()}
+function nbLoadHash(){
+ var m=/(?:^|[#&])nb=([A-Za-z0-9\-_]+)/.exec(location.hash||"");if(!m)return false;
+ try{var b64=m[1].replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4)b64+="=";
+  var d=JSON.parse(decodeURIComponent(escape(atob(b64))));
+  if(!d||d.k!=="nba"||!Array.isArray(d.s)||d.s.length!==8)return false;
+  nbLineup=nbValid(d.s);nbPersist();nbRenderBuild();nbGo("nbbuild");
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  showToast("Shared NBA build loaded · "+nbTotals().filled+"/8.",false,null);return true;
+ }catch(e){return false}}
+function nbFetch(){
+ if(typeof fetch!=="function"||location.protocol==="file:")return;
+ var timeout=new Promise(function(res){setTimeout(function(){res(null)},3500)});
+ Promise.race([fetch("data/nba.json",{cache:"no-store"}).then(function(r){
+   return r.ok?r.json():null}).catch(function(){return null}),timeout])
+ .then(function(d){
+  if(!d||!Array.isArray(d.players)||!d.players.length||!Array.isArray(d.games))return;
+  if(String(d.version)===String(NBA.version)&&nbSource==="live")return;
+  NBA=d;nbSource="live";nbRenderAll();
+  if(mode==="nba")showToast("NBA data loaded · "+(d.stamp||d.version)+".",false,null);
+ }).catch(function(){});
+}
+nbWire();nbRenderAll();nbLoadHash();nbFetch();
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="visible")nbFetch()});
+
 </script>
 </body></html>
